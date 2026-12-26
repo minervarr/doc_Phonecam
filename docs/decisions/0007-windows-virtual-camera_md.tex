@@ -1,0 +1,192 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{ADR 0007 --- Windows virtual camera (OPEN)}\label{adr-0007--windows-virtual-camera-open}
+
+Status: \textbf{open}, Phase 6 decision gate. Do not implement until the spike is
+measured.
+
+\subsection{Context}\label{context}
+
+Linux has \texttt{v4l2loopback}. Windows does not have one universal user-mode
+virtual-camera API that every consumer sees.
+
+Candidates:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Media Foundation virtual camera} (\texttt{MFCreateVirtualCamera}, Windows 11):
+
+  \begin{itemize}
+  \tightlist
+  \item
+    User-mode, no kernel driver.
+  \item
+    Modern API; intended for exactly this.
+  \item
+    Requires Windows 11; may require packaging identity or a registered media
+    source; consumer support must be measured (OBS, Teams, Zoom, Chrome,
+    Windows Camera).
+  \end{itemize}
+\item
+  \textbf{DirectShow source filter}:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    User-mode COM; works on Windows 10.
+  \item
+    Only DirectShow consumers see it; many modern apps use Media Foundation.
+  \item
+    Registration needs admin (or per-user COM registration) and a clean
+    uninstall.
+  \end{itemize}
+\item
+  \textbf{OBS Virtual Camera}:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Proven and widely recognized.
+  \item
+    Requires OBS installed and its virtual-camera component; not
+    self-contained.
+  \end{itemize}
+\item
+  \textbf{Kernel-mode driver} (e.g. a signed frame-source driver):
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Works broadly, but driver signing, WHQL/maintenance and a security
+    surface are a large cost. Avoid unless both user-mode paths fail.
+  \end{itemize}
+\item
+  \textbf{No Windows virtual camera in v1.0}:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Ship the Windows app as a preview/decoder only and document the gap.
+  \item
+    Honest, but not the product the user asked for.
+  \end{itemize}
+\end{enumerate}
+
+\subsection{Decision}\label{decision}
+
+\textbf{Not made yet.} Phase 6 runs a time-boxed spike and writes the result here.
+
+The spike must answer, with evidence:
+
+\begin{itemize}
+\tightlist
+\item
+  Which Windows versions are in scope (11 only, or 10 too).
+\item
+  Which API the app can register without a kernel driver.
+\item
+  Which consumers actually open the camera: OBS, Windows Camera, Teams, Zoom,
+  Chrome \texttt{getUserMedia}.
+\item
+  What the installer must do (elevation, registration, per-user vs machine).
+\item
+  What uninstall leaves behind.
+\item
+  The failure mode when the camera is already in use.
+\end{itemize}
+
+\subsection{Provisional preference}\label{provisional-preference}
+
+Media Foundation virtual camera \textbf{if} it works on a clean Windows 11 VM with
+at least OBS and one browser, and the installer can register it without a
+kernel driver. Otherwise DirectShow source filter for Windows 10 compatibility,
+with a documented consumer list. OBS Virtual Camera is a fallback, not the
+primary path.
+
+\subsection{Consequences}\label{consequences}
+
+\begin{itemize}
+\tightlist
+\item
+  Windows work cannot start before the spike, but the media core and UI are
+  portable and can be tested on Windows before the virtual camera exists.
+\item
+  If only Media Foundation works, Windows 10 is explicitly unsupported for the
+  virtual camera (the decoder/preview may still work).
+\item
+  If a kernel driver is required, the project needs a separate decision about
+  signing and maintenance; do not slip into it by accident.
+\end{itemize}
+
+\subsection{Alternatives rejected for now}\label{alternatives-rejected-for-now}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Assume DirectShow is enough}: many modern consumers use Media Foundation;
+  the spike must measure, not assume.
+\item
+  \textbf{Depend on OBS}: not self-contained.
+\item
+  \textbf{Write a kernel driver first}: highest cost, highest risk; user-mode
+  first.
+\end{itemize}
+
+\end{document}

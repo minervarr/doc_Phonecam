@@ -1,0 +1,162 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{ADR 0001 --- Framework reuse and platform order}\label{adr-0001--framework-reuse-and-platform-order}
+
+Status: accepted, 2026-11-24.
+
+\subsection{Context}\label{context}
+
+The prototype uses GTK4 for the desktop panel and \texttt{scrcpy} for the media path.
+Matrix Player already maintains a native cross-platform framework:
+\texttt{vk\_canvas} (Vulkan renderer, Canvas, text, widgets, Linux/Wayland, Win32 and
+Android backends) and \texttt{app\_shell} (\texttt{Host}/\texttt{AppView}, lifecycle, input, paths,
+Android host). Rebuilding a second UI stack would duplicate maintenance and
+give the two apps different behavior on the same platform.
+
+The app must run on Android and Desktop. "Desktop" in this project means Linux
+first, then Windows, because:
+
+\begin{itemize}
+\tightlist
+\item
+  The prototype is Linux-only and the reference machine is Linux/Wayland.
+\item
+  \texttt{v4l2loopback} is a solved Linux virtual-camera mechanism.
+\item
+  The Windows virtual camera is a genuinely hard, separate problem
+  (see ADR 0007) and should not block the Linux vertical slice.
+\end{itemize}
+
+\subsection{Decision}\label{decision}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Desktop:} use Matrix Player\textquotesingle s \texttt{vk\_canvas} + folded \texttt{app\_shell}, pinned to
+  \texttt{6292ece...}. Do not fork it in place.
+\item
+  \textbf{Android v1:} use the same framework family (\texttt{vk\_canvas} + Android
+  \texttt{app\_shell}) pinned to the same Matrix Player commit, with Camera2 NDK +
+  MediaCodec NDK in a self-contained \texttt{NativeActivity}. See ADR 0009.
+\item
+  Use the shared \texttt{assets/fonts} submodule for both UIs, copying only an
+  allowlist.
+\item
+  Linux/Wayland is the first desktop target. Windows follows after the Linux
+  media and virtual-camera path is stable.
+\item
+  Reuse \textbf{mechanisms, not architecture}. The desktop \texttt{core/} is
+  protocol/media/settings; Android uses the framework\textquotesingle s Android host and its
+  own native Camera2/encoder code.
+\item
+  Do \textbf{not} add \texttt{audio\_engine}, \texttt{archive\_engine}, \texttt{sqlite3}, \texttt{soxr},
+  \texttt{libjpeg-turbo}, ONNX Runtime or ncnn to the v1 tree.
+\item
+  The Android v1 app is native. The only Java/JNI use is runtime camera
+  permission, which has no NDK equivalent. \texttt{camera\_without\_blood} is not a v1
+  dependency; it is an optional post-v1 RAW/high-quality reference.
+\end{enumerate}
+
+\subsection{Consequences}\label{consequences}
+
+\begin{itemize}
+\tightlist
+\item
+  The project uses one framework family for both targets; no second canvas pin.
+\item
+  The Linux desktop requires Wayland; X11 is not supported. An X11 backend
+  would be a \texttt{vk\_canvas} change, not an app feature.
+\item
+  The Android webcam APK stays small: no audio, database, JPEG, ISP, RAW, muxer
+  or ONNX Runtime stack.
+\item
+  v1 streams in the foreground only; background streaming needs a Java service
+  and is deferred.
+\item
+  Framework gaps (desktop streaming texture, desktop external frame) are
+  handled explicitly, measured, and documented rather than worked around
+  silently.
+\item
+  Windows is delayed but not designed out; the media core and protocol remain
+  portable.
+\end{itemize}
+
+\subsection{Alternatives rejected}\label{alternatives-rejected}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{GTK4 desktop only}: duplicates the toolkit, no Android reuse, contradicts
+  the user\textquotesingle s request to use Matrix Player\textquotesingle s framework.
+\item
+  \textbf{Qt/QML}: heavy, a second runtime, and not the framework\textquotesingle s model.
+\item
+  \textbf{Port the whole Matrix Player app and delete music code}: carries audio,
+  DB, EQ and a 13k-line UI; the deletion is a rewrite with extra steps.
+\item
+  \textbf{Build v1 on \texttt{camera\_without\_blood}}: heavy, Java camera session,
+  ONNX/audio/ISP/muxer, and requires modifying its encoder for a webcam.
+\item
+  \textbf{Windows first}: the virtual-camera problem would block the whole project.
+\item
+  \textbf{Java Android app}: violates the native-first requirement and duplicates
+  the UI/media path.
+\end{itemize}
+
+\end{document}

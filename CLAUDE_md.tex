@@ -1,0 +1,109 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{SPLIT LAYOUT (read first)}\label{split-layout-read-first}
+
+The original single repository (camera-phone-desktop) was split into three independent sibling repositories
+without history: \texttt{src\_Phonecam}, \texttt{doc\_Phonecam} (this one), \texttt{test\_Phonecam}.
+Old path -\textgreater{} new location:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Old path & New location \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+LICENSE, .gitignore, .gitmodules, libs/camera\_without\_blood (submodule) & src\_Phonecam/ (same paths) \\
+cmake/, scripts/\{bootstrap,check-pins\}.sh, scripts/linux/, scripts/android/ & src\_Phonecam/ (same paths) \\
+prototype/\{phone-cam,phone-cam-gui,io.nerio.PhoneCam.desktop\} & src\_Phonecam/prototype/ (same paths) \\
+prototype/backups/ (old copies of the prototype) & doc\_Phonecam/prototype/backups/ (historical) \\
+scripts/md2tex.py (docs converter) & doc\_Phonecam/scripts/md2tex.py \\
+AGENTS/ARCHITECTURE/CLAUDE/README/ROADMAP (.md/.tex), .opencode/, docs/ (incl. docs/manual) & here, same relative paths \\
+tests & test\_Phonecam/ (the original had none; the split adds smoke tests) \\
+\end{longtable}
+}
+
+Note: this is a docs/design repository for an app whose Phase 1 has not started; the body of the documents still talks
+about a single repository (\texttt{scripts/linux/build.sh}, \texttt{docs/...}, \texttt{prototype/...}); read those paths through the table above.
+Historical absolute paths of the author (/home/nerio/...) in the text are left as they were.
+
+\section{CLAUDE.md}\label{claudemd}
+
+This repository\textquotesingle s working rules and handoff are in \href{AGENTS.md}{\texttt{AGENTS.md}}.
+Read it first. The canonical design is \href{ARCHITECTURE.md}{\texttt{ARCHITECTURE.md}};
+the current phase and next action are in \href{ROADMAP.md}{\texttt{ROADMAP.md}} and
+\href{.opencode/status.md}{\texttt{.opencode/status.md}}.
+
+Do not duplicate rules here. If a rule belongs to the project, it belongs in
+\texttt{AGENTS.md}.
+
+\end{document}

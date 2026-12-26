@@ -1,0 +1,608 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{SPLIT LAYOUT (read first)}\label{split-layout-read-first}
+
+The original single repository (camera-phone-desktop) was split into three independent sibling repositories
+without history: \texttt{src\_Phonecam}, \texttt{doc\_Phonecam} (this one), \texttt{test\_Phonecam}.
+Old path -\textgreater{} new location:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Old path & New location \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+LICENSE, .gitignore, .gitmodules, libs/camera\_without\_blood (submodule) & src\_Phonecam/ (same paths) \\
+cmake/, scripts/\{bootstrap,check-pins\}.sh, scripts/linux/, scripts/android/ & src\_Phonecam/ (same paths) \\
+prototype/\{phone-cam,phone-cam-gui,io.nerio.PhoneCam.desktop\} & src\_Phonecam/prototype/ (same paths) \\
+prototype/backups/ (old copies of the prototype) & doc\_Phonecam/prototype/backups/ (historical) \\
+scripts/md2tex.py (docs converter) & doc\_Phonecam/scripts/md2tex.py \\
+AGENTS/ARCHITECTURE/CLAUDE/README/ROADMAP (.md/.tex), .opencode/, docs/ (incl. docs/manual) & here, same relative paths \\
+tests & test\_Phonecam/ (the original had none; the split adds smoke tests) \\
+\end{longtable}
+}
+
+Note: this is a docs/design repository for an app whose Phase 1 has not started; the body of the documents still talks
+about a single repository (\texttt{scripts/linux/build.sh}, \texttt{docs/...}, \texttt{prototype/...}); read those paths through the table above.
+Historical absolute paths of the author (/home/nerio/...) in the text are left as they were.
+
+\section{AGENTS.md --- working rules for PhoneCam}\label{agentsmd--working-rules-for-phonecam}
+
+Read this file before touching the repository. Then read, in order:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{-1}
+\tightlist
+\item
+  \href{docs/INDEX.tex}{\texttt{docs/INDEX.tex}} --- the canonical raw-LaTeX index.
+\item
+  \href{ROADMAP.md}{\texttt{ROADMAP.md}} --- current phase and next action.
+\item
+  \href{ARCHITECTURE.md}{\texttt{ARCHITECTURE.md}} --- components, threads, boundaries.
+\item
+  \href{docs/CAMERA_WITHOUT_BLOOD.md}{\texttt{docs/CAMERA\_WITHOUT\_BLOOD.md}} --- the
+  optional post-v1 camera recorder/RAW reference, not the v1 path.
+\item
+  \href{docs/TASKS.md}{\texttt{docs/TASKS.md}} --- the granular checklist.
+\item
+  \href{docs/PROTOCOL.md}{\texttt{docs/PROTOCOL.md}} --- the wire contract.
+\item
+  \href{docs/decisions/README.md}{\texttt{docs/decisions/}} --- why the choices were made.
+\end{enumerate}
+
+The live checkpoint is \href{.opencode/status.md}{\texttt{.opencode/status.md}}. If this
+file and the status disagree about \emph{where we are}, the status wins. If they
+disagree about \emph{how the code should be structured}, this file and
+\texttt{ARCHITECTURE.md} win.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{0. First rules}\label{0-first-rules}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Do not delete or rewrite \texttt{prototype/}.} It is the requirements baseline.
+  Backups live in \texttt{prototype/backups/}; leave them alone.
+\item
+  \textbf{v1 Android is self-contained.} The app lives in \texttt{android/} in this repo,
+  uses Camera2 NDK + MediaCodec NDK, and does \textbf{not} depend on
+  \texttt{libs/camera\_without\_blood}. Do not add the recorder or its dependencies to
+  the v1 build.
+\item
+  \textbf{No Java UI, no Java camera service.} The only JNI allowed in v1 is runtime
+  camera permission (\texttt{checkSelfPermission}/\texttt{requestPermissions} + poll), which
+  has no NDK equivalent. A second JNI use needs a written reason and ADR.
+\item
+  \textbf{Anything webcam-related stays out of the \texttt{camera} recorder app.} Conversely
+  the recorder\textquotesingle s RAW/ISP/audio/muxer/ONNX/ncnn stack stays out of the webcam
+  app. The two projects are separate builds.
+\item
+  \textbf{\texttt{libs/camera\_without\_blood} is optional/post-v1.} It is a reference for
+  the later RAW/high-quality track and for adding resolution/quality controls
+  to the recorder itself. Do not initialize it for a lean v1 build unless you
+  are working on that track.
+\item
+  \textbf{Do not edit a framework checkout in place.} \texttt{framework/vk\_canvas} is a
+  submodule. Use it as pinned; for a needed change, work in its repo/branch and
+  pin, or carry a patch. Never leave the parent submodule dirty.
+\item
+  \textbf{Do not add \texttt{audio\_engine}, \texttt{archive\_engine}, \texttt{sqlite3}, \texttt{soxr},
+  \texttt{libjpeg-turbo}, ONNX Runtime or ncnn to v1.} They are not needed.
+\item
+  \textbf{Do not add a dependency without a license entry} in
+  \texttt{docs/decisions/0006-licensing.md} and a version pin.
+\item
+  \textbf{Do not commit build output.} \texttt{build/}, \texttt{dist/}, \texttt{android/app/build/},
+  \texttt{.gradle/}, \texttt{.cxx/} are ignored. Do not force-add them.
+\item
+  \textbf{Do not commit secrets, pairing codes, APK signing passwords or device
+  serial numbers.} Do not reuse the camera app\textquotesingle s hardcoded signing password.
+\item
+  \textbf{State assumptions.} If a decision is ambiguous, write it in the relevant
+  ADR or in \texttt{.opencode/context.md} before coding, and flag it to the user.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1. Current phase}\label{1-current-phase}
+
+Phase 0 (documentation + direct-path decision) is complete. The next action is
+\textbf{Phase 1A}: create the self-contained Android shell in \texttt{android/}:
+Gradle project, \texttt{NativeActivity}, native CMake, \texttt{vk\_canvas}/\texttt{app\_shell},
+Camera2 NDK preview and the permission JNI. The exact commands are in
+\href{docs/BOOTSTRAP.md}{\texttt{docs/BOOTSTRAP.md}} and the tasks in
+\href{docs/TASKS.md}{\texttt{docs/TASKS.md}} P1A.
+
+Do not start media/streaming (Phase 3) before the APK shows the preview and the
+desktop shell opens (Phase 1). Do not add \texttt{camera\_without\_blood} as a shortcut;
+it is a heavy recorder with Java/HDR/RAW/AI, not the v1 path.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{2. Target layout}\label{2-target-layout}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{camera{-}phone{-}desktop/}
+\NormalTok{  core/                    portable desktop C++17; no Vulkan/UI/camera}
+\NormalTok{    include/phonecam/      public headers}
+\NormalTok{    src/                   implementation}
+\NormalTok{    src/net/               sockets, discovery}
+\NormalTok{    src/media/             H.264 helpers, YUV transform}
+\NormalTok{    src/os/                platform sinks (linux\_v4l2, windows\_vcam)}
+\NormalTok{    tests/                 plain assert(), Debug{-}only}
+\NormalTok{  gui/                     desktop executable}
+\NormalTok{    src/                   app, UI, desktop{-}only services}
+\NormalTok{  android/                 self{-}contained C++ NativeActivity webcam app}
+\NormalTok{    app/                   Gradle app module, manifest, assets}
+\NormalTok{    src/main.cc            android\_main}
+\NormalTok{    src/                   Camera2 NDK, AMediaCodec, streamer, UI}
+\NormalTok{  shared/protocol/         framing/control shared by desktop and Android}
+\NormalTok{  libs/camera\_without\_blood/}
+\NormalTok{                           optional post{-}v1 RAW/high{-}quality reference}
+\NormalTok{  framework/vk\_canvas/     framework submodule (do not edit)}
+\NormalTok{  assets/fonts/            font submodule (do not edit)}
+\NormalTok{  third\_party/             vendored, small, license{-}audited}
+\NormalTok{  cmake/                   build helpers}
+\NormalTok{  docs/                    protocol, platforms, testing, ADRs, tasks}
+\NormalTok{  scripts/                 build/run helpers}
+\NormalTok{  packaging/               Arch, Windows}
+\end{Highlighting}
+\end{Shaded}
+
+Keep \texttt{core/} honest: if a file needs \texttt{vulkan.h}, \texttt{Renderer} or Android headers,
+it does not belong in \texttt{core/} (except the platform files under \texttt{core/src/os/}).
+The Android native code lives only in \texttt{android/}.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{3. Build commands (target; Phase 1 creates them)}\label{3-build-commands-target-phase-1-creates-them}
+
+\subsubsection{Linux desktop}\label{linux-desktop}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Prerequisites (Arch): cmake ninja gcc vulkan{-}headers vulkan{-}icd{-}loader}
+\CommentTok{\#   wayland wayland{-}protocols libxkbcommon shader{-}slang{-}bin ffmpeg}
+\CommentTok{\#   v4l2loopback{-}dkms v4l2loopback{-}utils pkgconf}
+
+\ExtensionTok{./scripts/linux/build.sh} \AttributeTok{{-}{-}debug}
+\ExtensionTok{./build/linux\_debug/gui/phonecam{-}desktop} \AttributeTok{{-}{-}version}
+\ExtensionTok{./build/linux\_debug/gui/phonecam{-}desktop}
+\end{Highlighting}
+\end{Shaded}
+
+If \texttt{slangc} is not on \texttt{PATH}, pass \texttt{-DVCE\_SLANGC=/path/to/slangc} or export
+\texttt{SLANGC}. Never rely on \texttt{VceShaders.cmake}\textquotesingle s hardcoded Windows fallback.
+
+\subsubsection{Android (self-contained)}\label{android-self-contained}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{export} \VariableTok{ANDROID\_HOME}\OperatorTok{=}\VariableTok{$HOME}\NormalTok{/Android/Sdk}
+\BuiltInTok{cd}\NormalTok{ android}
+\FunctionTok{sh}\NormalTok{ gradlew assembleDebug}
+\ExtensionTok{adb}\NormalTok{ install }\AttributeTok{{-}r}\NormalTok{ app/build/outputs/apk/debug/app{-}arm64{-}v8a{-}debug.apk}
+\ExtensionTok{adb}\NormalTok{ logcat }\AttributeTok{{-}s}\NormalTok{ PhoneCam:V AndroidHost:V}
+\end{Highlighting}
+\end{Shaded}
+
+The Android build does not need \texttt{camera\_without\_blood}, ONNX Runtime, ncnn,
+matroska, FLAC or the RAW/ISP stack.
+
+\subsubsection{Tests}\label{tests}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{ctest} \AttributeTok{{-}{-}test{-}dir}\NormalTok{ build/linux\_debug }\AttributeTok{{-}{-}output{-}on{-}failure}
+\end{Highlighting}
+\end{Shaded}
+
+Debug-only tests use plain \texttt{assert()} and \texttt{\#undef\ NDEBUG} at the top of the
+test file. No test framework.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{4. Coding conventions}\label{4-coding-conventions}
+
+Match Matrix Player, \texttt{vk\_canvas}, and Android NDK conventions:
+
+\begin{itemize}
+\tightlist
+\item
+  C++17. \texttt{\#pragma\ once}. \texttt{.hh} for headers, \texttt{.cc} for implementation.
+\item
+  Namespace \texttt{phonecam} for app code. Platform helpers may use
+  \texttt{phonecam::os}.
+\item
+  Types: \texttt{PascalCase}. Functions/variables: \texttt{snake\_case}. Constants:
+  \texttt{kPascalCase} or \texttt{kSNAKE\_CASE} where the surrounding file already uses it.
+\item
+  RAII for every owning handle (\texttt{Vk*}, \texttt{AMediaCodec*}, \texttt{ACameraDevice*}, file
+  descriptors, sockets). No naked \texttt{new}.
+\item
+  Error handling: return a status; do not throw across a thread boundary.
+  Catch in thread entry and report through \texttt{Host::postAppEvent}.
+\item
+  Logging: \texttt{phonecam::log\_info/warn/error}. On Android route to logcat with tag
+  \texttt{PhoneCam}. Include a short context and the errno/VkResult when relevant.
+\item
+  Comments explain \textbf{why} and the invariant, not what the line does. If a
+  comment describes a historical bug, keep the invariant and move the story to
+  \texttt{docs/decisions/}.
+\item
+  No per-frame heap allocation in the UI loop. Preallocate and reuse.
+\item
+  No \texttt{std::endl} in hot paths; use \texttt{\textbackslash{}n}.
+\item
+  No \texttt{using\ namespace} in headers.
+\item
+  Keep translation units focused. If a file needs a table of contents, split
+  it.
+\end{itemize}
+
+\subsubsection{Naming the app}\label{naming-the-app}
+
+\begin{itemize}
+\tightlist
+\item
+  User-facing: \textbf{PhoneCam}.
+\item
+  Desktop binary: \texttt{phonecam-desktop}.
+\item
+  Android package: \texttt{io.nerio.phonecam}.
+\item
+  Android native library: \texttt{phonecam\_android}.
+\item
+  Log tag: \texttt{PhoneCam} (desktop and Android).
+\item
+  State directory (desktop): \texttt{\$HOME/.phonecam} (\texttt{APP\_SHELL\_STATE\_HOME=.phonecam}).
+\item
+  Android state: \texttt{AndroidHost::stateDir()} (private app storage).
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{5. Architecture rules}\label{5-architecture-rules}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{core/} has no Vulkan, no \texttt{Renderer}, no UI, no camera, no Android headers.
+  Sockets and FFmpeg live behind narrow interfaces.
+\item
+  \texttt{gui/} may include \texttt{vk\_canvas}, \texttt{app\_shell}, \texttt{core/} and desktop OS headers
+  only under \texttt{gui/src/os/}.
+\item
+  \texttt{android/} may include Android NDK headers, \texttt{vk\_canvas}, \texttt{app\_shell} and the
+  shared protocol. It must not include \texttt{camera\_without\_blood} or its sources.
+\item
+  \texttt{shared/protocol/} is platform-free; both targets compile it unchanged.
+\item
+  One owner per resource. \texttt{AndroidCamera} owns the Camera2 session and
+  preview reader; \texttt{AndroidEncoder} owns \texttt{AMediaCodec}; \texttt{AndroidStreamer} owns
+  the socket; the desktop decoder owns \texttt{AVCodecContext}; the sink owns the
+  device fd.
+\item
+  The UI thread never blocks on network, decoder or sink. Use the
+  latest-frame handoff and \texttt{Host::postAppEvent}.
+\item
+  \texttt{Renderer} calls stay on the UI thread, except
+  \texttt{Renderer::update\_camera\_frame()} from the Android camera thread (the
+  framework guards it).
+\item
+  \texttt{app\_shell} owns the platform loop. The app owns \texttt{create()}/\texttt{run()}.
+  \texttt{pump()} is where a surface can disappear; re-test the renderer after it.
+\item
+  Never cache \texttt{safeInsets()}; re-read it every layout.
+\item
+  \texttt{keyboardInset()} is not a safe inset. Do not add them.
+\item
+  Do not add an app concept to either \texttt{app\_shell}. If a host needs to know
+  "camera" or "stream", the app is in the wrong layer.
+\item
+  Java is not part of the v1 Android app except the runtime-permission JNI.
+  Do not add a Java UI, Java camera session, or Java service.
+\end{itemize}
+
+\subsubsection{Framework gaps}\label{framework-gaps}
+
+Known gaps and their intended handling:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Gap & Handling \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Desktop has no streaming texture API. & MVP: per-frame \texttt{create\_texture} at preview size. Measure. If slow, upstream \texttt{update\_texture} to \texttt{Vk\_Canvas\_Lb\_LAW}; do not fork. \\
+No desktop external-frame import (\texttt{update\_external\_frame} is Android-only). & Not needed for MVP; use CPU decode → texture. Revisit for zero-copy VAAPI later. \\
+Android camera capture is not in the framework. & Implement Camera2 NDK in \texttt{android/}; do not add \texttt{camera\_without\_blood}. \\
+Android background streaming needs a Java service. & Deferred; v1 is foreground-only. Add a service only if required, as a documented change. \\
+No Windows virtual camera. & Phase 6 spike. Do not pretend DirectShow and Media Foundation are equivalent. \\
+\end{longtable}
+}
+
+If a framework change is unavoidable:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Create \texttt{patches/vk\_canvas/\textless{}number\textgreater{}-\textless{}name\textgreater{}.patch} with a short header.
+\item
+  Document the reason and the upstream status in \texttt{docs/decisions/}.
+\item
+  Apply it at configure time or pin a fork commit; never leave the submodule
+  dirty.
+\item
+  Run the framework\textquotesingle s own tests if the change touches shared code.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{6. Testing rules}\label{6-testing-rules}
+
+\begin{itemize}
+\tightlist
+\item
+  Every pure-logic addition gets a unit test in the same change.
+\item
+  Protocol parsing: round-trip, malformed input, size limits, fuzz for at
+  least 60 seconds.
+\item
+  YUV transform: a tiny known plane, every rotation/mirror/flip, compare to a
+  reference.
+\item
+  Media: decode a known H.264 file and assert dimensions, frame count and a
+  stable checksum. If \texttt{ffmpeg} CLI is the oracle, skip the test when it is
+  absent; do not make CI depend on the CLI.
+\item
+  UI: compile and launch; use \texttt{vk\_canvas} headless capture for deterministic
+  screenshots only if the capture target is already available. Do not invent
+  a second screenshot system.
+\item
+  Device tests are manual but recorded in \texttt{docs/TESTING.md} with phone model,
+  Android version, desktop GPU and result.
+\item
+  No test may require a real phone unless it is explicitly an integration
+  test and skips with a clear message when no device is connected.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{7. Phase discipline}\label{7-phase-discipline}
+
+At the end of every work session:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Update \texttt{.opencode/status.md} with:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    phase, last completed, evidence, next action, blockers, resume phrase.
+  \end{itemize}
+\item
+  Update \texttt{.opencode/todo.md} checkboxes.
+\item
+  Update \texttt{.opencode/context.md} with facts that took real work to learn
+  (versions, commands, device quirks).
+\item
+  Update \texttt{ROADMAP.md} "Current position" if the phase advanced.
+\item
+  Update \texttt{docs/TASKS.md} checkboxes.
+\item
+  If a decision changed, edit the ADR and say why; do not silently diverge.
+\end{enumerate}
+
+Do not mark a phase done because the code compiles. Use the phase\textquotesingle s acceptance
+criteria in \texttt{ROADMAP.md}.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{8. Git}\label{8-git}
+
+\begin{itemize}
+\tightlist
+\item
+  Do not use \texttt{git\ commit} directly if a \texttt{git\_wrapper} is present; use the
+  project\textquotesingle s wrapper as the other repositories do. The wrapper stages all, so
+  review \texttt{git\ status} first.
+\item
+  Commit messages: short imperative subject, then a body that says what was
+  observed and what was measured. No "WIP" on \texttt{main}.
+\item
+  Do not commit generated shaders (\texttt{*.spv}), fonts copied from the submodule,
+  APKs, build trees or logs.
+\item
+  Do not amend or force-push a commit that someone else may have based work on.
+\item
+  Submodule changes are their own commits in the submodule repository; the
+  parent commit pins them. Never commit a dirty submodule.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{9. What to do first (concrete)}\label{9-what-to-do-first-concrete}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Read \texttt{docs/INDEX.tex}, \texttt{AGENTS.md}, \texttt{docs/TASKS.md}.
+\item
+  Keep \texttt{libs/camera\_without\_blood} unbuilt/optional. Do not initialize it for
+  a lean v1 build.
+\item
+  Create \texttt{android/} in this repo: Gradle project, NativeActivity, native
+  CMake, vk\_canvas/app\_shell, Camera2 NDK preview (P1A).
+\item
+  Build/install the APK; show the live preview + status screen.
+\item
+  Build the desktop empty shell (P1B).
+\item
+  Record the exact commands and evidence in \texttt{.opencode/status.md}.
+\item
+  Only then start Phase 2.
+\end{enumerate}
+
+If any step reveals that an assumption in \texttt{ARCHITECTURE.md} is wrong, stop and
+update the docs before building on the assumption.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{10. What not to do}\label{10-what-not-to-do}
+
+\begin{itemize}
+\tightlist
+\item
+  Do not port the GTK panel line by line. It is a reference for behavior, not
+  a design for the new UI.
+\item
+  Do not build v1 on \texttt{camera\_without\_blood}. It is a heavy recorder with
+  Java/HDR/RAW/AI and its encoder is not a webcam profile.
+\item
+  Do not add webcam code to the camera recorder app; the two builds stay
+  separate.
+\item
+  Do not add a Java UI, Java camera session, or Java service to v1. The
+  runtime-permission JNI is the only exception.
+\item
+  Do not keep \texttt{scrcpy} as a runtime dependency "just in case". It is allowed
+  only as a manual comparison tool during development.
+\item
+  Do not add a web view, Electron, QML or a scripting runtime.
+\item
+  Do not run the camera on app launch for a \emph{stream}; the preview may open on
+  foreground, but the phone sends frames only after an explicit Start/paired
+  client action. Show a visible streaming indicator.
+\item
+  Do not hide errors behind a spinner. Every failure has a message and a
+  details path.
+\item
+  Do not claim latency, CPU or memory numbers without a method and a machine.
+\item
+  Do not use the prototype\textquotesingle s \texttt{git\_wrapper} for this repo unless you have read
+  it; it is copied from another project and may not fit.
+\item
+  Do not reuse the camera app\textquotesingle s hardcoded signing password or its absent
+  keystore.
+\end{itemize}
+
+\end{document}

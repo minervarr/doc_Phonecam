@@ -1,0 +1,553 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{UI}\label{ui}
+
+Status: design baseline, 2026-11-24. This describes behavior and hierarchy, not
+pixel values. Implement with \texttt{vk\_canvas}\textquotesingle s \texttt{ui::Context}, \texttt{ui::Theme},
+\texttt{ui::TypeScale} and widgets; do not hand-roll hit-testing.
+
+The prototype\textquotesingle s GTK panel is the behavioral reference: camera facing, rotation,
+mirror, vertical flip, resolution, fps, virtual-camera setup, start/stop,
+status and a details expander. Reuse the behavior; design the surface for
+\texttt{vk\_canvas}.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1. Principles}\label{1-principles}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{One primary action per state.} The user should never wonder what to press
+  next. Start when paired; Set Up when the virtual camera is missing; Stop
+  when streaming.
+\item
+  \textbf{The preview is the truth.} Orientation, mirror and flip in the preview
+  must match what the webcam consumer receives. If they cannot match, say so.
+\item
+  \textbf{No hidden streaming.} The camera preview may open when the app is in the
+  foreground, but no frames are sent until the user starts a stream and a
+  visible "Streaming" indicator is present. The phone always shows which
+  desktop is receiving.
+\item
+  \textbf{Errors are actionable.} A short message, a Details expander with the log
+  tail, and a Copy button. No bare "failed".
+\item
+  \textbf{The desktop is the control surface.} The phone is a camera and a server;
+  the desktop owns the settings that affect the stream. The phone UI is for
+  pairing, permission, preview and an emergency Stop.
+\item
+  \textbf{The phone UI is touch-first.} Large hit targets, no hover-only affordances,
+  no reliance on a right mouse button or a keyboard.
+\item
+  \textbf{No animation for its own sake.} A state change is immediate; a spinner is
+  only for a wait that is actually happening.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{2. Desktop layout}\label{2-desktop-layout}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{┌────────────────────────────────────────────────────────────────────────┐}
+\NormalTok{│  PhoneCam                                         [Status pill]  [⚙]    │}
+\NormalTok{├───────────────────────────────────────────────┬────────────────────────┤}
+\NormalTok{│                                               │  PHONE                 │}
+\NormalTok{│                                               │  Pixel 8 · Wi{-}Fi       │}
+\NormalTok{│              PREVIEW (16:9)                   │  [Disconnect]          │}
+\NormalTok{│                                               │                        │}
+\NormalTok{│         (decoded stream, letterboxed)         │  CAMERA                │}
+\NormalTok{│                                               │  Facing   [Front  v]   │}
+\NormalTok{│                                               │  Size     [1080p  v]   │}
+\NormalTok{│                                               │  FPS      [30     v]   │}
+\NormalTok{│                                               │  Bitrate  [8 Mbps v]   │}
+\NormalTok{│                                               │  Rotate   [0°     v]   │}
+\NormalTok{│                                               │  [x] Mirror            │}
+\NormalTok{│                                               │  [ ] Flip vertically   │}
+\NormalTok{│                                               │                        │}
+\NormalTok{│                                               │  VIRTUAL CAMERA        │}
+\NormalTok{│                                               │  /dev/video10  [Set Up]│}
+\NormalTok{│                                               │  Format YU12 · 1080p   │}
+\NormalTok{│                                               │                        │}
+\NormalTok{│                                               │  [        Start       ]│}
+\NormalTok{├───────────────────────────────────────────────┴────────────────────────┤}
+\NormalTok{│  ● Streaming · 1920×1080 · 30 fps · 8.0 Mbps · 12 ms      [Details ▾]  │}
+\NormalTok{└────────────────────────────────────────────────────────────────────────┘}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  The preview is the largest element and keeps 16:9. Letterbox with the
+  theme\textquotesingle s background; never stretch.
+\item
+  The right panel is a fixed-width (scaled) column. On a narrow window, it
+  moves below the preview or the window enforces a minimum size.
+\item
+  The status bar is always visible; it is the primary feedback for state.
+\item
+  The details expander grows upward and shows the last 200 log lines plus
+  Copy Log / Open Log Folder.
+\item
+  The settings icon opens the settings page (transport, discovery, logs,
+  about). It is not a dumping ground for camera controls.
+\end{itemize}
+
+\subsubsection{2.1 Controls}\label{21-controls}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Control & Values & When enabled & Behavior \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Facing & Front / Back / External (from \texttt{welcome}) & Paired or Streaming & \texttt{stream.start} or \texttt{stream.update}; actual value reported back. \\
+Size & Advertised sizes; default 1080p if available, else 720p & Paired or Streaming & Same. \\
+FPS & Advertised fps for the size & Paired or Streaming & Same. \\
+Bitrate & 2, 4, 8, 12, 16, 20 Mbps (clamped to phone max) & Paired or Streaming & Same. \\
+Rotate & 0 / 90 / 180 / 270 clockwise & Paired, Streaming, or local preview & Local transform; send to phone only if the encoded stream needs it. The preview and sink use the same value. \\
+Mirror & on/off & Same & Same. \\
+Flip vertically & on/off & Same & Same. \\
+Start / Stop & --- & Start only when Paired and device ready & Explicit camera action. \\
+Set Up & --- & Virtual camera missing or not writable & Runs the privileged setup flow. \\
+Disconnect & --- & Connected & Sends \texttt{bye} and closes; disables auto-reconnect. \\
+\end{longtable}
+}
+
+Changing a setting while streaming must not show a fake instant success. The
+control shows the requested value, then the actual value from
+\texttt{stream.updated}/\texttt{stream.started}; if they differ, a short inline note says so.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{3. Desktop states}\label{3-desktop-states}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+State & Preview & Status bar & Primary action & Secondary \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{Idle} & Empty with camera glyph and "No phone connected" & "Searching for phones\ldots" or "Not connected" & "Find phones" (restarts discovery) & "Add by IP" \\
+\texttt{Discovering} & Same & "Looking for phones on your network\ldots" + spinner & "Cancel" & --- \\
+\texttt{Connecting} & Same & "Connecting to Pixel 8\ldots" & "Cancel" & --- \\
+\texttt{Pairing} & Same & "Enter the code shown on your phone" & Code field + "Pair" & "Cancel" \\
+\texttt{Paired} & Empty with "Ready" and the phone name & "Paired · Camera idle" & "Start" & Disconnect, settings \\
+\texttt{Starting} & Empty with spinner & "Starting camera\ldots" & "Cancel" & --- \\
+\texttt{Streaming} & Live & "Streaming · 1920×1080 · 30 fps · 8.0 Mbps · 12 ms" & "Stop" & Settings, Details \\
+\texttt{Reconfiguring} & Last frame, dimmed & "Applying settings\ldots" & "Cancel" (reverts) & --- \\
+\texttt{Error} & Last frame or empty & Short error & Contextual (Retry / Set Up / Open Settings) & Details \\
+\end{longtable}
+}
+
+\subsubsection{3.1 Pairing dialog}\label{31-pairing-dialog}
+
+\begin{itemize}
+\tightlist
+\item
+  Six-digit code from the phone.
+\item
+  One field, large type, numeric; paste works.
+\item
+  Inline error on a wrong code; do not clear the field silently.
+\item
+  Rate-limit message after repeated failures: "Too many attempts. Wait 60
+  seconds."
+\item
+  The code is never logged and never stored in plain text.
+\end{itemize}
+
+\subsubsection{3.2 Virtual camera setup}\label{32-virtual-camera-setup}
+
+Two distinct situations, two messages:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Module missing}: "Virtual camera support isn\textquotesingle t installed." with the
+  distro command and a Copy button.
+\item
+  \textbf{Module present, device not writable}: "This account can\textquotesingle t open the
+  virtual camera." with the \texttt{usermod\ -aG\ video} command and "sign in again".
+\end{enumerate}
+
+The Set Up button runs a privileged helper. It must not ask for the password
+inside the app; use the system polkit dialog. Show progress ("Setting up\ldots")
+and a result. If setup fails, keep the details.
+
+\subsubsection{3.3 Error presentation}\label{33-error-presentation}
+
+Every error object has:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{code} (from the protocol or the app)
+\item
+  \texttt{message} (one sentence, user-facing)
+\item
+  \texttt{details} (log tail, last 200 lines)
+\item
+  \texttt{actions} (Retry, Set Up, Open Log Folder, Copy Details)
+\end{itemize}
+
+Rules:
+
+\begin{itemize}
+\tightlist
+\item
+  Do not put a raw errno or VkResult in the headline. Put it in details.
+\item
+  Do not dismiss an error automatically. The user dismisses it.
+\item
+  A transient network error goes to the status bar and retries; it does not
+  open a modal on every retry.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{4. Android layout}\label{4-android-layout}
+
+Portrait-first; landscape works.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{┌──────────────────────────────┐}
+\NormalTok{│  PhoneCam            [⚙]     │}
+\NormalTok{│                              │}
+\NormalTok{│  ┌────────────────────────┐  │}
+\NormalTok{│  │                        │  │}
+\NormalTok{│  │   CAMERA PREVIEW       │  │}
+\NormalTok{│  │   (full width, 4:3/16:9│  │}
+\NormalTok{│  │    letterboxed)        │  │}
+\NormalTok{│  │                        │  │}
+\NormalTok{│  └────────────────────────┘  │}
+\NormalTok{│                              │}
+\NormalTok{│  ● Waiting for desktop       │}
+\NormalTok{│  Wi{-}Fi 192.168.1.42:27183    │}
+\NormalTok{│  Code  428 193   [New code]  │}
+\NormalTok{│                              │}
+\NormalTok{│  Camera: Back   Size: 1080p  │}
+\NormalTok{│  FPS: 30        Bitrate: 8M  │}
+\NormalTok{│                              │}
+\NormalTok{│  [       Start streaming    ]│}
+\NormalTok{│  [ Stop ]  (only while live) │}
+\NormalTok{│                              │}
+\NormalTok{│  Details ▾                   │}
+\NormalTok{└──────────────────────────────┘}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{4.1 Android states}\label{41-android-states}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+State & Preview & Status & Primary \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Permission needed & Empty, camera glyph & "Camera permission is required." & "Allow camera" (system dialog) \\
+Idle & Live preview (if permission granted) & "Not streaming" & "Start server" \\
+Waiting & Live preview & "Waiting for desktop · 192.168.1.42:27183" + code & "Stop server" \\
+Handshaking & Live preview & "Desktop connecting\ldots" & "Stop server" \\
+Ready & Live preview & "Paired with " & "Start streaming" \\
+Streaming & Live preview & "Streaming to · 1080p30" & "Stop streaming" \\
+Error & Last frame & Short error & Contextual \\
+\end{longtable}
+}
+
+\begin{itemize}
+\tightlist
+\item
+  The preview can be live in Idle/Waiting so the user can frame the shot.
+  The camera is open, so the visible indicator must say so.
+\item
+  "New code" regenerates the pairing code and disconnects the current client
+  (with confirmation).
+\item
+  The phone does not expose rotation/mirror controls in v1; the desktop owns
+  them. A local preview mirror toggle is acceptable if it does not change the
+  encoded stream.
+\item
+  Keep the screen awake while the server is waiting or streaming.
+\item
+  A visible red dot / "Streaming" label is mandatory while the camera is
+  being sent to a client.
+\end{itemize}
+
+\subsubsection{4.2 Touch rules}\label{42-touch-rules}
+
+\begin{itemize}
+\tightlist
+\item
+  Minimum hit target: 44dp (use \texttt{UiMetrics::space} and the type scale, not a
+  hardcoded pixel).
+\item
+  No hover-only state; a tap is the interaction.
+\item
+  Scrolling uses the framework\textquotesingle s touch-to-wheel translation; do not implement
+  a second gesture recognizer.
+\item
+  The details panel is a scrollable text area, not a fixed label that clips.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{5. Typography and theme}\label{5-typography-and-theme}
+
+Use \texttt{vk\_canvas}\textquotesingle s \texttt{ui::Theme} and \texttt{ui::TypeScale}:
+
+\begin{itemize}
+\tightlist
+\item
+  Dark theme by default. A light theme is a later toggle; do not build two
+  layouts.
+\item
+  Type roles: caption (status details), secondary (labels), body (values),
+  title (panel headers), header (app title). Do not invent sizes.
+\item
+  Monospace for numbers that change (fps, bitrate, latency, resolution) so
+  digits do not jitter. The framework\textquotesingle s \texttt{RasterFont} supports a mono style;
+  load a mono face if the UI has live numeric readouts.
+\item
+  One accent color for the primary action and the streaming indicator. Do not
+  use the accent for decoration.
+\item
+  Minimum readable size comes from the font-derived floor passed to
+  \texttt{computeUiMetrics}; do not hardcode 12 px.
+\end{itemize}
+
+\subsubsection{5.1 Iconography}\label{51-iconography}
+
+v1 draws simple icons with \texttt{Canvas} primitives (camera, play, stop, settings,
+Wi-Fi, USB, warning, check). Do not ship Matrix Player\textquotesingle s icon font. If a
+custom icon font is added later, it is a separate asset with its own license
+and allowlist entry.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{6. Copy (English, v1)}\label{6-copy-english-v1}
+
+Keep strings short and specific. Examples:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Situation & Text \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+No phone & "No phone connected" \\
+Searching & "Looking for phones on your network\ldots" \\
+Pairing & "Enter the 6-digit code shown on your phone." \\
+Wrong code & "That code is wrong. Check the phone and try again." \\
+Locked & "Too many attempts. Wait 60 seconds." \\
+Starting & "Starting camera\ldots" \\
+Streaming & "Streaming · \{w\}×\{h\} · \{fps\} fps · \{mbps\} Mbps · \{ms\} ms" \\
+Device busy & "The camera is in use by another app. Close it and try again." \\
+Permission denied & "Camera permission is required. Enable it in Android Settings." \\
+Module missing & "Virtual camera support isn\textquotesingle t installed. Install v4l2loopback-dkms." \\
+Not writable & "This account can\textquotesingle t open the virtual camera. Add yourself to the video group and sign in again." \\
+Device busy (V4L2) & "The virtual camera is busy. Stop the other app and try again." \\
+Decoder failed & "The video decoder stopped. Reconnecting\ldots" \\
+Disconnected & "Phone disconnected. Retrying\ldots" \\
+User stop & "Stopped." \\
+\end{longtable}
+}
+
+Spanish translation is Phase 7. Keep strings in one table/file so translation
+does not touch layout code.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{7. Responsive rules}\label{7-responsive-rules}
+
+\begin{itemize}
+\tightlist
+\item
+  Layout is recomputed every frame from the surface size; do not cache pixels
+  across a resize.
+\item
+  Desktop: preview and side panel. Below the minimum width, stack the panel
+  under the preview and allow scrolling.
+\item
+  Android: one column; the preview keeps its aspect ratio; the controls
+  scroll when they do not fit.
+\item
+  Safe insets: use \texttt{Host::safeInsets()} for the cutout, and
+  \texttt{Host::keyboardInset()} only for the keyboard. Never add them.
+\item
+  Orientation: derive from the window shape (\texttt{ui\_orientation.hh}), not from a
+  hardcoded "phone is portrait".
+\item
+  The preview letterbox color is the theme background, not black, unless the
+  theme is black.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{8. Accessibility and input}\label{8-accessibility-and-input}
+
+\begin{itemize}
+\tightlist
+\item
+  Keyboard: Tab/Shift+Tab moves focus; Enter/Space activates; Escape cancels a
+  modal. The framework\textquotesingle s \texttt{StateStore} handles focus; use it.
+\item
+  Desktop text fields: the pairing code and manual IP are the only text
+  inputs in v1. Android has no text input for the webcam UI. v1 has no Java
+  UI, Java camera session or Java service; the runtime camera-permission JNI is
+  the only Java boundary.
+\item
+  Contrast: status text and labels must meet a readable contrast against the
+  theme; do not use pure gray on gray.
+\item
+  Do not rely on color alone for state: pair the streaming dot with the word
+  "Streaming".
+\item
+  Touch targets: at least 44dp; no control closer than the theme\textquotesingle s spacing.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{9. What not to do}\label{9-what-not-to-do}
+
+\begin{itemize}
+\tightlist
+\item
+  Do not copy the GTK panel\textquotesingle s grid of labels and dropdowns literally. The
+  information is the same; the hierarchy is not.
+\item
+  Do not put camera controls in a modal. They are the main task; they belong
+  on the main screen.
+\item
+  Do not show a preview before there is a stream and call it "live".
+\item
+  Do not animate a fake progress bar for a network operation. Show a spinner
+  only while a real request is pending.
+\item
+  Do not use a toast for an error that needs a fix. Use the status bar plus
+  details.
+\item
+  Do not use a red badge for a warning that is informational. Reserve red for
+  streaming and errors.
+\end{itemize}
+
+\end{document}

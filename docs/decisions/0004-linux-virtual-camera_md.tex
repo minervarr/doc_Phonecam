@@ -1,0 +1,154 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{ADR 0004 --- Linux virtual camera}\label{adr-0004--linux-virtual-camera}
+
+Status: accepted, 2026-11-24.
+
+\subsection{Context}\label{context}
+
+Desktop applications consume cameras through V4L2. A userspace process cannot
+magically become a camera; it needs a device other applications can open.
+
+Candidates:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\texttt{v4l2loopback}}: a kernel module that creates a V4L2 device with output
+  caps (the app writes) and capture caps (consumers read). The prototype
+  already uses it. Mature, widely packaged, supports YUV420/NV12/YUYV and
+  compressed formats.
+\item
+  \textbf{\texttt{akvcam}}: another virtual-camera kernel module; less ubiquitous, more
+  packaging work.
+\item
+  \textbf{PipeWire camera node}: the modern Linux direction, but consumer support
+  is still uneven and it is not a V4L2 device; browser/OBS behavior varies.
+\item
+  \textbf{OBS virtual camera}: requires OBS and its module; not self-contained.
+\item
+  \textbf{A real capture device / loopback cable}: absurd.
+\end{itemize}
+
+\subsection{Decision}\label{decision}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Use \texttt{v4l2loopback} with \texttt{exclusive\_caps=1} and a stable card label
+  (\texttt{PhoneCam}). Do not hardcode \texttt{/dev/video10}; enumerate and match. Use
+  \texttt{video\_nr=-1} (auto-assign) when the requested number is taken.
+\item
+  Write \textbf{YUV420 (\texttt{V4L2\_PIX\_FMT\_YUV420}, YU12)}. It matches the decoder\textquotesingle s
+  native YUV420P output, avoids an RGB round trip, and 0.15.4 advertises it.
+\item
+  Fallback order if YU12 is unavailable on a distro build: NV12, then YUYV.
+  Log the fallback and show it in diagnostics; do not hide it.
+\item
+  Set BT.709 limited-range colorimetry in \texttt{S\_FMT}; most consumers ignore it,
+  but the ones that read it should get the truth.
+\item
+  The app opens the sink \textbf{before} requesting the stream and closes it
+  after stopping the stream. A resolution change stops, \texttt{S\_FMT}s and
+  restarts the sink.
+\item
+  Module loading/persistence is a privileged setup action through polkit.
+  The app never asks for or stores a password. The packaged helper writes
+  \texttt{/etc/modprobe.d/phonecam.conf} and \texttt{/etc/modules-load.d/phonecam.conf}.
+\item
+  The user must be in the \texttt{video} group. The app detects this and says so;
+  it does not try to change group membership silently.
+\end{enumerate}
+
+\subsection{Consequences}\label{consequences}
+
+\begin{itemize}
+\tightlist
+\item
+  The app remains a normal userspace process; no kernel driver of its own.
+\item
+  The virtual camera exists only while the module is loaded. Packaging depends
+  on \texttt{v4l2loopback-dkms} (or a distro equivalent).
+\item
+  A module reload fails if another app is using it; the app reports "busy" and
+  never forces a reload.
+\item
+  The video is raw YUV over the loopback; bandwidth is local memory, not a
+  concern at 1080p30.
+\item
+  A future PipeWire camera backend can be added behind the same \texttt{VideoSink}
+  seam without changing the media core.
+\end{itemize}
+
+\subsection{Alternatives rejected}\label{alternatives-rejected}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{PipeWire only}: not a V4L2 device; consumer support is not universal yet.
+\item
+  \textbf{OBS dependency}: not self-contained.
+\item
+  \textbf{\texttt{akvcam}}: less packaged; no advantage over v4l2loopback for this use.
+\item
+  \textbf{Writing compressed H.264 to the loopback}: some consumers support it,
+  many do not; raw YUV is the compatible baseline.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,724 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Platforms}\label{platforms}
+
+Status: setup and troubleshooting notes, 2026-11-24. This file describes the
+target state. Phase 1 creates the first build; adjust the commands as the tree
+appears and record changes here.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1. Linux desktop (primary)}\label{1-linux-desktop-primary}
+
+\subsubsection{1.1 Session requirement}\label{11-session-requirement}
+
+PhoneCam\textquotesingle s desktop UI uses \texttt{vk\_canvas}\textquotesingle s \textbf{Wayland} backend. It does not
+provide an X11 backend.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{echo} \StringTok{"}\VariableTok{$XDG\_SESSION\_TYPE}\StringTok{"}   \CommentTok{\# must be "wayland"}
+\BuiltInTok{echo} \StringTok{"}\VariableTok{$WAYLAND\_DISPLAY}\StringTok{"}
+\end{Highlighting}
+\end{Shaded}
+
+Under X11 the window will fail to create or will not present. Use a Wayland
+session. XWayland does not help: the app is a Wayland client, not an X11
+client. An X11 backend would be a new \texttt{vk\_canvas} backend, not an app feature.
+
+\subsubsection{1.2 Packages (Arch reference)}\label{12-packages-arch-reference}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sudo}\NormalTok{ pacman }\AttributeTok{{-}S} \AttributeTok{{-}{-}needed} \DataTypeTok{\textbackslash{}}
+\NormalTok{  base{-}devel cmake ninja git pkgconf }\DataTypeTok{\textbackslash{}}
+\NormalTok{  vulkan{-}headers vulkan{-}icd{-}loader }\DataTypeTok{\textbackslash{}}
+\NormalTok{  wayland wayland{-}protocols libxkbcommon }\DataTypeTok{\textbackslash{}}
+\NormalTok{  shader{-}slang{-}bin }\DataTypeTok{\textbackslash{}}
+\NormalTok{  ffmpeg }\DataTypeTok{\textbackslash{}}
+\NormalTok{  v4l2loopback{-}dkms v4l2loopback{-}utils}
+\end{Highlighting}
+\end{Shaded}
+
+For other distributions, the equivalents are:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Arch & Debian/Ubuntu & Fedora \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{vulkan-headers} & \texttt{libvulkan-dev} & \texttt{vulkan-loader-devel} \\
+\texttt{vulkan-icd-loader} & \texttt{libvulkan1} & \texttt{vulkan-loader} \\
+\texttt{wayland-protocols} & \texttt{wayland-protocols} & \texttt{wayland-protocols-devel} \\
+\texttt{libxkbcommon} & \texttt{libxkbcommon-dev} & \texttt{libxkbcommon-devel} \\
+\texttt{shader-slang-bin} & build/install Slang & \texttt{slang} if packaged \\
+\texttt{ffmpeg} & \texttt{libavcodec-dev\ libavutil-dev\ libswscale-dev} & \texttt{ffmpeg-devel} \\
+\texttt{v4l2loopback-dkms} & \texttt{v4l2loopback-dkms} & \texttt{akmod-v4l2loopback} \\
+\end{longtable}
+}
+
+\texttt{slangc} is required at build time. If it is not on \texttt{PATH}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cmake} \AttributeTok{{-}S}\NormalTok{ . }\AttributeTok{{-}B}\NormalTok{ build/linux\_debug }\AttributeTok{{-}G}\NormalTok{ Ninja }\DataTypeTok{\textbackslash{}}
+      \AttributeTok{{-}DCMAKE\_BUILD\_TYPE}\OperatorTok{=}\NormalTok{Debug }\DataTypeTok{\textbackslash{}}
+      \AttributeTok{{-}DVCE\_SLANGC}\OperatorTok{=}\NormalTok{/path/to/slangc}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{1.3 Build}\label{13-build}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./scripts/linux/build.sh} \AttributeTok{{-}{-}debug}
+\ExtensionTok{./build/linux\_debug/gui/phonecam{-}desktop} \AttributeTok{{-}{-}version}
+\ExtensionTok{./build/linux\_debug/gui/phonecam{-}desktop}
+\end{Highlighting}
+\end{Shaded}
+
+Expected tree layout after Phase 1:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{build/linux\_debug/}
+\NormalTok{  gui/phonecam{-}desktop}
+\NormalTok{  gui/fonts/...}
+\NormalTok{  assets/shaders/*.spv}
+\end{Highlighting}
+\end{Shaded}
+
+The app reads shaders from \texttt{\textless{}exe\textgreater{}/assets/shaders} and fonts from \texttt{\textless{}exe\textgreater{}/fonts}.
+If either is missing, the window is black or the text is blank.
+
+\subsubsection{\texorpdfstring{1.4 Virtual camera: \texttt{v4l2loopback}}{1.4 Virtual camera: v4l2loopback}}\label{14-virtual-camera-v4l2loopback}
+
+\paragraph{What it is}\label{what-it-is}
+
+\texttt{v4l2loopback} is a kernel module that creates a V4L2 device with \textbf{output}
+capabilities (the app writes frames) and \textbf{capture} capabilities (consumers
+read frames). \texttt{exclusive\_caps=1} makes the device announce one direction at a
+time, which is what most consumers expect.
+
+\paragraph{Check the module}\label{check-the-module}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{modinfo}\NormalTok{ v4l2loopback}
+\FunctionTok{lsmod} \KeywordTok{|} \FunctionTok{grep}\NormalTok{ v4l2loopback}
+\FunctionTok{ls} \AttributeTok{{-}l}\NormalTok{ /dev/video}\PreprocessorTok{*}
+\end{Highlighting}
+\end{Shaded}
+
+\paragraph{Load it manually}\label{load-it-manually}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sudo}\NormalTok{ modprobe v4l2loopback }\DataTypeTok{\textbackslash{}}
+\NormalTok{    video\_nr=10 }\DataTypeTok{\textbackslash{}}
+\NormalTok{    card\_label=PhoneCam }\DataTypeTok{\textbackslash{}}
+\NormalTok{    exclusive\_caps=1}
+\end{Highlighting}
+\end{Shaded}
+
+The device is \texttt{/dev/video10} unless that number is taken. The app enumerates
+and finds the card label; it should not hardcode \texttt{/dev/video10}. If 10 is in
+use, use \texttt{video\_nr=-1} (auto-assign) and still find the device by label.
+
+\paragraph{Persist it}\label{persist-it}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# /etc/modprobe.d/phonecam.conf}
+\ExtensionTok{options}\NormalTok{ v4l2loopback video\_nr=10 card\_label=PhoneCam exclusive\_caps=1}
+
+\CommentTok{\# /etc/modules{-}load.d/phonecam.conf}
+\ExtensionTok{v4l2loopback}
+\end{Highlighting}
+\end{Shaded}
+
+The packaged app should install these through a privileged helper
+(\texttt{pkexec\ /usr/lib/phonecam/phonecam-setup}), not by asking for a password in
+the app. See \texttt{docs/decisions/0004-linux-virtual-camera.md}.
+
+\paragraph{Permissions}\label{permissions}
+
+The user must be able to write \texttt{/dev/videoN}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{groups} \KeywordTok{|} \FunctionTok{tr} \StringTok{\textquotesingle{} \textquotesingle{}} \StringTok{\textquotesingle{}\textbackslash{}n\textquotesingle{}} \KeywordTok{|} \FunctionTok{grep}\NormalTok{ video}
+\FunctionTok{sudo}\NormalTok{ usermod }\AttributeTok{{-}aG}\NormalTok{ video }\StringTok{"}\VariableTok{$USER}\StringTok{"}
+\CommentTok{\# sign out and back in}
+\end{Highlighting}
+\end{Shaded}
+
+If the device exists but is not writable, the app must say exactly this, not
+"permission denied".
+
+\paragraph{Format}\label{format}
+
+The desktop writer asks for \texttt{V4L2\_PIX\_FMT\_YUV420} (fourcc \texttt{YU12}), which
+\texttt{v4l2loopback} 0.15.4 advertises:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{v4l2{-}ctl} \AttributeTok{{-}d}\NormalTok{ /dev/video10 }\AttributeTok{{-}{-}list{-}formats{-}out}
+\end{Highlighting}
+\end{Shaded}
+
+If a distro build does not advertise YU12, the fallback order is NV12, then
+YUYV. The fallback is logged and visible in the diagnostics panel; do not hide
+it.
+
+\paragraph{Verify from another app}\label{verify-from-another-app}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# List the formats consumers see}
+\ExtensionTok{v4l2{-}ctl} \AttributeTok{{-}d}\NormalTok{ /dev/video10 }\AttributeTok{{-}{-}list{-}formats}
+
+\CommentTok{\# OBS: Sources {-}\textgreater{} Video Capture Device {-}\textgreater{} Device: PhoneCam}
+\CommentTok{\# Chrome: chrome://settings/content/camera}
+\CommentTok{\# ffplay can also open it}
+\ExtensionTok{ffplay} \AttributeTok{{-}f}\NormalTok{ v4l2 /dev/video10}
+\end{Highlighting}
+\end{Shaded}
+
+The camera will only produce frames while PhoneCam is streaming. A consumer
+opening an idle device sees the last frame or black; that is expected.
+
+\subsubsection{1.5 FFmpeg}\label{15-ffmpeg}
+
+The desktop decodes H.264 with \texttt{libavcodec}. Check development headers:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{pkg{-}config} \AttributeTok{{-}{-}modversion}\NormalTok{ libavcodec libavutil libswscale}
+\end{Highlighting}
+\end{Shaded}
+
+The runtime and headers must match. On Arch, the \texttt{ffmpeg} package provides
+both. For distribution, build/link an LGPL configuration; the distro package
+may be GPL because of \texttt{libx264}/\texttt{libx265}, which this app does not use. See
+\texttt{docs/decisions/0006-licensing.md}.
+
+\subsubsection{1.6 USB mode (Phase 5)}\label{16-usb-mode-phase-5}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{adb}\NormalTok{ devices }\AttributeTok{{-}l}
+\CommentTok{\# one authorized device:}
+\ExtensionTok{adb}\NormalTok{ forward tcp:27183 tcp:27183}
+\CommentTok{\# then choose "USB (ADB)" in the app}
+\end{Highlighting}
+\end{Shaded}
+
+Errors:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Symptom & Cause & Fix \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{no\ devices} & USB debugging off, cable is charge-only, or no udev rule & Enable Developer options -\textgreater{} USB debugging; use a data cable; check \texttt{lsusb}. \\
+\texttt{unauthorized} & The phone has not accepted the RSA key & Unlock the phone and accept the prompt. \\
+\texttt{more\ than\ one\ device} & Two phones/emulators & Disconnect one; v1 supports one. \\
+\texttt{cannot\ bind} & Port already forwarded & \texttt{adb\ forward\ -\/-remove\ tcp:27183}, retry. \\
+\end{longtable}
+}
+
+\texttt{adb} is not required for Wi-Fi mode. Do not make it a hard dependency of the
+application; detect it only when USB is selected.
+
+\subsubsection{1.7 Logs and state}\label{17-logs-and-state}
+
+\begin{itemize}
+\tightlist
+\item
+  Writable state: \texttt{\$HOME/.phonecam/} (\texttt{APP\_SHELL\_STATE\_HOME=.phonecam}).
+\item
+  Log file: named by \texttt{APP\_SHELL\_APP\_NAME} (\texttt{phonecam.log}).
+\item
+  Read-only assets: beside the executable (\texttt{assets/shaders}, \texttt{fonts}).
+\item
+  \texttt{-\/-log-level\ debug} enables verbose protocol/media logs; do not ship debug
+  as the default.
+\end{itemize}
+
+\subsubsection{1.8 Common Linux failures}\label{18-common-linux-failures}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Symptom & Cause & Fix \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Window never appears & X11 session & Use Wayland. \\
+Black window, no text & Fonts/shaders missing or MSDF not initialized & Check \texttt{\textless{}exe\textgreater{}/fonts} and \texttt{\textless{}exe\textgreater{}/assets/shaders}; ensure \texttt{renderer.initMsdf(font)} runs. \\
+\texttt{VK\_ERROR\_INCOMPATIBLE\_DRIVER} & No Vulkan ICD / wrong driver & \texttt{vulkaninfo\ -\/-summary}; install the GPU\textquotesingle s Vulkan driver. \\
+\texttt{vk\_canvas} shader compile fails & \texttt{slangc} missing or wrong version & Pass \texttt{-DVCE\_SLANGC}; check \texttt{slangc\ -\/-version}. \\
+\texttt{v4l2loopback} not found & Module not installed & Install \texttt{v4l2loopback-dkms}; reboot or \texttt{modprobe}. \\
+Device is read-only & User not in \texttt{video} group & \texttt{usermod\ -aG\ video}; sign in again. \\
+Device busy & Another app is streaming/using it & Stop the other app; the module cannot be reloaded while open. \\
+Consumer sees a frozen frame & Stream stopped or decoder stalled & Check the diagnostics panel; the app repeats the last frame by design. \\
+Consumer cannot open the device & \texttt{exclusive\_caps} mismatch or wrong format & Match the module options; check \texttt{v4l2-ctl\ -\/-list-formats-out}. \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{2. Android (self-contained)}\label{2-android-self-contained}
+
+\subsubsection{2.1 Toolchain}\label{21-toolchain}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Item & Value \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Project & \texttt{android/} in this repo \\
+SDK platform & 36 (\texttt{compileSdk\ 36}) \\
+Build tools & 36 \\
+NDK & \texttt{29.0.14206865} \\
+JDK & 17 \\
+Gradle & wrapper 9.5.0 \\
+AGP & 9.2.0 \\
+\texttt{minSdk} & 26 \\
+\texttt{targetSdk} & 36 \\
+ABI & \texttt{arm64-v8a} (v1) \\
+\end{longtable}
+}
+
+Set \texttt{ANDROID\_HOME} or \texttt{ANDROID\_SDK\_ROOT}. Do not create
+\texttt{android/local.properties}; it is machine-specific and ignored.
+
+\subsubsection{2.2 Build and install}\label{22-build-and-install}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ android}
+\FunctionTok{sh}\NormalTok{ gradlew assembleDebug}
+\ExtensionTok{adb}\NormalTok{ install }\AttributeTok{{-}r}\NormalTok{ app/build/outputs/apk/debug/app{-}arm64{-}v8a{-}debug.apk}
+\end{Highlighting}
+\end{Shaded}
+
+The v1 build does not need \texttt{camera\_without\_blood}, ONNX Runtime, ncnn,
+matroska, FLAC or the RAW/ISP stack. If a dependency outside the Android NDK
+appears, stop and justify it.
+
+Check the APK contains assets before debugging a black screen:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{unzip} \AttributeTok{{-}l}\NormalTok{ app/build/outputs/apk/debug/app{-}arm64{-}v8a{-}debug.apk }\KeywordTok{|} \FunctionTok{grep} \AttributeTok{{-}c} \StringTok{\textquotesingle{}assets/fonts/\textquotesingle{}}
+\FunctionTok{unzip} \AttributeTok{{-}l}\NormalTok{ app/build/outputs/apk/debug/app{-}arm64{-}v8a{-}debug.apk }\KeywordTok{|} \FunctionTok{grep} \AttributeTok{{-}c} \StringTok{\textquotesingle{}assets/shaders/\textquotesingle{}}
+\end{Highlighting}
+\end{Shaded}
+
+Both counts must be greater than zero. If zero, the Gradle asset-merge
+dependency is missing.
+
+\subsubsection{2.3 Permissions}\label{23-permissions}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Permission & Why & When \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{CAMERA} & Camera2 capture & Requested at runtime, not at install. \\
+\texttt{INTERNET} & TCP server & Normal permission. \\
+\texttt{ACCESS\_NETWORK\_STATE}, \texttt{ACCESS\_WIFI\_STATE} & Show the Wi-Fi IP/network state & Normal permission. \\
+\texttt{WAKE\_LOCK} & Keep the CPU awake while streaming & Optional; the screen is kept on via the host. \\
+\end{longtable}
+}
+
+No \texttt{RECORD\_AUDIO} in v1. No storage permission. No foreground service in v1;
+background streaming needs a Java service and is deferred.
+
+Runtime camera permission is the only JNI:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \texttt{Activity.checkSelfPermission("android.permission.CAMERA")}.
+\item
+  If not granted, \texttt{Activity.requestPermissions(new\ String{[}{]}\{...\},\ code)} on the
+  UI thread.
+\item
+  Poll \texttt{checkSelfPermission} until granted/denied; show a Settings link if
+  permanently denied.
+\item
+  Do not open the camera before the grant.
+\end{enumerate}
+
+\subsubsection{2.4 Networking}\label{24-networking}
+
+\begin{itemize}
+\tightlist
+\item
+  Wi-Fi: the phone listens on TCP 27183 on the LAN interface. Show the IP.
+\item
+  USB: \texttt{adb\ forward\ tcp:27183\ tcp:27183} maps the desktop\textquotesingle s localhost to the
+  phone\textquotesingle s localhost.
+\item
+  State lives in \texttt{AndroidHost::stateDir()} (private app storage). No storage
+  permission.
+\item
+  Wi-Fi IP without Java: \texttt{getifaddrs()} (NDK API 24+), ignoring loopback and
+  IPv6 link-local addresses.
+\item
+  Shared protocol source: \texttt{shared/protocol/}, passed as
+  \texttt{PHONECAM\_PROTOCOL\_DIR}.
+\end{itemize}
+
+\subsubsection{2.5 Camera and encoder notes}\label{25-camera-and-encoder-notes}
+
+\begin{itemize}
+\tightlist
+\item
+  Camera2 NDK: \texttt{ACameraManager}/\texttt{ACameraDevice}/\texttt{ACameraCaptureSession}.
+\item
+  Preview: \texttt{AImageReader(ImageFormat.PRIVATE\ /\ AIMAGE\_FORMAT\_PRIVATE,\ AHARDWARE\_BUFFER\_USAGE\_GPU\_SAMPLED\_IMAGE)} -\textgreater{} \texttt{AImage\_getHardwareBuffer} -\textgreater{}
+  \texttt{Renderer::update\_camera\_frame}; release exactly once.
+\item
+  Encoder: \texttt{AMediaCodec} H.264 surface input, 720p/1080p, 30 fps, CBR where
+  supported, 1 s GOP, SDR BT.709. Link \texttt{camera2ndk\ mediandk}.
+\item
+  Use two outputs only: preview + encoder. No RAW/still streams in v1.
+\item
+  If the device rejects the combination, lower preview/encoded resolution and
+  report the actual values.
+\item
+  Front camera preview is not mirrored by the camera. Apply mirror in the UI
+  preview and send \texttt{mirror} in \texttt{stream.start}; the desktop applies it to the
+  encoded stream.
+\item
+  Sensor orientation is in \texttt{welcome}; the desktop picks a default rotation.
+\end{itemize}
+
+\subsubsection{2.6 Screen and lifecycle}\label{26-screen-and-lifecycle}
+
+\begin{itemize}
+\tightlist
+\item
+  v1 streams in the foreground only. \texttt{onAppBackgrounded} stops capture and the
+  encoder and closes the camera.
+\item
+  Keep the screen awake while previewing/streaming (\texttt{Host::setKeepAwake}).
+\item
+  Background/screen-off streaming needs a Java foreground service; it is a
+  separate, deferred change.
+\item
+  On \texttt{onSurfaceLost}, do not destroy the camera if the device tolerates it;
+  on \texttt{onSurfaceRecreated}, rebuild the renderer and re-point the preview sink.
+  If the camera must be restarted, say so.
+\end{itemize}
+
+\subsubsection{2.7 Logs}\label{27-logs}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{adb}\NormalTok{ logcat }\AttributeTok{{-}s}\NormalTok{ PhoneCam:V AndroidHost:V}
+\ExtensionTok{adb}\NormalTok{ shell dumpsys media.camera }\KeywordTok{|} \FunctionTok{head} \AttributeTok{{-}80}
+\ExtensionTok{adb}\NormalTok{ shell dumpsys media.codec }\KeywordTok{|} \FunctionTok{head} \AttributeTok{{-}80}
+\end{Highlighting}
+\end{Shaded}
+
+The native entry point should log phase lines (\texttt{entry}, \texttt{create}, \texttt{run},
+\texttt{shutdown}) because \texttt{android\_main} returning finishes the activity.
+
+\subsubsection{2.8 Common Android failures}\label{28-common-android-failures}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Symptom & Cause & Fix \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+App opens and closes immediately & Native library load or \texttt{android\_main} returned & Check \texttt{android.app.lib\_name}, \texttt{-u\ ANativeActivity\_onCreate}, logcat. \\
+Black screen, no text & Assets missing & Check the APK with \texttt{unzip\ -l}; fix asset-merge dependency. \\
+Camera permission dialog never appears & JNI call failed or was made off the UI thread & Check the exception; call on the UI thread; log the result. \\
+\texttt{createCaptureSession} fails & Unsupported output combination & Fall back; log supported stream configurations. \\
+Encoder output is empty & Input surface not in the session, or codec not started & Verify the encoder surface is added and \texttt{AMediaCodec\_start} ran. \\
+Colors are wrong & YUV range/matrix mismatch & Webcam H.264 should be BT.709 limited; verify encoder/decoder assumptions. \\
+Preview rotated incorrectly & Sensor orientation vs display rotation & Use both; expose manual rotation. \\
+APK unexpectedly needs ONNX/ncnn & Camera recorder leaked into v1 & Remove it; v1 must stay self-contained. \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{3. Windows desktop (Phase 6)}\label{3-windows-desktop-phase-6}
+
+\subsubsection{3.1 Build}\label{31-build}
+
+\begin{itemize}
+\tightlist
+\item
+  Visual Studio 2022 with the Desktop C++ workload, CMake, Ninja.
+\item
+  Vulkan SDK (headers, loader, \texttt{slangc}).
+\item
+  FFmpeg development libraries. Prefer a prebuilt \textbf{LGPL} shared build; do
+  not rely on a system FFmpeg.
+\item
+  CMake generator: Ninja or Visual Studio. The app uses \texttt{app\_shell\_win32}
+  and compiles \texttt{framework/vk\_canvas/platform/windows/win32\_platform.cc}
+  directly, as Matrix Player does.
+\item
+  The framework\textquotesingle s own Windows notes apply: \texttt{NOMINMAX}, \texttt{UNICODE},
+  \texttt{\_UNICODE}, and the static runtime flags if building with MSYS2 Clang.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{cmake }\OperatorTok{{-}}\NormalTok{S }\OperatorTok{.} \OperatorTok{{-}}\NormalTok{B build}\OperatorTok{/}\NormalTok{windows }\OperatorTok{{-}}\NormalTok{G Ninja }\OperatorTok{{-}}\NormalTok{DCMAKE\_BUILD\_TYPE}\OperatorTok{=}\NormalTok{Release}
+\NormalTok{cmake }\OperatorTok{{-}{-}}\NormalTok{build build}\OperatorTok{/}\NormalTok{windows}
+\OperatorTok{.}\NormalTok{\textbackslash{}build\textbackslash{}windows\textbackslash{}gui\textbackslash{}phonecam{-}desktop}\OperatorTok{.}\FunctionTok{exe}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{3.2 Virtual camera: the hard part}\label{32-virtual-camera-the-hard-part}
+
+There is no single user-mode virtual-camera API that covers every Windows
+version and every consumer. Phase 6 is a decision gate:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Option & Pros & Cons \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Media Foundation virtual camera (\texttt{MFCreateVirtualCamera}) & Modern, user-mode, no kernel driver; works with MF-based apps & Windows 11+; packaging/identity requirements; consumer support must be measured. \\
+DirectShow source filter & Works on Windows 10; user-mode COM & Only DirectShow consumers; registration (admin or per-user); many modern apps use MF. \\
+OBS Virtual Camera & Proven, widely recognized & Requires OBS installed; not self-contained. \\
+Kernel-mode driver & Works everywhere & Driver signing, WHQL/maintenance, security surface; avoid. \\
+\end{longtable}
+}
+
+The spike must test at least OBS, the Windows Camera app, Teams or Zoom, and a
+browser (\texttt{getUserMedia}). Record the result in
+\texttt{docs/decisions/0007-windows-virtual-camera.md}.
+
+\subsubsection{3.3 FFmpeg bundling}\label{33-ffmpeg-bundling}
+
+\begin{itemize}
+\tightlist
+\item
+  Ship \texttt{avcodec-*.dll}, \texttt{avutil-*.dll}, \texttt{swscale-*.dll} next to the exe, plus
+  the LGPL notice and the written offer/source instructions required by the
+  license.
+\item
+  Do not assume a system FFmpeg. Do not mix a GPL build with an LGPL claim.
+\item
+  Test on a clean Windows VM with no development tools installed.
+\end{itemize}
+
+\subsubsection{3.4 Packaging}\label{34-packaging}
+
+\begin{itemize}
+\tightlist
+\item
+  Inno Setup installer.
+\item
+  Per-user install where possible (no admin for the app itself).
+\item
+  The virtual camera may need a machine-wide registration; if so, the
+  installer must request elevation for that step only and explain why.
+\item
+  Uninstall must remove the camera device and the registered filter.
+\end{itemize}
+
+\subsubsection{3.5 Common Windows failures}\label{35-common-windows-failures}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Symptom & Cause & Fix \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+No camera in apps & The virtual camera is not registered or the app uses a different API & Check the chosen path; test with the Windows Camera app and a browser. \\
+Camera appears but is black & Frames are not reaching the sink & Log frame writes; verify the sink is started before \texttt{stream.start}. \\
+Installer fails & Missing VC runtime or FFmpeg DLLs & Bundle them; test on a clean VM. \\
+Firewall prompt & The app listens on TCP & Allow private networks only; the phone is on the LAN. \\
+High CPU & Software decode or RGB conversion & Check \texttt{thread\_count}; avoid per-frame \texttt{create\_texture} if measured; consider hardware decode later. \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{4. Cross-platform notes}\label{4-cross-platform-notes}
+
+\subsubsection{4.1 Naming}\label{41-naming}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Thing & Value \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+App & PhoneCam \\
+Desktop binary & \texttt{phonecam-desktop} \\
+Android package & \texttt{io.nerio.phonecam} \\
+Android native lib & \texttt{phonecam\_android} \\
+Log tag & \texttt{PhoneCam} \\
+State dir & \texttt{\$HOME/.phonecam} (desktop); Android private storage \\
+TCP port & 27183 \\
+UDP discovery port & 27184 \\
+\end{longtable}
+}
+
+\subsubsection{4.2 Prototype compatibility}\label{42-prototype-compatibility}
+
+The prototype\textquotesingle s \texttt{.desktop} file uses \texttt{io.nerio.PhoneCam} and \texttt{camera-web}.
+The new app uses \texttt{io.nerio.phonecam} and its own icon. Do not install both
+desktop files under the same name; the prototype is a development reference,
+not a co-installed app.
+
+\subsubsection{4.3 What is not supported}\label{43-what-is-not-supported}
+
+\begin{itemize}
+\tightlist
+\item
+  macOS: no \texttt{vk\_canvas} Metal/MoltenVK backend.
+\item
+  iOS: no target.
+\item
+  X11-only Linux: the app is a Wayland client.
+\item
+  Audio: no microphone capture or virtual microphone in v1.
+\item
+  Multiple phones: one server, one client in v1.
+\end{itemize}
+
+\end{document}

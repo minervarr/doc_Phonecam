@@ -1,0 +1,934 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{\texorpdfstring{Analysis --- \texttt{libs/camera\_without\_blood} (optional post-v1)}{Analysis --- libs/camera\_without\_blood (optional post-v1)}}\label{analysis--libscamera_without_blood-optional-post-v1}
+
+Status: post-v1 reference analysis, 2026-11-24.
+\textbf{This is not the v1 path.} v1 Android is a self-contained C++
+\texttt{NativeActivity} using Camera2 NDK + MediaCodec NDK in \texttt{android/} (ADR 0009).
+This document is kept for the later RAW/highest-quality track and for adding
+resolution/quality controls to the original recorder app. It must not be used
+to justify linking the recorder into the v1 webcam APK.
+
+Path: \texttt{libs/camera\_without\_blood}
+Remote: \texttt{https://github.com/minervarr/camera\_without\_blood}
+Pinned commit: \texttt{bd1b85b957512685a85780f8464219d65e93ad63}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1. Executive summary}\label{1-executive-summary}
+
+\texttt{camera\_without\_blood} is a mature \textbf{Android camera recorder}, not a webcam
+streamer. It solves hard Camera2/HDR/RAW problems:
+
+\begin{itemize}
+\tightlist
+\item
+  Java Camera2 session for HLG10/HDR and RAW, because the 10-bit dynamic-range
+  profile has no NDK equivalent.
+\item
+  Native Vulkan preview via \texttt{AHardwareBuffer} (\texttt{Renderer::update\_camera\_frame}).
+\item
+  MediaCodec HEVC Main10 encoding with a JNI drain path that delivers codec
+  config + access units to native.
+\item
+  A foreground service + wake lock for background/screen-off capture.
+\item
+  Runtime permission handling via JNI, a native Vulkan UI, orientation, and a
+  clean \texttt{AppView} lifecycle.
+\end{itemize}
+
+It has \textbf{no networking, streaming, webcam mode or desktop client}. Its encoder
+is configured for recording quality (largest sensor resolution, HEVC Main10, up
+to \textasciitilde200 Mbps), which is wrong for a low-latency webcam.
+
+\textbf{v1 decision:} do not use it. Build a direct C++ Camera2/MediaCodec app in
+\texttt{android/} (ADR 0009). The direct path is smaller, faster to iterate, and has
+no Java camera session or ONNX/audio/ISP/muxer baggage.
+
+\textbf{Post-v1 use:} if the RAW/highest-quality track or the recorder\textquotesingle s own
+resolution/quality controls are needed, this document is the starting point.
+Any reuse then must keep the two builds separate: no webcam code in the
+\texttt{camera} APK, and no recorder/ONNX stack in the webcam APK. The rest of this
+document analyzes that option; it is not a v1 task.
+
+Why v1 was changed to the direct path:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{camera\_without\_blood} is a recorder; its encoder is not a webcam profile.
+\item
+  Reusing it unmodified cannot give 720p/1080p H.264; the encoder config is
+  private and hardwired to max-resolution HEVC.
+\item
+  Modifying it first couples v1 to a heavy app with Java/HDR/RAW/AI.
+\item
+  Android\textquotesingle s Camera2 NDK + MediaCodec NDK is the direct, efficient path and is
+  self-contained.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{2. What is in the repository}\label{2-what-is-in-the-repository}
+
+Gradle modules:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Module & Type & Role \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{:camera} & Android library & The whole camera scene: native \texttt{libcamera\_recorder.so}, Java \texttt{HdrCameraSession}, \texttt{CameraActivity}, \texttt{RecordingService}, UI, assets. Produces the \texttt{.aar}. \\
+\texttt{:engine-audio} & Android library & \texttt{audio\_engine}\textquotesingle s Java as a coordinate; not needed for webcam. \\
+\texttt{:demo} & Android app & Thin launcher that opens \texttt{CameraActivity}. The on-device build. \\
+\end{longtable}
+}
+
+Native layout (\texttt{camera/src/main/cpp/}):
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Path & Role & Webcam need \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{main.cc} & \texttt{android\_main}, \texttt{AndroidHost}, \texttt{App} & \textbf{Reuse pattern}; new \texttt{webcam/src/main/cpp/main.cc} instead. \\
+\texttt{app.cc/.hh} & AppView lifecycle, Vulkan, UI, Recorder & \textbf{Reuse pattern}, not the recorder itself. \\
+\texttt{jni/jni\_camera.cc/.hh} & Java \texttt{HdrCameraSession} bridge; preview + record sinks & \textbf{Post-v1 only}; requires a config seam. \\
+\texttt{camera/camera.cc} & Camera2 NDK still/RAW path & Not needed for webcam (live session is Java). \\
+\texttt{camera/still\_writer.cc} & YUV still → PNG & Only needed because \texttt{jni\_camera.cc} implements the JNI still method; keep or stub. \\
+\texttt{camera/dng\_*}, \texttt{hdr\_merge}, \texttt{mtb\_align} & DNG/HDR stills & Not needed. \\
+\texttt{isp/} & RAW16 → Vulkan compute demosaic/PQ → HEVC & \textbf{Not needed} for webcam. \\
+\texttt{recorder/} & Recorder state machine, muxer, audio, finalize & \textbf{Not needed}; webcam has its own controller. \\
+\texttt{audio/} & USB/AAudio + FLAC + DeepFilterNet & \textbf{Not needed} (no audio in v1). \\
+\texttt{muxer/} & MKV via libmatroska & \textbf{Not needed}. \\
+\texttt{ui/ui.cc} & Direct \texttt{Canvas} shutter UI & \textbf{Reuse pattern}; new webcam status UI. \\
+\texttt{logger.cc}, \texttt{permissions.hh}, \texttt{archive.cc} & Logging, JNI permission list, path helper & Reuse the patterns; trim the permission list. \\
+\end{longtable}
+}
+
+Java layout (\texttt{camera/src/main/java/io/nava/camera/}):
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+File & Role & Webcam need \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{HdrCameraSession.java} & Camera2 session, preview HWB, HLG/RAW encoder, encoder drain, stills & \textbf{Post-v1 only}; would need a webcam config/AVC path. \\
+\texttt{RecordingService.java} & Foreground service + partial wake lock & \textbf{Post-v1 only}; v1 has no Java service. \\
+\texttt{CameraActivity.java} & \texttt{AppShellActivity} + host result/launch config & Not needed in the slim webcam app; \texttt{WebcamActivity} replaces it. \\
+\texttt{CameraLauncher.java} & Intent helper & Not needed. \\
+\end{longtable}
+}
+
+Framework pins in this repo:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Repo & Pin & Note \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{Vk\_Canvas\_Lb\_LAW} & \texttt{234295950ddca870602bb160f4c4963e382448ed} & Older than Matrix Player\textquotesingle s \texttt{6292ece}; \textbf{no \texttt{ui/} toolkit}, uses direct \texttt{Canvas}. \\
+\texttt{app\_shell} & \texttt{ec4d8fa5cd0b2e70f07c2c5c538f8be08a254cfb} & Separate submodule; expects \texttt{ui\_min\_text\_size.gen.h} (the camera CMake writes a fallback). \\
+\texttt{audio\_engine} & \texttt{8e549a9caf1aa9fcbac9fe89ea795325d08d2e00} & Not needed for webcam. \\
+\texttt{vulkan\_font\_engine} & \texttt{4dbaf84...} (nested) & Comes with the canvas pin. \\
+\end{longtable}
+}
+
+\textbf{The Android stack and the desktop stack are not the same version.} The
+desktop plan uses Matrix Player\textquotesingle s \texttt{vk\_canvas} \texttt{6292ece} (with \texttt{ui/} and
+\texttt{app\_shell} folded in). This camera app uses the older separate \texttt{app\_shell} and
+no \texttt{ui/}. Do not mix headers or assume \texttt{ui::Context} exists on Android. The
+shared contract between the two is the wire protocol, not UI code.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{3. What was verified on this machine}\label{3-what-was-verified-on-this-machine}
+
+\subsubsection{3.1 Gradle configuration works}\label{31-gradle-configuration-works}
+
+Using Matrix Player\textquotesingle s Gradle 9.5 wrapper (the camera repo does not commit
+\texttt{gradlew}; its \texttt{.gitignore} excludes it):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/code/minervarr/matrix\_player/android}
+\VariableTok{ANDROID\_HOME}\OperatorTok{=}\VariableTok{$HOME}\NormalTok{/Android/Sdk }\VariableTok{ANDROID\_SDK\_ROOT}\OperatorTok{=}\VariableTok{$HOME}\NormalTok{/Android/Sdk }\DataTypeTok{\textbackslash{}}
+  \FunctionTok{sh}\NormalTok{ ./gradlew }\AttributeTok{{-}p}\NormalTok{ \textasciitilde{}/code/minervarr/camera{-}phone{-}desktop/libs/camera\_without\_blood }\DataTypeTok{\textbackslash{}}
+\NormalTok{  :camera:tasks }\AttributeTok{{-}{-}dry{-}run} \AttributeTok{{-}{-}no{-}daemon}
+\CommentTok{\# BUILD SUCCESSFUL}
+\end{Highlighting}
+\end{Shaded}
+
+Installed SDK: platforms \texttt{android-36}, \texttt{android-37.0}, \texttt{android-37.2}; build
+tools 36/37; NDK 29.0.14206865. \texttt{compileSdk\ 37} is present.
+
+\subsubsection{3.2 The full native build currently fails on ONNX Runtime}\label{32-the-full-native-build-currently-fails-on-onnx-runtime}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{...}\NormalTok{ sh ./gradlew }\AttributeTok{{-}p}\NormalTok{ .../libs/camera\_without\_blood :camera:assembleDebug }\AttributeTok{{-}{-}no{-}daemon}
+\CommentTok{\# ninja: error: \textquotesingle{}.../libs/thirdparty/onnxruntime/lib/arm64{-}v8a/libonnxruntime.so\textquotesingle{}}
+\CommentTok{\#   needed by \textquotesingle{}.../libcamera\_recorder.so\textquotesingle{}, missing and no known rule to make it}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{libs/thirdparty/onnxruntime} contains headers only; the \texttt{.so} is git-ignored.
+\texttt{scripts/build\_onnxruntime.sh} builds it from source: \textbf{30--99 minutes, several
+GB, network access}, for the DeepFilterNet audio denoiser. A webcam does not
+need any of it.
+
+This is the strongest argument for a \textbf{slim webcam native target} instead of
+building the full recorder app for the post-v1 track.
+
+\subsubsection{3.3 Other build/repo facts}\label{33-other-buildrepo-facts}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{camera/build.gradle}: \texttt{compileSdk\ 37}, \texttt{minSdk\ 26}, NDK
+  \texttt{29.0.14206865}, \textbf{arm64-v8a only}, no \texttt{targetSdk} (library), \texttt{abiFilters}.
+\item
+  \texttt{demo/build.gradle}: \texttt{targetSdk\ 28}, and it contains a \textbf{hardcoded
+  keystore password} (\texttt{storePassword}/\texttt{keyPassword}) while \texttt{bruno.jks} is
+  absent. Do not reuse that signing config; use debug signing for development
+  and an external keystore for release.
+\item
+  \texttt{gradlew}/\texttt{gradle/} are git-ignored, so a fresh clone cannot build with
+  \texttt{./gradlew} until a wrapper is generated. \texttt{scripts/build.sh} says it will
+  generate one, but it needs a system \texttt{gradle}, which is not installed here.
+  Add a committed wrapper (or use the parent\textquotesingle s wrapper).
+\item
+  \texttt{camera/src/main/cpp/compile\_commands.json} is committed and contains
+  Windows absolute paths. It is stale; remove it from git and ignore it.
+\item
+  \texttt{camera/src/main/assets/shaders/*.spv} are committed even though CMake
+  regenerates them. Decide whether to keep them as a fallback; do not let stale
+  ones mask a shader build failure.
+\item
+  No automated tests. Verification is on-device.
+\item
+  \texttt{settings.gradle} currently includes \texttt{:demo}; \texttt{scripts/build.sh} has a
+  stale "reference-only / placeholder" comment. Clean this up.
+\item
+  \texttt{.gitignore} ignores \texttt{*.so}, \texttt{*.spv}, \texttt{*.jks}, \texttt{gradlew}, which is why the
+  full build is not reproducible from a fresh clone.
+\end{itemize}
+
+Device verification history in \texttt{CLAUDE.md}:
+
+\begin{itemize}
+\tightlist
+\item
+  Galaxy S23 Ultra: RAW\_PQ 4080×3060 at 30 fps, HEVC Main10 PQ.
+\item
+  Moto G06: no RAW; legacy HLG video + YUV→PNG stills; HEVC encoder capped
+  around 1440×1088.
+\end{itemize}
+
+This matters for webcam expectations: do not assume 1080p30 H.264 is
+available on every device; query MediaCodec capabilities and fall back.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{4. Existing pipeline vs webcam requirements}\label{4-existing-pipeline-vs-webcam-requirements}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Requirement & Existing recorder & Webcam needs & Gap \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Capture & Java Camera2, HLG/RAW & Java Camera2 (SDR) & Add a webcam mode that skips HDR/RAW/still streams. \\
+Preview & Java ImageReader → HWB → Renderer & Same & Reuse. \\
+Encoder & Java MediaCodec HEVC Main10, max sensor size, up to \textasciitilde200 Mbps, 1 s GOP & H.264 baseline/main, 720p/1080p, 30 fps, CBR 4--10 Mbps, 1 s GOP, low latency & Add a webcam encoder config; reuse the drain loop. \\
+Output & MKV muxer & Framed TCP & Add \texttt{StreamSink}/\texttt{WebcamStreamer}; no muxer. \\
+Audio & USB/AAudio → FLAC + AI denoise & None in v1 & Exclude audio sources. \\
+Stills & DNG/PNG & None & Skip still streams; keep JNI stubs if needed. \\
+UI & Shutter + PHOTO/VIDEO & Server status, preview, start/stop, pairing & New status UI; reuse Canvas/AppView. \\
+Background & Foreground service + wake lock & Same, desirable & Reuse \texttt{RecordingService}. \\
+Permissions & Camera, audio, storage & Camera, network, foreground service & Trim/declare. \\
+Build & Full app + ORT/ncnn/matroska/FLAC & Camera + canvas + protocol only & Slim CMake target. \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{5. Post-v1 option: slim \texttt{:webcam} module (not v1)}{5. Post-v1 option: slim :webcam module (not v1)}}\label{5-post-v1-option-slim-webcam-module-not-v1}
+
+\textbf{Do not implement this in v1.} It is the option if the project later decides
+to reuse the camera engine for the RAW/high-quality track.
+
+Add a \textbf{new Android application module} to \texttt{camera\_without\_blood}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{camera\_without\_blood/}
+\NormalTok{  webcam/}
+\NormalTok{    build.gradle                 com.android.application}
+\NormalTok{    src/main/AndroidManifest.xml}
+\NormalTok{    src/main/java/io/nava/phonecam/}
+\NormalTok{      WebcamActivity.java        extends io.nava.appshell.AppShellActivity}
+\NormalTok{      (optional) WebcamService.java  if not reusing RecordingService}
+\NormalTok{    src/main/cpp/}
+\NormalTok{      CMakeLists.txt             slim target: libcamera\_recorder.so}
+\NormalTok{      main.cc                    android\_main {-}\textgreater{} WebcamApp}
+\NormalTok{      webcam\_app.cc/.hh          AppView: renderer, preview, UI, server}
+\NormalTok{      webcam\_ui.cc/.hh           direct Canvas status screen}
+\NormalTok{      webcam\_streamer.cc/.hh     TCP server, protocol, sinks}
+\NormalTok{      webcam\_encoder.cc/.hh      config + packet queue (or drive JNI directly)}
+\NormalTok{      protocol/                  shared protocol (see below)}
+\NormalTok{    src/main/assets/shaders/     compiled by CMake}
+\NormalTok{    src/main/assets/fonts/       copied by CMake}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{webcam/build.gradle}:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{namespace\ \textquotesingle{}io.nava.phonecam\textquotesingle{}}
+\item
+  \texttt{applicationId\ \textquotesingle{}io.nerio.phonecam\textquotesingle{}}
+\item
+  \texttt{compileSdk\ 37}, \texttt{targetSdk\ 36}, \texttt{minSdk\ 26}, NDK \texttt{29.0.14206865}
+\item
+  \texttt{abiFilters\ \textquotesingle{}arm64-v8a\textquotesingle{}} for the post-v1 target (the camera/encoder path is
+  device-verified on arm64; x86\_64 emulator support can be added later if
+  MediaCodec allows)
+\item
+  \texttt{externalNativeBuild.cmake.path\ \textquotesingle{}src/main/cpp/CMakeLists.txt\textquotesingle{}}
+\item
+  \texttt{sourceSets.main.java.srcDirs\ +=\ {[}\ \textquotesingle{}../camera/src/main/java\textquotesingle{},\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ //\ HdrCameraSession,\ RecordingService\ \textquotesingle{}../libs/firstparty/app\_shell/platform/android/java\textquotesingle{}\ //\ AppShellActivity\ {]}}
+\item
+  \texttt{sourceSets.main.jniLibs}/assets: let CMake/AGP handle the \texttt{.so} and assets.
+\item
+  Dependencies: none from \texttt{:camera} (that would pull the heavy AAR). The Java
+  source is compiled from the shared source directory; the native library is
+  built by this module.
+\end{itemize}
+
+\texttt{webcam/src/main/AndroidManifest.xml}:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{CAMERA}, \texttt{INTERNET}, \texttt{ACCESS\_NETWORK\_STATE}, \texttt{ACCESS\_WIFI\_STATE},
+  \texttt{FOREGROUND\_SERVICE}, \texttt{FOREGROUND\_SERVICE\_CAMERA}, \texttt{WAKE\_LOCK}.
+\item
+  \texttt{WebcamActivity} as \texttt{android.app.NativeActivity}, \texttt{android.app.lib\_name}
+  = \texttt{camera\_recorder} (the Java \texttt{HdrCameraSession} static block loads that
+  name), \texttt{configChanges} as in the camera app.
+\item
+  \texttt{io.nava.camera.RecordingService} with \texttt{foregroundServiceType="camera"}
+  (no microphone in v1).
+\item
+  No \texttt{CameraActivity}/\texttt{CameraLauncher} needed; they can stay compiled but not
+  declared.
+\end{itemize}
+
+\subsubsection{5.0 First: a camera profile/config seam (not a whole module)}\label{50-first-a-camera-profileconfig-seam-not-a-whole-module}
+
+Do this before the \texttt{:webcam} module. It is the ``resolution and simpler
+configurations'' layer the project actually needs.
+
+Add a small, generic value object in the camera app:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{io.nava.camera.CameraConfig}
+\NormalTok{  int     width}
+\NormalTok{  int     height}
+\NormalTok{  int     fps}
+\NormalTok{  int     bitrate}
+\NormalTok{  String  codec          // "h264" | "hevc"}
+\NormalTok{  int     facing         // front | back | external}
+\NormalTok{  Mode    mode           // RECORD | WEBCAM}
+\NormalTok{  boolean hdr            // only meaningful for RECORD}
+\end{Highlighting}
+\end{Shaded}
+
+Add to \texttt{HdrCameraSession}:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{setConfig(CameraConfig)} --- call before \texttt{startPreview()}.
+\item
+  \texttt{getActiveConfig()} --- the actual values after capability validation, not
+  the requested ones.
+\item
+  \texttt{listCapabilities()} --- cameras, facing, sensor orientation, supported
+  sizes/fps, encoder codecs/profiles. A JSON string over JNI is enough for
+  v1; do not add a new serialization dependency.
+\item
+  A \texttt{configureEncoder()} branch:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    no config set: preserve today's recorder behavior exactly (HEVC Main10,
+    max resolution, existing bitrate heuristic);
+  \item
+    \texttt{WEBCAM}: AVC/H.264 (fallback HEVC only if explicitly allowed), requested
+    size/fps, CBR where supported, 1 s GOP, SDR BT.709 limited, no RAW/still
+    readers.
+  \end{itemize}
+\item
+  \texttt{pickCamera(facing)} instead of \texttt{pickBackCamera()} when a config is set.
+\item
+  ``Closest supported'' fallback: choose the nearest advertised resolution/fps
+  and report the actual values; never silently pick an unadvertised mode.
+\item
+  The recorder's \texttt{CameraActivity}/\texttt{Recorder} code stays untouched; a caller
+  without a config gets the old behavior.
+\end{itemize}
+
+This seam benefits \textbf{both} products: the recorder can later expose resolution
+and fps choices, and the webcam module gets a supported profile without
+hardcoding.
+
+Only after this exists does \texttt{:webcam} become a thin network/UI module.
+
+\subsubsection{5.1 Native target}\label{51-native-target}
+
+\texttt{webcam/src/main/cpp/CMakeLists.txt} builds a \textbf{slim} \texttt{camera\_recorder}
+shared library. The camera app\textquotesingle s \texttt{app\_shell} pin expects a generated
+\texttt{ui\_min\_text\_size.gen.h}; generate the same fallback the camera app writes
+(\texttt{kMinReadableTextSizePx\ =\ 8.0f}) before \texttt{add\_subdirectory(app\_shell)}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{set}\NormalTok{(}\VariableTok{\_gen\_dir} \DecValTok{$\{CMAKE\_BINARY\_DIR\}}\NormalTok{/generated)}
+\KeywordTok{file}\NormalTok{(}\OtherTok{MAKE\_DIRECTORY} \DecValTok{$\{}\VariableTok{\_gen\_dir}\DecValTok{\}}\NormalTok{)}
+\KeywordTok{file}\NormalTok{(}\OtherTok{WRITE} \DecValTok{$\{}\VariableTok{\_gen\_dir}\DecValTok{\}}\NormalTok{/ui\_min\_text\_size.gen.h}
+    \StringTok{"// Auto{-}generated fallback for cross{-}compilation.}\SpecialCharTok{\textbackslash{}n}\StringTok{"}
+    \StringTok{"\#pragma once}\SpecialCharTok{\textbackslash{}n}\StringTok{"}
+    \StringTok{"static constexpr float kMinReadableTextSizePx = 8.0f;}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Then the slim target:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{set}\NormalTok{(}\DecValTok{CAMERA\_ROOT} \DecValTok{$\{CMAKE\_CURRENT\_SOURCE\_DIR\}}\NormalTok{/../../../..)  }\CommentTok{\# webcam/src/main/cpp {-}\textgreater{} camera\_without\_blood}
+\KeywordTok{set}\NormalTok{(CAMERA\_CPP  }\DecValTok{$\{CAMERA\_ROOT\}}\NormalTok{/camera/src/main/cpp)}
+\KeywordTok{set}\NormalTok{(CANVAS\_DIR  }\DecValTok{$\{CAMERA\_ROOT\}}\NormalTok{/libs/firstparty/Vk\_Canvas\_Lb\_LAW)}
+\KeywordTok{set}\NormalTok{(APP\_SHELL\_DIR }\DecValTok{$\{CAMERA\_ROOT\}}\NormalTok{/libs/firstparty/app\_shell)}
+\KeywordTok{set}\NormalTok{(NATIVE\_GLUE }\DecValTok{$\{ANDROID\_NDK\}}\NormalTok{/sources/android/native\_app\_glue)}
+\CommentTok{\# PHONECAM\_PROTOCOL\_DIR is passed by the parent build/script.}
+
+\KeywordTok{add\_library}\NormalTok{(}\BaseNTok{camera\_recorder} \OtherTok{SHARED}
+\NormalTok{    main.cc}
+\NormalTok{    webcam\_app.cc}
+\NormalTok{    webcam\_ui.cc}
+\NormalTok{    webcam\_streamer.cc}
+
+    \CommentTok{\# Shared camera bridge (no recorder, no ISP, no muxer)}
+    \DecValTok{$\{CAMERA\_CPP\}}\NormalTok{/jni/jni\_camera.cc}
+    \DecValTok{$\{CAMERA\_CPP\}}\NormalTok{/logger.cc}
+    \DecValTok{$\{CAMERA\_CPP\}}\NormalTok{/camera/still\_writer.cc   }\CommentTok{\# only for the JNI still symbol}
+    \DecValTok{$\{CANVAS\_DIR\}}\NormalTok{/platform/android/android\_platform.cc}
+    \DecValTok{$\{NATIVE\_GLUE\}}\NormalTok{/android\_native\_app\_glue.c}
+
+    \CommentTok{\# Shared protocol implementation}
+    \DecValTok{$\{PHONECAM\_PROTOCOL\_DIR\}}\NormalTok{/protocol.cc}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+It links:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{vk\_canvas\_core app\_shell app\_shell\_android}
+\FunctionTok{android log vulkan}
+\end{Highlighting}
+\end{Shaded}
+
+It does \textbf{not} add \texttt{ncnn}, \texttt{onnxruntime}, \texttt{FLAC}, \texttt{libebml}, \texttt{libmatroska},
+\texttt{soxr}, \texttt{kiss\_fft}, \texttt{usb1}, \texttt{aaudio}, or the ISP/audio/muxer sources. That is
+the point: a webcam APK does not need a 30--99 minute ONNX build or a multi-GB
+native tree.
+
+\subsubsection{5.2 Java changes (additive, shared with the recorder)}\label{52-java-changes-additive-shared-with-the-recorder}
+
+\texttt{HdrCameraSession.java}:
+
+\begin{itemize}
+\tightlist
+\item
+  Add a \texttt{webcamMode} field and \texttt{setWebcamConfig(int\ w,\ int\ h,\ int\ fps,\ int\ bitrate,\ String\ codec,\ int\ facing)}.
+\item
+  In \texttt{startPreview}:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    if \texttt{webcamMode}, skip the RAW reader and still reader setup;
+  \item
+    choose \texttt{recordWidth/Height} from the requested size (clamped to advertised
+    sizes; default 1280×720);
+  \item
+    choose a small preview size;
+  \item
+    call \texttt{configureWebcamEncoder()} instead of \texttt{configureEncoder()};
+  \item
+    \texttt{pickCamera(facing)} instead of \texttt{pickBackCamera()}.
+  \end{itemize}
+\item
+  \texttt{configureWebcamEncoder()}:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{MediaCodec.createEncoderByType(MIMETYPE\_VIDEO\_AVC)}; fall back to HEVC only
+    if AVC is unavailable and the desktop advertised HEVC (v1 does not).
+  \item
+    \texttt{COLOR\_FormatSurface}, requested width/height, fps 30,
+    \texttt{KEY\_BIT\_RATE} (e.g. 6 Mbps at 1080p, 3 Mbps at 720p),
+    \texttt{KEY\_BITRATE\_MODE\ =\ BITRATE\_MODE\_CBR} (fallback VBR),
+    \texttt{KEY\_I\_FRAME\_INTERVAL\ =\ 1},
+    \texttt{KEY\_PROFILE\ =\ AVCProfileMain} (fallback baseline/default),
+    \texttt{KEY\_PRIORITY\ =\ 0} (realtime) and, where supported, \texttt{KEY\_OPERATING\_RATE}
+    or \texttt{KEY\_LATENCY}.
+  \item
+    No BT.2020/HLG/PQ color tags; SDR BT.709 limited is the webcam default.
+  \end{itemize}
+\item
+  \texttt{startRecording}/\texttt{stopRecording}: reuse the legacy branch; it already starts
+  the encoder, adds the surface to the repeating request, drains output and
+  calls \texttt{nativeOnVideoFormat}/\texttt{nativeOnVideoPacket}.
+\item
+  Keep the raw/still code paths for the recorder; they are simply unused in
+  webcam mode.
+\item
+  Add a camera-facing selector; recreate the session on change (a visible
+  reconfiguration is acceptable).
+\end{itemize}
+
+\texttt{jni\_camera.cc}:
+
+\begin{itemize}
+\tightlist
+\item
+  Add \texttt{hdr\_set\_webcam\_config(...)} mapping to the Java setter.
+\item
+  Keep \texttt{hdr\_start\_preview}, \texttt{hdr\_start\_recording}, \texttt{hdr\_stop\_recording}.
+\item
+  \texttt{RecordSink} already gives native exactly what the streamer needs: CSD +
+  access units + PTS + keyframe.
+\item
+  \texttt{PreviewSink} already gives the HWB for the phone UI.
+\item
+  Provide no-op implementations for still/raw/USB sinks if the slim target does
+  not use them; the Java methods are never called in webcam mode.
+\end{itemize}
+
+\subsubsection{\texorpdfstring{5.3 Native \texttt{WebcamApp}}{5.3 Native WebcamApp}}\label{53-native-webcamapp}
+
+Keep it small and separate from \texttt{Recorder}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{WebcamApp : AppView}
+\NormalTok{  host\_ (AndroidHost)}
+\NormalTok{  renderer\_ (vk\_canvas Renderer)}
+\NormalTok{  canvas\_/font\_/ui\_}
+\NormalTok{  WebcamStreamer server\_}
+\NormalTok{  jni::hdr\_init(preview, record, ...)}
+\NormalTok{  onAppForegrounded: hdr\_start\_preview(); server\_.start()}
+\NormalTok{  onAppBackgrounded: keep streaming (RecordingService + wake lock) or stop;}
+\NormalTok{                    v1 may keep it alive because the service holds the camera}
+\NormalTok{  onSurfaceLost/Recreated: renderer only; camera survives}
+\NormalTok{  shutdown: server\_.stop(); hdr\_stop\_recording(); hdr\_stop\_preview()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  Preview sink: \texttt{renderer\_-\textgreater{}update\_camera\_frame(hb,\ release)}.
+\item
+  Record sink: enqueue CSD/packets to \texttt{WebcamStreamer}; never block the Java
+  drain thread (bounded queue, drop old non-key frames).
+\item
+  Server: one client, protocol from \texttt{docs/PROTOCOL.md}, control messages map to
+  \texttt{hdr\_set\_webcam\_config} / start/stop / keyframe request.
+\item
+  UI: direct \texttt{Canvas} (the older \texttt{Vk\_Canvas} pin has no \texttt{ui::Context}):
+  preview + status + server address/code + Start/Stop; keep it simple.
+\end{itemize}
+
+\subsubsection{5.4 Protocol sharing}\label{54-protocol-sharing}
+
+The desktop \texttt{core/} and the Android \texttt{webcam/} need the same framing/control
+code. Options, in order:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Shared directory in this parent repo} (\texttt{shared/protocol/}), passed to the
+  Android CMake as \texttt{-DPHONECAM\_PROTOCOL\_DIR=...}. Best for this integration
+  repo; one source of truth.
+\item
+  A tiny \texttt{phonecam\_protocol} git submodule under
+  \texttt{camera\_without\_blood/libs/firstparty/}, if the camera app must build
+  standalone.
+\item
+  Duplicate from the spec only as a last resort; the protocol is small but
+  drift is a real risk.
+\end{enumerate}
+
+Do not put the protocol inside the desktop \texttt{core/} and include it from Android
+by relative path across a submodule; that breaks standalone builds.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{6. Alternative considered: add webcam mode to the full \texttt{:camera} app}{6. Alternative considered: add webcam mode to the full :camera app}}\label{6-alternative-considered-add-webcam-mode-to-the-full-camera-app}
+
+Pros:
+
+\begin{itemize}
+\tightlist
+\item
+  One APK with recording + webcam.
+\item
+  No new module; reuse \texttt{Recorder}/\texttt{App}/UI directly.
+\item
+  Least new file structure.
+\end{itemize}
+
+Cons:
+
+\begin{itemize}
+\tightlist
+\item
+  Requires the full ONNX Runtime build (30--99 min) or a missing \texttt{.so}.
+\item
+  Ships ncnn, ONNX, audio, muxer, ISP, FLAC and matroska in a webcam APK.
+\item
+  \texttt{Recorder} is a recording state machine with muxer/audio/finalize; using it
+  for streaming means adding a mode to a class whose contract is "write a
+  file", not "stream".
+\item
+  The full app\textquotesingle s camera pipeline is tuned for recording quality; webcam needs
+  a different encoder profile anyway.
+\item
+  A large APK and a heavy build make iteration slow.
+\end{itemize}
+
+Verdict: keep the recorder app as-is; this is a post-v1 option. v1 uses the
+self-contained C++ Camera2/MediaCodec app. If a combined app is ever wanted,
+add a product flavor that shares the native target, not the ORT stack.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{7. Concrete changes required in \texttt{camera\_without\_blood}}{7. Concrete changes required in camera\_without\_blood}}\label{7-concrete-changes-required-in-camera_without_blood}
+
+These are the work items for the next agent; the parent repo\textquotesingle s docs must point
+to them.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Repo hygiene}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Commit a Gradle wrapper (\texttt{gradlew}, \texttt{gradlew.bat}, \texttt{gradle/wrapper/*}) or
+    add a parent build script that uses Matrix Player\textquotesingle s wrapper. Remove
+    \texttt{gradle/} and \texttt{gradlew} from \texttt{.gitignore} if committing.
+  \item
+    Remove \texttt{demo/build.gradle}\textquotesingle s hardcoded keystore password. Use debug
+    signing for development; read release secrets from environment/keystore
+    outside the tree. Do not reuse \texttt{bruno.jks}.
+  \item
+    Remove \texttt{camera/src/main/cpp/compile\_commands.json} from git; add it to
+    \texttt{.gitignore}.
+  \item
+    Decide whether committed \texttt{.spv} assets are a fallback; if not, remove
+    them and ignore \texttt{*.spv} only in the build output, not the source asset
+    directory.
+  \item
+    Clean the stale \texttt{settings.gradle}/\texttt{scripts/build.sh} demo placeholder.
+  \end{itemize}
+\item
+  \textbf{Add \texttt{:webcam} module} as described in §5.
+\item
+  \textbf{Parameterize \texttt{HdrCameraSession}} for webcam config, AVC, facing, and
+  request sizes. Keep the recorder behavior unchanged when \texttt{webcamMode} is
+  false.
+\item
+  \textbf{Add \texttt{jni::hdr\_set\_webcam\_config}} and no-op sinks for unused paths.
+\item
+  \textbf{Add the native \texttt{WebcamApp}/streamer/UI} and the shared protocol.
+\item
+  \textbf{Declare network/foreground permissions} in the webcam manifest; keep the
+  camera permission request path (JNI \texttt{checkSelfPermission}/\texttt{requestPermissions}
+  already exists in \texttt{permissions.hh}; trim the list to camera only for webcam).
+\item
+  \textbf{Add the recorder\textquotesingle s own resolution/quality controls}: use the same
+  \texttt{CameraConfig}/capability seam to expose resolution, fps, bitrate and
+  record/webcam mode in the camera UI. Keep RAW/PQ as the opt-in
+  highest-quality mode, not the forced default.
+\item
+  \textbf{Add a device test log}: install the webcam APK, confirm preview, stream
+  start/stop, foreground/background, screen-off, reconnect.
+\item
+  \textbf{Optional slim recorder}: add \texttt{CAMERA\_WEBCAM\_ONLY} to the existing
+  \texttt{:camera} CMake later if the user wants a single small APK. Not required for
+  the \texttt{:webcam} module.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{8. Compatibility and risks}\label{8-compatibility-and-risks}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Risk & Impact & Mitigation \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Android and desktop use different \texttt{vk\_canvas}/\texttt{app\_shell} pins & UI code cannot be shared; headers drift & Share only the protocol; keep Android on the camera repo\textquotesingle s pins; upgrade later as a deliberate change. \\
+\texttt{HdrCameraSession} is tuned for HEVC/HLG & Webcam H.264 config is a new branch & Additive \texttt{webcamMode}; do not change the recorder path. \\
+Some devices lack a low-latency AVC encoder at 1080p30 & Lower resolution/bitrate or fall back to HEVC later & Query \texttt{MediaCodecInfo.VideoCapabilities}; advertise actual values; fall back to 720p. \\
+Java encoder drain uses a 10 ms dequeue timeout & Latency/jitter & Fine for 30 fps; add a bounded send queue and a keyframe request on overflow. \\
+Front/back switch requires session recreation & Brief preview gap & Accept and show "reconfiguring"; do not pretend seamless. \\
+Foreground service type includes microphone in the current manifest & Unnecessary permission on webcam & Use a webcam manifest with \texttt{camera} only; keep microphone for the recorder app. \\
+\texttt{camera} app\textquotesingle s \texttt{RecordingService} notification says "Camera active" & Cosmetic & Rename/parameterize for webcam later. \\
+Full camera app has no tests & Regressions & Add unit tests for the new protocol/queue; device test matrix. \\
+The camera repo\textquotesingle s \texttt{.gitignore} hides the wrapper and binaries & Fresh clone cannot build & Commit wrapper; document \texttt{libs/thirdparty/onnxruntime} only for the full recorder. \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{9. Can we avoid modifying \texttt{camera\_without\_blood}? (post-v1)}{9. Can we avoid modifying camera\_without\_blood? (post-v1)}}\label{9-can-we-avoid-modifying-camera_without_blood-post-v1}
+
+This section applies only if the post-v1 track chooses to reuse the recorder.
+It does not affect v1, which does not use this project at all.
+
+Short answer: \textbf{not for a proper webcam.} The app exposes no public seam for
+the webcam profile. \texttt{HdrCameraSession} has no public setter for resolution,
+codec, bitrate or GOP; \texttt{configureEncoder()} is private and hardcodes HEVC
+Main10, the largest sensor resolution and a bitrate derived from that
+resolution. Its preview is around 480--720 px wide and is delivered only to the
+app\textquotesingle s own native renderer; its encoded packets are delivered only to its own
+\texttt{RecordSink}/recorder.
+
+The options, in order of product quality:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Option & What it means & Verdict \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{A. Small additive config seam + a separate \texttt{:webcam} module} & Add a \texttt{CameraConfig}/capability API to \texttt{HdrCameraSession} (resolution, fps, bitrate, codec, facing, record/webcam mode) with an AVC-720p/1080p branch; add \texttt{hdr\_set\_config}/\texttt{hdr\_list\_capabilities} to \texttt{jni\_camera}; keep the recorder path unchanged. & \textbf{Post-v1 recommended if this track is revived.} The recording behavior is untouched, the change is upstreamable, and a webcam profile becomes possible. \\
+\textbf{B. Strict no-modification, separate camera path} & Do not touch \texttt{camera\_without\_blood}; write a new Camera2/MediaCodec webcam session in our module. & Works, but discards most of the camera app\textquotesingle s value; it is a new camera implementation. \\
+\textbf{C. Copy the sources into our module} & Vendor an unmodified upstream copy, then modify the copy. Upstream stays clean. & Upstream untouched, but you maintain a fork/copy; not recommended. \\
+\textbf{D. Unmodified max-quality tap} & Build a native lib from the unmodified Java/native sources and receive \texttt{RecordSink} packets; no Java change. & Technically works, but the stream is max-resolution HEVC Main10 at up to \textasciitilde200 Mbps. Not viable over Wi-Fi and very heavy to decode. \\
+\textbf{E. Unmodified preview + own encoder} & Use the unmodified preview HWB and feed our own encoder via EGL/GLES. & Preview is \textasciitilde480--720 px; not a quality webcam. Full-res RAW16 would require reimplementing the ISP. \\
+\end{longtable}
+}
+
+Reflection into private fields is technically possible but brittle, version-
+sensitive and effectively a hidden modification. Do not do it.
+
+\textbf{Post-v1 recommendation:} option A. The diff is small and additive:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{CameraConfig} + \texttt{HdrCameraSession.setConfig(...)},
+  \texttt{getActiveConfig()}, \texttt{listCapabilities()}, a \texttt{pickCamera(facing)} helper and
+  an AVC/720p/1080p branch in the encoder configuration.
+\item
+  \texttt{jni\_camera.\{hh,cc\}}: \texttt{hdr\_set\_config(...)} and
+  \texttt{hdr\_list\_capabilities(...)}.
+\item
+  No changes to \texttt{Recorder}, \texttt{App}, the ISP, audio, muxer, stills or the demo.
+\end{itemize}
+
+If the answer is "no changes at all", choose option B and accept that the
+Android camera implementation is no longer "most of the library"; it becomes a
+new, smaller webcam session.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{10. What stays from the previous plan}\label{10-what-stays-from-the-previous-plan}
+
+\begin{itemize}
+\tightlist
+\item
+  The wire protocol in \texttt{docs/PROTOCOL.md} is unchanged: control JSON, binary
+  media framing, H.264, pairing, discovery.
+\item
+  The desktop app (Linux first) is unchanged: \texttt{vk\_canvas} + \texttt{app\_shell} from
+  Matrix Player, FFmpeg decode, \texttt{v4l2loopback}.
+\item
+  The transport plan is unchanged: Wi-Fi TCP first, \texttt{adb\ forward} second, AOA
+  later.
+\item
+  The Linux virtual-camera design is unchanged.
+\item
+  The Windows virtual-camera spike is unchanged.
+\end{itemize}
+
+What changed: v1 Android is \textbf{not} an extension of \texttt{camera\_without\_blood}.
+It is a self-contained C++ Camera2/MediaCodec app in \texttt{android/}. This document
+is the post-v1 RAW/high-quality reference, not the current build.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{11. First commands for the next session (v1)}\label{11-first-commands-for-the-next-session-v1}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ /home/nerio/code/minervarr/camera{-}phone{-}desktop}
+
+\CommentTok{\# v1 does not need the camera recorder. Keep it uninitialized for a lean build.}
+\CommentTok{\# git submodule update {-}{-}init libs/camera\_without\_blood   \# optional post{-}v1 only}
+
+\CommentTok{\# Android v1: create/enter android/, then:}
+\BuiltInTok{cd}\NormalTok{ android}
+\FunctionTok{sh}\NormalTok{ gradlew assembleDebug}
+\ExtensionTok{adb}\NormalTok{ install }\AttributeTok{{-}r}\NormalTok{ app/build/outputs/apk/debug/app{-}arm64{-}v8a{-}debug.apk}
+\ExtensionTok{adb}\NormalTok{ logcat }\AttributeTok{{-}s}\NormalTok{ PhoneCam:V AndroidHost:V}
+\end{Highlighting}
+\end{Shaded}
+
+The camera recorder\textquotesingle s Gradle/ONNX/RAW commands are not part of v1. They are
+only relevant if the post-v1 track is explicitly started.
+
+\end{document}

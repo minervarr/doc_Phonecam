@@ -1,0 +1,175 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{ADR 0009 --- v1 Android path: self-contained C++ Camera2/MediaCodec}\label{adr-0009--v1-android-path-self-contained-c-camera2mediacodec}
+
+Status: accepted, 2026-11-24. Supersedes ADR 0008 for v1.
+
+\subsection{Context}\label{context}
+
+The project initially considered building the Android webcam on top of the
+existing \texttt{camera\_without\_blood} recorder. That app has a mature Camera2/RAW/ISP
+pipeline, but it is a recorder: its encoder is hardcoded to maximum-resolution
+HEVC Main10, its camera session is Java, and its useful webcam seam would
+require modifying \texttt{HdrCameraSession}. Building the full recorder also requires
+ONNX Runtime and pulls audio/ISP/muxer/AI that a webcam does not need.
+
+The project owner wants:
+
+\begin{itemize}
+\tightlist
+\item
+  the camera recorder APK to stay free of webcam code and unrelated packages;
+\item
+  the webcam app to be self-contained and lean;
+\item
+  the most direct, efficient Android camera path for v1;
+\item
+  no Java UI; JNI only where there is no native way;
+\item
+  RAW/highest-quality work deferred to a later track.
+\end{itemize}
+
+\subsection{Decision}\label{decision}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{v1 Android is a self-contained C++ \texttt{NativeActivity} in this repo\textquotesingle s
+  \texttt{android/}.} It uses:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Camera2 NDK (\texttt{ACameraManager}, \texttt{ACameraDevice}, \texttt{ACaptureSession},
+    \texttt{AImageReader});
+  \item
+    MediaCodec NDK (\texttt{AMediaCodec}) H.264 surface input;
+  \item
+    \texttt{AHardwareBuffer} preview into \texttt{vk\_canvas};
+  \item
+    \texttt{app\_shell} Android host and native Vulkan UI;
+  \item
+    the shared protocol.
+  \end{itemize}
+\item
+  \textbf{No Java UI and no Java camera service in v1.} The only JNI is the runtime
+  camera-permission request (\texttt{checkSelfPermission}/\texttt{requestPermissions} +
+  poll), which has no NDK equivalent. If a second JNI use appears, it needs a
+  written reason.
+\item
+  \textbf{\texttt{camera\_without\_blood} is not a v1 dependency.} It remains in the tree
+  as an optional post-v1 reference for RAW/high-quality capture and for the
+  recorder\textquotesingle s own resolution/quality controls. Do not compile or link it in the
+  webcam APK. Do not add webcam code to the recorder.
+\item
+  \textbf{v1 streams in the foreground only.} Background/screen-off streaming
+  requires a Java foreground service; it is deferred. The app keeps the
+  screen awake while previewing/streaming.
+\item
+  \textbf{v1 codec is H.264 via AMediaCodec NDK}, baseline/main, no B-frames,
+  1 s GOP, CBR/low-latency where supported. HEVC/RAW/PQ is post-v1.
+\item
+  \textbf{Resolution/quality controls for the original camera app} are a separate
+  post-v1 task in \texttt{camera\_without\_blood}; they are not part of the webcam v1
+  build.
+\end{enumerate}
+
+\subsection{Consequences}\label{consequences}
+
+\begin{itemize}
+\tightlist
+\item
+  The v1 APK is small and independent: no ONNX, ncnn, matroska, FLAC, libusb,
+  audio engine, ISP or camera recorder.
+\item
+  The Android app uses the same framework family as the desktop
+  (\texttt{vk\_canvas} + \texttt{app\_shell}), reducing version skew.
+\item
+  The recorder remains untouched; webcam and recorder can evolve separately.
+\item
+  Background streaming is a known v1 limitation, not a hidden bug.
+\item
+  RAW/high-quality work is deliberately late; the direct Camera2 + hardware
+  encoder path is the product default.
+\item
+  The one Java/JNI exception (runtime permission) is documented and isolated.
+\end{itemize}
+
+\subsection{Alternatives rejected}\label{alternatives-rejected}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Use \texttt{camera\_without\_blood} unmodified}: its encoder is max-resolution
+  HEVC, not a webcam; no public config seam.
+\item
+  \textbf{Modify \texttt{camera\_without\_blood} first}: technically viable but couples v1 to
+  a heavy recorder and its ONNX/audio/ISP stack; deferred.
+\item
+  \textbf{Java Camera2/MediaCodec}: fast to write, but violates the no-Java-UI /
+  native-first requirement and adds a second app surface.
+\item
+  \textbf{RAW/Vulkan ISP for v1}: more GPU/CPU, more code, higher latency, not the
+  efficient default.
+\item
+  \textbf{Background service in v1}: requires Java; not needed for the first
+  vertical slice.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,737 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Tasks}\label{tasks}
+
+Status: granular checklist for the implementation. \texttt{ROADMAP.md} owns the phase
+gates; this file owns the work items. Check items only when the acceptance
+criterion is evidenced (command output, test, screenshot, device log), not
+because the file exists.
+
+Legend: \texttt{{[}\ {]}} pending, \texttt{{[}\textasciitilde{}{]}} in progress, \texttt{{[}x{]}} done, \texttt{{[}!{]}} blocked.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Phase 0 --- Documentation, handoff and Android base analysis}\label{phase-0--documentation-handoff-and-android-base-analysis}
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  P0.1 Write \texttt{README.md}, \texttt{ROADMAP.md}, \texttt{ARCHITECTURE.md}, \texttt{AGENTS.md}.
+\item[$\boxtimes$]
+  P0.2 Write \texttt{docs/PROTOCOL.md} (framing, control, state machine).
+\item[$\boxtimes$]
+  P0.3 Write \texttt{docs/PLATFORMS.md}, \texttt{docs/TESTING.md}, \texttt{docs/REUSE.md},
+  \texttt{docs/UI.md}, \texttt{docs/BOOTSTRAP.md}, \texttt{docs/TASKS.md}.
+\item[$\boxtimes$]
+  P0.4 Write \texttt{docs/decisions/} (accepted and open decisions).
+\item[$\boxtimes$]
+  P0.5 Write \texttt{.opencode/\{status,context,todo\}.md}.
+\item[$\boxtimes$]
+  P0.6 Add \texttt{LICENSE} (AGPL-3.0) and \texttt{.gitignore}.
+\item[$\boxtimes$]
+  P0.7 Add \texttt{cmake/PhoneCamSlangc.cmake} + \texttt{cmake/PhoneCamFonts.cmake}.
+\item[$\boxtimes$]
+  P0.8 Add build/bootstrap helper scripts.
+\item[$\boxtimes$]
+  P0.9 Analyze \texttt{libs/camera\_without\_blood}; record the post-v1
+  RAW/high-quality reference and the v1 direct-path decision.
+\item[$\boxtimes$]
+  P0.10 Keep \texttt{libs/camera\_without\_blood} as an optional submodule at
+  \texttt{bd1b85b...}; v1 does not initialize/build it.
+\end{itemize}
+
+\textbf{Gate:} a new engineer can name the next file, command and acceptance test
+without asking a question.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Phase 1A --- Self-contained Android shell}\label{phase-1a--self-contained-android-shell}
+
+\subsubsection{P1A.1 Framework initialization}\label{p1a1-framework-initialization}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Add \texttt{framework/vk\_canvas} at \texttt{6292ece...} and \texttt{assets/fonts} at \texttt{0bb1f80...}.
+\item[$\square$]
+  Initialize only \texttt{framework/vk\_canvas} and \texttt{assets/fonts} for v1.
+\item[$\square$]
+  Vendor \texttt{nlohmann/json} 3.11.3; record sha256.
+\item[$\square$]
+  Keep \texttt{libs/camera\_without\_blood} optional/uninitialized; do not build it.
+\item[$\square$]
+  Confirm no audio/archive/sqlite/soxr/libjpeg/ONNX/ncnn in v1.
+\end{itemize}
+
+\subsubsection{P1A.2 Android Gradle project}\label{p1a2-android-gradle-project}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \texttt{android/} project: AGP 9.2.0, Gradle 9.5.0 wrapper, compile/target 36,
+  min 26, NDK 29, arm64-v8a.
+\item[$\square$]
+  Manifest: \texttt{android.app.NativeActivity}, lib \texttt{phonecam\_android},
+  CAMERA/INTERNET/network state/wake lock; no Java service, no storage, no
+  RECORD\_AUDIO.
+\item[$\square$]
+  \texttt{main.cc} defines \texttt{android\_main}; \texttt{AndroidHost(state,nullptr,nullptr,false)}.
+\item[$\square$]
+  \texttt{-u\ ANativeActivity\_onCreate}; \texttt{merge*Assets} depends on \texttt{buildCMake*}.
+\end{itemize}
+
+\subsubsection{P1A.3 Native CMake}\label{p1a3-native-cmake}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Add \texttt{vk\_canvas/core} + \texttt{app\_shell} with \texttt{APP\_SHELL\_NATIVE\_APP\_GLUE\_DIR}.
+\item[$\square$]
+  Compile shaders + copy fonts.
+\item[$\square$]
+  Sources: main, phonecam\_app, android\_camera, android\_encoder,
+  android\_streamer, android\_platform, native glue, shared protocol.
+\item[$\square$]
+  Link \texttt{app\_shell\ app\_shell\_android\ vk\_canvas\_core\ android\ log\ vulkan\ camera2ndk\ mediandk}.
+\item[$\square$]
+  No camera\_without\_blood/ONNX/ncnn/matroska/FLAC/ISP/audio.
+\end{itemize}
+
+\subsubsection{P1A.4 Camera2 NDK preview + permission}\label{p1a4-camera2-ndk-preview--permission}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \texttt{ACameraManager} enumerate/open; \texttt{AImageReader} private + GPU sampled.
+\item[$\square$]
+  Capture session with preview reader.
+\item[$\square$]
+  HWB -\textgreater{} \texttt{Renderer::update\_camera\_frame}; release exactly once.
+\item[$\square$]
+  Runtime permission JNI + poll; no Java class.
+\item[$\square$]
+  Foreground-only lifecycle; keep screen awake.
+\end{itemize}
+
+\subsubsection{P1A.5 Native UI shell}\label{p1a5-native-ui-shell}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Preview + "PhoneCam" + status + IP/port + pairing placeholder +
+  Start/Stop server stub.
+\item[$\square$]
+  \texttt{Host::setKeepAwake} while previewing.
+\item[$\square$]
+  Surface lost/recreated handling.
+\end{itemize}
+
+\subsubsection{P1A.6 Build and evidence}\label{p1a6-build-and-evidence}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \texttt{scripts/android/build.sh} targets \texttt{android/}.
+\item[$\square$]
+  APK builds/installs; preview visible; assets present.
+\item[$\square$]
+  \texttt{readelf}/APK sanity: no camera recorder/ONNX/ncnn/matroska/FLAC.
+\item[$\square$]
+  Record commands, APK size, logcat, screenshot.
+\end{itemize}
+
+\textbf{Gate 1A:} self-contained APK shows live Camera2 preview; no recorder
+dependency.
+
+\subsection{Phase 1B --- Desktop shell}\label{phase-1b--desktop-shell}
+
+\subsubsection{P1B.1 Desktop CMake and assets}\label{p1b1-desktop-cmake-and-assets}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Root \texttt{CMakeLists.txt} with C++17, Vulkan, Threads, FFmpeg find.
+\item[$\square$]
+  \texttt{cmake/PhoneCamSlangc.cmake} resolves \texttt{slangc}.
+\item[$\square$]
+  \texttt{cmake/PhoneCamFonts.cmake} copies the allowlist to \texttt{\textless{}exe\textgreater{}/fonts}.
+\item[$\square$]
+  Compile all shaders (graphics, MSDF, compute).
+\item[$\square$]
+  \texttt{copy\_shader\_assets} ALL target copies \texttt{\textless{}build\textgreater{}/assets} next to the exe
+  and depends on all shader targets.
+\item[$\square$]
+  Set all \texttt{APP\_SHELL\_*} names before \texttt{add\_subdirectory(app\_shell)}.
+\end{itemize}
+
+\subsubsection{P1B.2 Portable core skeleton}\label{p1b2-portable-core-skeleton}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \texttt{core/CMakeLists.txt} with \texttt{phonecam\_core}.
+\item[$\square$]
+  \texttt{log}, \texttt{settings} (atomic save), \texttt{version}.
+\item[$\square$]
+  \texttt{settings\_test} (plain assert, Debug-only).
+\end{itemize}
+
+\subsubsection{P1B.3 Desktop app shell}\label{p1b3-desktop-app-shell}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \texttt{gui/src/desktop\_main.cc} defines \texttt{app\_shell\_main}.
+\item[$\square$]
+  \texttt{gui/src/phonecam\_app.hh/.cc} derives from \texttt{FrameInputView}.
+\item[$\square$]
+  \texttt{create()}: host, renderer, fonts, MSDF, \texttt{UiMetrics}.
+\item[$\square$]
+  \texttt{run()}: \texttt{beginFrame()} -\textgreater{} \texttt{pump()} -\textgreater{} draw when dirty; re-test renderer
+  after the pump.
+\item[$\square$]
+  Empty screen: header, preview placeholder, status, disabled Start.
+\item[$\square$]
+  \texttt{-\/-version}, \texttt{-\/-help}, \texttt{-\/-log-level}.
+\item[$\square$]
+  Surface lost/recreated/shutdown paths.
+\end{itemize}
+
+\subsubsection{P1B.4 Scripts and evidence}\label{p1b4-scripts-and-evidence}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \texttt{scripts/linux/build.sh} (\texttt{-\/-debug}/\texttt{-\/-release}, Ninja).
+\item[$\square$]
+  \texttt{scripts/linux/run.sh}.
+\item[$\square$]
+  Update \texttt{.opencode/status.md} with exact commands and evidence.
+\item[$\square$]
+  Update this task list and \texttt{ROADMAP.md} current position.
+\end{itemize}
+
+\textbf{Gate 1B:} desktop window opens on Wayland; no dirty framework submodule.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Phase 2 --- Protocol and discovery}\label{phase-2--protocol-and-discovery}
+
+\subsubsection{P2.1 Shared protocol}\label{p21-shared-protocol}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Create \texttt{shared/protocol/} (or a small submodule) with framing, control
+  messages, limits and no platform headers.
+\item[$\square$]
+  Use it from both desktop \texttt{core/} and Android \texttt{webcam/}.
+\item[$\square$]
+  \texttt{protocol\_test} round-trips every message and rejects malformed input.
+\item[$\square$]
+  Fuzz for 60 seconds without a crash.
+\end{itemize}
+
+\subsubsection{P2.2 Portable network layer}\label{p22-portable-network-layer}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \texttt{core/src/net/socket.cc} (POSIX; Windows branch prepared).
+\item[$\square$]
+  \texttt{tcp\_server}, \texttt{tcp\_client}, \texttt{udp\_socket}.
+\item[$\square$]
+  Non-blocking poll loop; bounded read/write queues.
+\item[$\square$]
+  \texttt{ByteQueue} with explicit drop policy and tests.
+\end{itemize}
+
+\subsubsection{P2.3 Pairing and discovery}\label{p23-pairing-and-discovery}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Six-digit per-run code; regenerate action.
+\item[$\square$]
+  UDP discover/offer with 512-byte cap.
+\item[$\square$]
+  Manual \texttt{host:port} fallback.
+\item[$\square$]
+  Rate limit: five failures per 60 s -\textgreater{} \texttt{auth.locked}.
+\item[$\square$]
+  \texttt{discovery\_test}.
+\end{itemize}
+
+\subsubsection{P2.4 CLI harness}\label{p24-cli-harness}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \texttt{tools/phonecam\_cli\ -\/-listen} (fake phone).
+\item[$\square$]
+  \texttt{-\/-connect\ HOST} (fake desktop).
+\item[$\square$]
+  \texttt{-\/-echo}, \texttt{-\/-send-test-frames\ N}, \texttt{-\/-video\ FILE}.
+\item[$\square$]
+  \texttt{-\/-verbose} frame log; \texttt{-\/-log-frames} protocol log.
+\end{itemize}
+
+\subsubsection{P2.5 Desktop UI}\label{p25-desktop-ui}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Device list from discovery; last seen; busy state.
+\item[$\square$]
+  Manual IP row.
+\item[$\square$]
+  Pairing dialog with inline errors and lockout.
+\item[$\square$]
+  State machine visible in the status bar.
+\item[$\square$]
+  Paired empty preview.
+\item[$\square$]
+  UI state unit tests.
+\end{itemize}
+
+\subsubsection{P2.6 Android UI}\label{p26-android-ui}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Show device name, Wi-Fi IP, port, code, regenerate.
+\item[$\square$]
+  Waiting state and connected client (one).
+\item[$\square$]
+  Keep awake while the server runs (existing service).
+\item[$\square$]
+  No media yet; the UI says so honestly.
+\end{itemize}
+
+\textbf{Gate 2:} desktop discovers and pairs with the phone; CLI and app
+interoperate; no media required yet.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Phase 3 --- Media vertical slice}\label{phase-3--media-vertical-slice}
+
+\subsubsection{P3.0 Spikes}\label{p30-spikes}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  P3.0a Desktop: decode a known H.264 file to raw YUV; compare with
+  \texttt{ffmpeg\ -f\ rawvideo}; measure 1080p decode time.
+\item[$\square$]
+  P3.0b Android: AMediaCodec H.264 720p30 dump to \texttt{\textless{}clip\textgreater{}.h264}; play on
+  desktop; log CSD/GOP/bitrate.
+\end{itemize}
+
+\subsubsection{P3.1 Camera2 NDK two outputs}\label{p31-camera2-ndk-two-outputs}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Open selected camera; create capture session with encoder input surface
+  + preview \texttt{AImageReader}.
+\item[$\square$]
+  \texttt{TEMPLATE\_RECORD} while streaming; preview request otherwise.
+\item[$\square$]
+  Front/back/external enumeration; recreate session on facing change.
+\item[$\square$]
+  Preview HWB -\textgreater{} renderer; release once.
+\item[$\square$]
+  Background stops capture and closes the camera; foreground reacquires.
+\end{itemize}
+
+\subsubsection{P3.2 AMediaCodec H.264 encoder}\label{p32-amediacodec-h264-encoder}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \texttt{video/avc}, surface input, requested w/h/fps/bitrate.
+\item[$\square$]
+  CBR where supported, 1 s GOP, low-latency keys where supported,
+  main/baseline, SDR BT.709.
+\item[$\square$]
+  CSD -\textgreater{} config packet; keyframe flag; PTS rebase.
+\item[$\square$]
+  Bounded output queue; request keyframe; actual values reported.
+\item[$\square$]
+  Validate camera/encoder capabilities; closest supported fallback.
+\end{itemize}
+
+\subsubsection{P3.3 Native Android sender}\label{p33-native-android-sender}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  One TCP client; framed protocol; control dispatch.
+\item[$\square$]
+  \texttt{stream.start/update/stop} -\textgreater{} camera/encoder.
+\item[$\square$]
+  Bounded queue (3), drop oldest non-key, never key; request keyframe.
+\item[$\square$]
+  Heartbeat 2 s / 6 s timeout; no blocking camera/encoder.
+\end{itemize}
+
+\subsubsection{P3.4 Desktop receiver and decoder}\label{p34-desktop-receiver-and-decoder}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \texttt{h264\_decoder}: FFmpeg, parser, low delay.
+\item[$\square$]
+  Latest-frame handoff; bounded input queue; keyframe request.
+\item[$\square$]
+  \texttt{transform\_yuv420()} all 8 dihedral ops; tests.
+\item[$\square$]
+  \texttt{VideoSink} seam with \texttt{NullSink}.
+\item[$\square$]
+  Decode error -\textgreater{} request keyframe, do not kill connection.
+\end{itemize}
+
+\subsubsection{P3.5 Desktop preview}\label{p35-desktop-preview}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  480x270/640x360 preview, create/destroy texture, \texttt{mips=false}.
+\item[$\square$]
+  Measure frame time/allocation; add \texttt{update\_texture} if needed.
+\item[$\square$]
+  Decoder never blocks UI; UI never blocks decoder.
+\end{itemize}
+
+\subsubsection{P3.6 Desktop UI stream state}\label{p36-desktop-ui-stream-state}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Facing/resolution/fps/bitrate/rotation/mirror/flip.
+\item[$\square$]
+  Live stats and actual values.
+\item[$\square$]
+  Orientation consistent preview/sink.
+\item[$\square$]
+  Errors, details, Copy, Retry.
+\item[$\square$]
+  Stop on close; release camera.
+\end{itemize}
+
+\textbf{Gate 3:} 720p30 live preview 10 min over Wi-Fi, p50 \textless= 250 ms, orientation
+match, decoder recovers from a corrupt packet.
+
+\subsection{Phase 4 --- Linux virtual camera}\label{phase-4--linux-virtual-camera}
+
+\subsubsection{P4.1 V4L2 sink}\label{p41-v4l2-sink}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Enumerate \texttt{/dev/video*}; find loopback by card label/caps.
+\item[$\square$]
+  \texttt{S\_FMT} YU12, BT.709 limited; fallback NV12/YUYV.
+\item[$\square$]
+  \texttt{REQBUFS} 4, mmap, QBUF, STREAMON.
+\item[$\square$]
+  Poll/DQBUF/copy/QBUF; drop with a counter on timeout.
+\item[$\square$]
+  Resolution change: STOP, S\_FMT, reallocate, STREAMON.
+\item[$\square$]
+  Idempotent stop; \texttt{EBUSY}/\texttt{ENODEV} specific errors.
+\item[$\square$]
+  \texttt{v4l2\_sink\_test} (skip if no loopback).
+\end{itemize}
+
+\subsubsection{P4.2 Setup flow}\label{p42-setup-flow}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Detect module installed/loaded/device/writable.
+\item[$\square$]
+  Distro-specific install commands with Copy.
+\item[$\square$]
+  \texttt{pkexec} helper for modprobe and modprobe.d/modules-load.d.
+\item[$\square$]
+  Polkit action for the packaged app.
+\item[$\square$]
+  Never request/store a password in the app.
+\item[$\square$]
+  Safe to run twice; never unload a module in use.
+\end{itemize}
+
+\subsubsection{P4.3 End-to-end}\label{p43-end-to-end}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \texttt{NullSink} -\textgreater{} \texttt{LinuxV4l2Sink} behind the seam.
+\item[$\square$]
+  Start: sink first, then stream; stop reversed.
+\item[$\square$]
+  Repeat last frame on decoder stall; count it.
+\item[$\square$]
+  Reconnect/reconfigure documented.
+\end{itemize}
+
+\subsubsection{P4.4 Packaging}\label{p44-packaging}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Arch PKGBUILD with correct depends/makedepends.
+\item[$\square$]
+  Desktop file, icon, polkit action, setup helper.
+\item[$\square$]
+  Self-contained tarball (optional but planned).
+\item[$\square$]
+  Install/uninstall instructions in \texttt{docs/PLATFORMS.md}.
+\item[$\square$]
+  License/notice files installed.
+\end{itemize}
+
+\textbf{Gate 4:} OBS/Chrome/Zoom see PhoneCam at 1080p30; setup works without a
+terminal; uninstall is clean.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Phase 5 --- USB transport}\label{phase-5--usb-transport}
+
+\subsubsection{P5.1 ADB forward}\label{p51-adb-forward}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Detect adb on PATH and common SDK locations.
+\item[$\square$]
+  \texttt{adb\ devices\ -l}; one authorized device or chooser.
+\item[$\square$]
+  \texttt{adb\ forward\ tcp:27183\ tcp:27183}; connect to 127.0.0.1.
+\item[$\square$]
+  Remove the forward on stop (best effort).
+\item[$\square$]
+  Actionable errors for no device/unauthorized/multiple.
+\item[$\square$]
+  Transport selection UI; Wi-Fi default.
+\end{itemize}
+
+\subsubsection{P5.2 AOA investigation}\label{p52-aoa-investigation}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Time-boxed prototype: Android accessory + libusb desktop.
+\item[$\square$]
+  Measure latency/setup cost on Linux; document Windows driver cost.
+\item[$\square$]
+  Go/no-go in \texttt{docs/decisions/0002-transport.md}.
+\end{itemize}
+
+\subsubsection{P5.3 Transport abstraction}\label{p53-transport-abstraction}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  One \texttt{Transport} interface; TCP for Wi-Fi/USB.
+\item[$\square$]
+  Protocol unchanged.
+\item[$\square$]
+  Switching transport idle is safe; streaming is deliberate stop/start.
+\item[$\square$]
+  Latency comparison recorded.
+\end{itemize}
+
+\textbf{Gate 5:} USB works with one authorized device; every failure names the fix;
+AOA decision recorded.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Phase 6 --- Windows desktop}\label{phase-6--windows-desktop}
+
+\subsubsection{P6.1 Build and host}\label{p61-build-and-host}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \texttt{scripts/windows/build.ps1}; MSVC + Ninja.
+\item[$\square$]
+  \texttt{app\_shell\_win32} + \texttt{win32\_platform.cc}.
+\item[$\square$]
+  Windows sockets in \texttt{core/net}.
+\item[$\square$]
+  FFmpeg LGPL DLLs bundled; license notices.
+\item[$\square$]
+  Decoder/protocol tests run on Windows.
+\end{itemize}
+
+\subsubsection{P6.2 Virtual camera spike}\label{p62-virtual-camera-spike}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Media Foundation virtual camera prototype.
+\item[$\square$]
+  DirectShow source filter prototype (time-boxed).
+\item[$\square$]
+  Test OBS, Windows Camera, Teams/Zoom, Chrome.
+\item[$\square$]
+  Write \texttt{docs/decisions/0007-windows-virtual-camera.md} with evidence.
+\end{itemize}
+
+\subsubsection{P6.3 Pipeline and packaging}\label{p63-pipeline-and-packaging}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \texttt{WindowsVirtualCameraSink} behind \texttt{VideoSink}.
+\item[$\square$]
+  Preview + stats + controls equal to Linux.
+\item[$\square$]
+  Inno Setup installer; per-user where possible.
+\item[$\square$]
+  Uninstall removes the camera device and filter.
+\item[$\square$]
+  Clean-VM install test.
+\end{itemize}
+
+\textbf{Gate 6:} Windows 11 app streams and at least two consumers see the camera;
+no kernel driver unless the decision record says why.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Phase 7 --- v1.0 polish}\label{phase-7--v10-polish}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Deferred background streaming (Java foreground service) only if required;
+  v1 is foreground-only and has no Java service.
+\item[$\square$]
+  Reconnect/resume with explicit consent.
+\item[$\square$]
+  Adaptive bitrate from queue depth/RTT; log every change.
+\item[$\square$]
+  QR pairing (library + license entry).
+\item[$\square$]
+  Settings persistence and profiles.
+\item[$\square$]
+  i18n table (English/Spanish).
+\item[$\square$]
+  Diagnostics panel and Copy Log.
+\item[$\square$]
+  Crash/last-run marker.
+\item[$\square$]
+  Security pass: threat model, TLS decision, rate limits.
+\item[$\square$]
+  License audit and third-party notices (webcam slim + full recorder).
+\item[$\square$]
+  Release artifacts, checksums, release notes.
+\item[$\square$]
+  Full acceptance matrix in \texttt{docs/TESTING.md}.
+\end{itemize}
+
+\textbf{Gate 7:} Definition of Done in \texttt{ROADMAP.md} §10.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Phase 8 --- Optional RAW/high-quality track (deferred)}\label{phase-8--optional-rawhigh-quality-track-deferred}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Add resolution/quality controls to \texttt{camera\_without\_blood} itself.
+\item[$\square$]
+  Add a \texttt{CameraConfig}/capability seam there (record + webcam modes).
+\item[$\square$]
+  Keep RAW/ISP/PQ as opt-in highest quality, not the webcam v1 default.
+\item[$\square$]
+  Keep webcam/network code out of the camera APK; keep recorder/ONNX/audio
+  out of the webcam APK.
+\item[$\square$]
+  Start only after v1 webcam + Linux virtual camera are green.
+\end{itemize}
+
+\textbf{Gate 8:} recorder has resolution/quality controls; RAW remains
+device-verified; v1 webcam still builds independently.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{First-session order (strict)}\label{first-session-order-strict}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  P1A.1 framework init; keep camera\_without\_blood optional/unbuilt.
+\item
+  P1A.2 Android Gradle project + manifest in \texttt{android/}.
+\item
+  P1A.3 native CMake with vk\_canvas/app\_shell + native glue.
+\item
+  P1A.4 Camera2 NDK preview + permission JNI.
+\item
+  P1A.5 UI shell; build/install; show preview.
+\item
+  P1B desktop shell.
+\item
+  Stop and report. Do not begin Phase 2 until both shells are green.
+\end{enumerate}
+
+\end{document}

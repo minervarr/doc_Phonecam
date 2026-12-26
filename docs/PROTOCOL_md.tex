@@ -1,0 +1,935 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{PhoneCam wire protocol --- v1}\label{phonecam-wire-protocol--v1}
+
+Status: canonical for protocol version 1. Last updated: 2026-11-24.
+
+This document is the contract between the Android server and the desktop
+client. If the code and this document disagree, the code is wrong until this
+document is deliberately revised.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1. Design rules}\label{1-design-rules}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{One protocol, two transports.} Wi-Fi TCP and USB (\texttt{adb\ forward}) carry
+  the same bytes. The transport is not part of the protocol.
+\item
+  \textbf{Control is JSON; media is binary.} Control messages are rare and must be
+  inspectable. Media packets must not pay JSON overhead per frame.
+\item
+  \textbf{Every message is length-prefixed and bounded.} No parser allocates from
+  an unbounded length.
+\item
+  \textbf{The phone is the server.} It listens, displays its address and pairing
+  code, and accepts one client. The desktop connects.
+\item
+  \textbf{Version in the handshake.} A mismatched major version is refused with a
+  readable error. Minor fields may be ignored.
+\item
+  \textbf{Little-endian for binary headers.} Both targets are little-endian today
+  (x86-64, arm64). The header says so explicitly; a big-endian port would
+  need a version bump or a byte-order flag.
+\item
+  \textbf{No compression, no encryption in v1.} See the security section.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{2. Ports and discovery}\label{2-ports-and-discovery}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Purpose & Transport & Port \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+TCP control + media & TCP & 27183 \\
+UDP discovery & UDP broadcast/unicast & 27184 \\
+\end{longtable}
+}
+
+The phone listens on TCP 27183 and UDP 27184. For USB, the desktop runs:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{adb}\NormalTok{ forward tcp:27183 tcp:27183}
+\end{Highlighting}
+\end{Shaded}
+
+and connects to \texttt{127.0.0.1:27183}. The phone does not need a second listener.
+
+\subsubsection{2.1 UDP discovery}\label{21-udp-discovery}
+
+The desktop broadcasts a small JSON datagram to \texttt{255.255.255.255:27184} and,
+when it can determine it, the subnet broadcast address. It repeats every 2 s
+until it gets an offer.
+
+Request:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\{}\DataTypeTok{"t"}\FunctionTok{:}\StringTok{"discover"}\FunctionTok{,}\DataTypeTok{"proto"}\FunctionTok{:}\DecValTok{1}\FunctionTok{,}\DataTypeTok{"app"}\FunctionTok{:}\StringTok{"phonecam{-}desktop"}\FunctionTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+Phone reply (unicast to the sender):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\{}
+  \DataTypeTok{"t"}\FunctionTok{:}\StringTok{"offer"}\FunctionTok{,}
+  \DataTypeTok{"proto"}\FunctionTok{:}\DecValTok{1}\FunctionTok{,}
+  \DataTypeTok{"name"}\FunctionTok{:}\StringTok{"Pixel 8"}\FunctionTok{,}
+  \DataTypeTok{"model"}\FunctionTok{:}\StringTok{"Pixel 8"}\FunctionTok{,}
+  \DataTypeTok{"android"}\FunctionTok{:}\StringTok{"14"}\FunctionTok{,}
+  \DataTypeTok{"port"}\FunctionTok{:}\DecValTok{27183}\FunctionTok{,}
+  \DataTypeTok{"pair"}\FunctionTok{:}\KeywordTok{true}
+\FunctionTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+Rules:
+
+\begin{itemize}
+\tightlist
+\item
+  Datagrams are limited to 512 bytes. Anything larger is ignored.
+\item
+  Unknown fields are ignored.
+\item
+  The phone must not include its pairing code in the offer.
+\item
+  If broadcast is blocked, the desktop must offer manual \texttt{host:port} entry.
+  Manual entry is not a fallback for development; it is a supported path.
+\item
+  A phone that is already streaming may still answer, but its offer includes
+  \texttt{"busy":true}. The desktop may show it but must not connect without a
+  confirmation.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{3. Framing}\label{3-framing}
+
+After the TCP connection is established, every message in both directions is
+a \textbf{frame}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{offset  size  field        description}
+\NormalTok{0       4     magic        ASCII "PCF1" (0x50 0x43 0x46 0x31)}
+\NormalTok{4       1     version      protocol version, 1}
+\NormalTok{5       1     type         see table}
+\NormalTok{6       1     flags        bit field, see table}
+\NormalTok{7       1     reserved     must be 0; receivers ignore}
+\NormalTok{8       4     size         payload bytes, little{-}endian, 0..8 MiB}
+\NormalTok{12      8     pts\_us       presentation timestamp, microseconds, little{-}endian}
+\NormalTok{20      4     seq          frame sequence, little{-}endian, wraps at 2\^{}32}
+\end{Highlighting}
+\end{Shaded}
+
+Total header: \textbf{24 bytes}.
+
+\subsubsection{3.1 Types}\label{31-types}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Value & Name & Payload & Max size \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{0x01} & \texttt{control} & UTF-8 JSON & 64 KiB \\
+\texttt{0x02} & \texttt{video} & one H.264 access unit & 8 MiB \\
+\texttt{0x03} & \texttt{config} & H.264 SPS/PPS, Annex B & 64 KiB \\
+\texttt{0x04} & \texttt{stats} & UTF-8 JSON & 4 KiB \\
+\end{longtable}
+}
+
+Reserved for later: \texttt{0x05} audio, \texttt{0x06} cursor/pointer, \texttt{0x07} clipboard.
+Receivers must reject an unknown type with \texttt{error\ unsupported\_type} and close
+the connection; silently skipping would desynchronize a stream.
+
+\subsubsection{3.2 Flags}\label{32-flags}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Bit & Name & Meaning \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & \texttt{keyframe} & This video frame is an IDR/keyframe. \\
+1 & \texttt{codec\_config} & Payload is codec configuration (also implied by type \texttt{config}). \\
+2 & \texttt{discontinuity} & PTS may jump; the decoder must reset its reference state and the next keyframe is required. \\
+3 & \texttt{annexb} & Video payload uses Annex B start codes. If clear, it is AVCC (length-prefixed). \\
+4-7 & reserved & Must be 0; receivers ignore. \\
+\end{longtable}
+}
+
+The \texttt{config} packet carries \texttt{codec\_config} set. The first \texttt{config} packet is
+sent before the first video frame. A new \texttt{config} packet is sent whenever the
+encoder\textquotesingle s SPS/PPS change (resolution change, encoder restart).
+
+\subsubsection{3.3 Sequence and timestamps}\label{33-sequence-and-timestamps}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{seq} starts at 0 for the first media frame after \texttt{stream.started}, and
+  increments for every video/config/stats frame. Control frames also use the
+  same counter; gaps in \texttt{seq} are diagnostic, not fatal.
+\item
+  \texttt{pts\_us} is the encoder presentation timestamp, rebased so the first frame
+  is 0. For control frames it may be 0.
+\item
+  The client must not assume monotonic PTS across a \texttt{stream.updated}; use
+  \texttt{discontinuity} when the encoder restarts.
+\end{itemize}
+
+\subsubsection{3.4 Example header (hex)}\label{34-example-header-hex}
+
+A 1,024-byte keyframe with PTS 33,366 µs, sequence 7:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{50 43 46 31  01 02 01 00  00 04 00 00  56 82 00 00}
+\NormalTok{00 00 00 00  07 00 00 00}
+\end{Highlighting}
+\end{Shaded}
+
+(24 bytes; the payload follows.)
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{4. Control messages}\label{4-control-messages}
+
+Control frames carry one JSON object, UTF-8, no BOM, no trailing newline
+required. A trailing newline is allowed and ignored.
+
+\subsubsection{4.1 Envelope}\label{41-envelope}
+
+Every message has:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Field & Type & Required & Meaning \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{t} & string & yes & Message type. \\
+\texttt{id} & integer & no & Request id chosen by the sender. \\
+\texttt{re} & integer & no & Id of the request this replies to. \\
+\texttt{proto} & integer & handshake only & Major protocol version. \\
+\end{longtable}
+}
+
+A reply uses \texttt{re} equal to the request\textquotesingle s \texttt{id}. A reply may also carry its own
+\texttt{id} if it expects a further reply.
+
+\subsubsection{4.2 Handshake}\label{42-handshake}
+
+\paragraph{\texorpdfstring{\texttt{hello} (desktop -\textgreater{} phone)}{hello (desktop -\textgreater{} phone)}}\label{hello-desktop---phone}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\{}
+  \DataTypeTok{"t"}\FunctionTok{:}\StringTok{"hello"}\FunctionTok{,}
+  \DataTypeTok{"proto"}\FunctionTok{:}\DecValTok{1}\FunctionTok{,}
+  \DataTypeTok{"app"}\FunctionTok{:}\StringTok{"phonecam{-}desktop"}\FunctionTok{,}
+  \DataTypeTok{"version"}\FunctionTok{:}\StringTok{"0.1.0"}\FunctionTok{,}
+  \DataTypeTok{"token"}\FunctionTok{:}\StringTok{"123456"}\FunctionTok{,}
+  \DataTypeTok{"client\_id"}\FunctionTok{:}\StringTok{"9f2c1e4a"}
+\FunctionTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{token} is the six-digit code shown on the phone. It is a string to preserve
+  leading zeros.
+\item
+  \texttt{client\_id} is a random per-install id, used in logs and for remembering a
+  trusted desktop later. It is not a secret.
+\item
+  The desktop must not send \texttt{stream.start} before \texttt{welcome}.
+\end{itemize}
+
+\paragraph{\texorpdfstring{\texttt{welcome} (phone -\textgreater{} desktop)}{welcome (phone -\textgreater{} desktop)}}\label{welcome-phone---desktop}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\{}
+  \DataTypeTok{"t"}\FunctionTok{:}\StringTok{"welcome"}\FunctionTok{,}
+  \DataTypeTok{"proto"}\FunctionTok{:}\DecValTok{1}\FunctionTok{,}
+  \DataTypeTok{"app"}\FunctionTok{:}\StringTok{"phonecam{-}android"}\FunctionTok{,}
+  \DataTypeTok{"version"}\FunctionTok{:}\StringTok{"0.1.0"}\FunctionTok{,}
+  \DataTypeTok{"device"}\FunctionTok{:\{}\DataTypeTok{"name"}\FunctionTok{:}\StringTok{"Pixel 8"}\FunctionTok{,}\DataTypeTok{"model"}\FunctionTok{:}\StringTok{"Pixel 8"}\FunctionTok{,}\DataTypeTok{"android"}\FunctionTok{:}\StringTok{"14"}\FunctionTok{\},}
+  \DataTypeTok{"session"}\FunctionTok{:}\StringTok{"c3f1a2"}\FunctionTok{,}
+  \DataTypeTok{"transport"}\FunctionTok{:}\StringTok{"wifi"}\FunctionTok{,}
+  \DataTypeTok{"cameras"}\FunctionTok{:}\OtherTok{[}
+    \FunctionTok{\{}\DataTypeTok{"id"}\FunctionTok{:}\StringTok{"0"}\FunctionTok{,}\DataTypeTok{"facing"}\FunctionTok{:}\StringTok{"back"}\FunctionTok{,}\DataTypeTok{"sensor\_rotation"}\FunctionTok{:}\DecValTok{90}\FunctionTok{,}
+     \DataTypeTok{"sizes"}\FunctionTok{:}\OtherTok{[[}\DecValTok{1920}\OtherTok{,}\DecValTok{1080}\OtherTok{,}\DecValTok{30}\OtherTok{],[}\DecValTok{1280}\OtherTok{,}\DecValTok{720}\OtherTok{,}\DecValTok{60}\OtherTok{],[}\DecValTok{640}\OtherTok{,}\DecValTok{480}\OtherTok{,}\DecValTok{30}\OtherTok{]]}\FunctionTok{\}}\OtherTok{,}
+    \FunctionTok{\{}\DataTypeTok{"id"}\FunctionTok{:}\StringTok{"1"}\FunctionTok{,}\DataTypeTok{"facing"}\FunctionTok{:}\StringTok{"front"}\FunctionTok{,}\DataTypeTok{"sensor\_rotation"}\FunctionTok{:}\DecValTok{270}\FunctionTok{,}
+     \DataTypeTok{"sizes"}\FunctionTok{:}\OtherTok{[[}\DecValTok{1920}\OtherTok{,}\DecValTok{1080}\OtherTok{,}\DecValTok{30}\OtherTok{],[}\DecValTok{1280}\OtherTok{,}\DecValTok{720}\OtherTok{,}\DecValTok{30}\OtherTok{]]}\FunctionTok{\}}
+  \OtherTok{]}\FunctionTok{,}
+  \DataTypeTok{"codecs"}\FunctionTok{:}\OtherTok{[}
+    \FunctionTok{\{}\DataTypeTok{"name"}\FunctionTok{:}\StringTok{"h264"}\FunctionTok{,}\DataTypeTok{"profiles"}\FunctionTok{:}\OtherTok{[}\StringTok{"baseline"}\OtherTok{,}\StringTok{"main"}\OtherTok{]}\FunctionTok{,}\DataTypeTok{"max\_bitrate"}\FunctionTok{:}\DecValTok{20000000}\FunctionTok{\}}
+  \OtherTok{]}
+\FunctionTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{sizes} is \texttt{{[}width,\ height,\ max\_fps{]}}; the actual supported range may be a
+  subset. The desktop offers only advertised combinations.
+\item
+  \texttt{sensor\_rotation} is the camera sensor orientation in degrees, used to pick
+  a default image rotation.
+\item
+  \texttt{session} changes every time the server restarts. The desktop uses it to
+  detect a stale connection.
+\item
+  \texttt{transport} is informational (\texttt{wifi}, \texttt{usb}, \texttt{unknown}).
+\end{itemize}
+
+\paragraph{\texorpdfstring{\texttt{hello.error} / \texttt{welcome.error}}{hello.error / welcome.error}}\label{helloerror--welcomeerror}
+
+Use the generic \texttt{error} message with \texttt{fatal:true}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\{}\DataTypeTok{"t"}\FunctionTok{:}\StringTok{"error"}\FunctionTok{,}\DataTypeTok{"re"}\FunctionTok{:}\DecValTok{1}\FunctionTok{,}\DataTypeTok{"code"}\FunctionTok{:}\StringTok{"auth.bad\_token"}\FunctionTok{,}\DataTypeTok{"message"}\FunctionTok{:}\StringTok{"Pairing code is wrong."}\FunctionTok{,}\DataTypeTok{"fatal"}\FunctionTok{:}\KeywordTok{true}\FunctionTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+The phone closes the connection after a fatal handshake error.
+
+\subsubsection{4.3 Stream control}\label{43-stream-control}
+
+\paragraph{\texorpdfstring{\texttt{stream.start}}{stream.start}}\label{streamstart}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\{}
+  \DataTypeTok{"t"}\FunctionTok{:}\StringTok{"stream.start"}\FunctionTok{,}
+  \DataTypeTok{"id"}\FunctionTok{:}\DecValTok{2}\FunctionTok{,}
+  \DataTypeTok{"camera"}\FunctionTok{:}\StringTok{"0"}\FunctionTok{,}
+  \DataTypeTok{"width"}\FunctionTok{:}\DecValTok{1920}\FunctionTok{,}
+  \DataTypeTok{"height"}\FunctionTok{:}\DecValTok{1080}\FunctionTok{,}
+  \DataTypeTok{"fps"}\FunctionTok{:}\DecValTok{30}\FunctionTok{,}
+  \DataTypeTok{"bitrate"}\FunctionTok{:}\DecValTok{8000000}\FunctionTok{,}
+  \DataTypeTok{"codec"}\FunctionTok{:}\StringTok{"h264"}\FunctionTok{,}
+  \DataTypeTok{"rotation"}\FunctionTok{:}\DecValTok{0}\FunctionTok{,}
+  \DataTypeTok{"mirror"}\FunctionTok{:}\KeywordTok{false}\FunctionTok{,}
+  \DataTypeTok{"flip"}\FunctionTok{:}\KeywordTok{false}
+\FunctionTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{camera} is an id from \texttt{welcome.cameras}.
+\item
+  \texttt{rotation} is clockwise degrees: 0, 90, 180, 270. It is applied by the
+  desktop after decode; the phone reports it back so both sides agree.
+\item
+  \texttt{mirror} flips horizontally; \texttt{flip} flips vertically. Both may be true.
+\item
+  \texttt{bitrate} is bits per second.
+\item
+  \texttt{codec} is \texttt{h264} in v1.
+\item
+  The phone replies with \texttt{stream.started} after the camera and encoder are
+  actually running. It must not reply early.
+\end{itemize}
+
+\paragraph{\texorpdfstring{\texttt{stream.started}}{stream.started}}\label{streamstarted}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\{}
+  \DataTypeTok{"t"}\FunctionTok{:}\StringTok{"stream.started"}\FunctionTok{,}
+  \DataTypeTok{"re"}\FunctionTok{:}\DecValTok{2}\FunctionTok{,}
+  \DataTypeTok{"camera"}\FunctionTok{:}\StringTok{"0"}\FunctionTok{,}
+  \DataTypeTok{"width"}\FunctionTok{:}\DecValTok{1920}\FunctionTok{,}
+  \DataTypeTok{"height"}\FunctionTok{:}\DecValTok{1080}\FunctionTok{,}
+  \DataTypeTok{"fps"}\FunctionTok{:}\DecValTok{30}\FunctionTok{,}
+  \DataTypeTok{"bitrate"}\FunctionTok{:}\DecValTok{8000000}\FunctionTok{,}
+  \DataTypeTok{"codec"}\FunctionTok{:}\StringTok{"h264"}\FunctionTok{,}
+  \DataTypeTok{"profile"}\FunctionTok{:}\StringTok{"baseline"}\FunctionTok{,}
+  \DataTypeTok{"config"}\FunctionTok{:}\StringTok{"annexb"}\FunctionTok{,}
+  \DataTypeTok{"rotation"}\FunctionTok{:}\DecValTok{0}\FunctionTok{,}
+  \DataTypeTok{"mirror"}\FunctionTok{:}\KeywordTok{false}\FunctionTok{,}
+  \DataTypeTok{"flip"}\FunctionTok{:}\KeywordTok{false}
+\FunctionTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  These are the \textbf{actual} values. The desktop must update its UI to them.
+\item
+  \texttt{config} is \texttt{annexb} or \texttt{avcc}, matching the \texttt{annexb} flag on video frames.
+\item
+  If the requested resolution is unsupported, the phone chooses the closest
+  advertised size and says so here. It must not silently choose something the
+  desktop did not advertise.
+\end{itemize}
+
+\paragraph{\texorpdfstring{\texttt{stream.update}}{stream.update}}\label{streamupdate}
+
+Same fields as \texttt{stream.start} plus an \texttt{id}. The phone may restart the encoder
+and camera session. On success it replies \texttt{stream.updated} with the same
+fields as \texttt{stream.started} and sends a new \texttt{config} packet before the next
+video frame. On failure it replies \texttt{error} and keeps the previous stream
+running if possible.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\{}\DataTypeTok{"t"}\FunctionTok{:}\StringTok{"stream.update"}\FunctionTok{,}\DataTypeTok{"id"}\FunctionTok{:}\DecValTok{3}\FunctionTok{,}\DataTypeTok{"rotation"}\FunctionTok{:}\DecValTok{90}\FunctionTok{,}\DataTypeTok{"mirror"}\FunctionTok{:}\KeywordTok{true}\FunctionTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+Fields not present are unchanged. A field set to \texttt{null} is invalid.
+
+\paragraph{\texorpdfstring{\texttt{stream.stop}}{stream.stop}}\label{streamstop}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\{}\DataTypeTok{"t"}\FunctionTok{:}\StringTok{"stream.stop"}\FunctionTok{,}\DataTypeTok{"id"}\FunctionTok{:}\DecValTok{4}\FunctionTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+The phone stops the encoder and camera and replies:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\{}\DataTypeTok{"t"}\FunctionTok{:}\StringTok{"stream.stopped"}\FunctionTok{,}\DataTypeTok{"re"}\FunctionTok{:}\DecValTok{4}\FunctionTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\paragraph{\texorpdfstring{\texttt{stream.request\_keyframe}}{stream.request\_keyframe}}\label{streamrequest_keyframe}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\{}\DataTypeTok{"t"}\FunctionTok{:}\StringTok{"stream.request\_keyframe"}\FunctionTok{,}\DataTypeTok{"id"}\FunctionTok{:}\DecValTok{5}\FunctionTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+The phone requests an IDR from the encoder as soon as possible. It replies
+\texttt{stream.keyframe\_queued} when accepted, or \texttt{error} if the encoder cannot.
+
+\subsubsection{4.4 Health}\label{44-health}
+
+\paragraph{\texorpdfstring{\texttt{ping} / \texttt{pong}}{ping / pong}}\label{ping--pong}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\{}\DataTypeTok{"t"}\FunctionTok{:}\StringTok{"ping"}\FunctionTok{,}\DataTypeTok{"ts"}\FunctionTok{:}\DecValTok{1764000000123}\FunctionTok{\}}
+\FunctionTok{\{}\DataTypeTok{"t"}\FunctionTok{:}\StringTok{"pong"}\FunctionTok{,}\DataTypeTok{"ts"}\FunctionTok{:}\DecValTok{1764000000123}\FunctionTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  Either side may send \texttt{ping}.
+\item
+  The receiver replies with \texttt{pong} echoing \texttt{ts}.
+\item
+  Default interval: 2 s. Disconnect after 6 s without any frame from the peer
+  (control, media, stats all count as liveness).
+\end{itemize}
+
+\paragraph{\texorpdfstring{\texttt{stats} (phone -\textgreater{} desktop, type \texttt{0x04})}{stats (phone -\textgreater{} desktop, type 0x04)}}\label{stats-phone---desktop-type-0x04}
+
+Sent once per second while streaming:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\{}
+  \DataTypeTok{"t"}\FunctionTok{:}\StringTok{"stats"}\FunctionTok{,}
+  \DataTypeTok{"ts"}\FunctionTok{:}\DecValTok{1764000000123}\FunctionTok{,}
+  \DataTypeTok{"fps"}\FunctionTok{:}\FloatTok{29.8}\FunctionTok{,}
+  \DataTypeTok{"bitrate"}\FunctionTok{:}\DecValTok{8123456}\FunctionTok{,}
+  \DataTypeTok{"encoded"}\FunctionTok{:}\DecValTok{1794}\FunctionTok{,}
+  \DataTypeTok{"dropped"}\FunctionTok{:}\DecValTok{2}\FunctionTok{,}
+  \DataTypeTok{"queue"}\FunctionTok{:}\DecValTok{1}\FunctionTok{,}
+  \DataTypeTok{"battery"}\FunctionTok{:}\DecValTok{87}\FunctionTok{,}
+  \DataTypeTok{"thermal"}\FunctionTok{:}\StringTok{"nominal"}
+\FunctionTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{queue} is the sender\textquotesingle s pending access units.
+\item
+  \texttt{dropped} is cumulative since \texttt{stream.started}.
+\item
+  \texttt{battery} and \texttt{thermal} are optional; omit rather than invent.
+\item
+  The desktop displays these and logs changes.
+\end{itemize}
+
+\paragraph{\texorpdfstring{\texttt{bye}}{bye}}\label{bye}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\{}\DataTypeTok{"t"}\FunctionTok{:}\StringTok{"bye"}\FunctionTok{,}\DataTypeTok{"reason"}\FunctionTok{:}\StringTok{"user\_stop"}\FunctionTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+Sent before a clean close. The receiver must not treat a missing \texttt{bye} as an
+error; networks drop.
+
+\subsubsection{4.5 Error}\label{45-error}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\{}
+  \DataTypeTok{"t"}\FunctionTok{:}\StringTok{"error"}\FunctionTok{,}
+  \DataTypeTok{"re"}\FunctionTok{:}\DecValTok{2}\FunctionTok{,}
+  \DataTypeTok{"code"}\FunctionTok{:}\StringTok{"camera.busy"}\FunctionTok{,}
+  \DataTypeTok{"message"}\FunctionTok{:}\StringTok{"The camera is already in use by another app."}\FunctionTok{,}
+  \DataTypeTok{"fatal"}\FunctionTok{:}\KeywordTok{false}
+\FunctionTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{fatal:true} means the connection is closed after the message.
+\item
+  \texttt{fatal:false} means the request failed but the connection stays usable.
+\item
+  \texttt{message} is user-facing and must be actionable. The details log carries the
+  technical cause.
+\end{itemize}
+
+Error codes:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Code & Meaning \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{proto.bad\_magic} & Not a PhoneCam frame. \\
+\texttt{proto.bad\_version} & Major version mismatch. \\
+\texttt{proto.bad\_size} & Frame exceeds the limit. \\
+\texttt{proto.bad\_json} & Control payload is not valid JSON. \\
+\texttt{proto.unknown\_type} & Frame type not supported. \\
+\texttt{auth.bad\_token} & Pairing code is wrong. \\
+\texttt{auth.required} & No token was supplied. \\
+\texttt{auth.locked} & Too many wrong attempts; wait and retry. \\
+\texttt{busy} & Another desktop is already streaming. \\
+\texttt{camera.unavailable} & No camera, permission denied, or device error. \\
+\texttt{camera.busy} & The camera is held by another app. \\
+\texttt{camera.unsupported} & Requested size/fps/codec is not supported. \\
+\texttt{encoder.failed} & MediaCodec configuration or runtime failure. \\
+\texttt{stream.not\_running} & Stop/update with no active stream. \\
+\texttt{desktop.decoder\_failed} & Desktop-side error reported to the phone for logging. \\
+\texttt{internal} & A bug or unexpected state; details in the log. \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{5. State machine}\label{5-state-machine}
+
+\subsubsection{5.1 Desktop}\label{51-desktop}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Idle}
+\NormalTok{  └─ discover / manual IP ──► Connecting}
+\NormalTok{Connecting}
+\NormalTok{  ├─ TCP connected ──► Handshaking}
+\NormalTok{  └─ timeout/refused ──► Error {-}\textgreater{} Idle}
+\NormalTok{Handshaking}
+\NormalTok{  ├─ welcome ──► Paired}
+\NormalTok{  └─ fatal error ──► Error {-}\textgreater{} Idle}
+\NormalTok{Paired}
+\NormalTok{  ├─ stream.start ──► Starting}
+\NormalTok{  └─ disconnect ──► Error {-}\textgreater{} Idle}
+\NormalTok{Starting}
+\NormalTok{  ├─ stream.started ──► Streaming}
+\NormalTok{  └─ error ──► Paired}
+\NormalTok{Streaming}
+\NormalTok{  ├─ stream.update ──► Reconfiguring {-}\textgreater{} Streaming}
+\NormalTok{  ├─ stream.stop ──► Paired}
+\NormalTok{  └─ timeout/error ──► Error {-}\textgreater{} Idle}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{5.2 Phone}\label{52-phone}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Waiting (listening)}
+\NormalTok{  ├─ client connects ──► Handshaking}
+\NormalTok{  └─ code regenerated ──► Waiting}
+\NormalTok{Handshaking}
+\NormalTok{  ├─ valid hello ──► Ready}
+\NormalTok{  └─ bad token ──► Waiting}
+\NormalTok{Ready}
+\NormalTok{  ├─ stream.start ──► Starting}
+\NormalTok{  └─ disconnect ──► Waiting}
+\NormalTok{Starting}
+\NormalTok{  ├─ camera + encoder up ──► Streaming}
+\NormalTok{  └─ error ──► Ready}
+\NormalTok{Streaming}
+\NormalTok{  ├─ stream.update ──► Reconfiguring {-}\textgreater{} Streaming}
+\NormalTok{  ├─ stream.stop ──► Ready}
+\NormalTok{  └─ client gone ──► Waiting}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{6. Timeouts and retry}\label{6-timeouts-and-retry}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Event & Timeout & Action \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+TCP connect & 5 s & Error; retry with backoff if auto-reconnect is on. \\
+Handshake (\texttt{hello} -\textgreater{} \texttt{welcome}) & 5 s & Close; error. \\
+\texttt{stream.start} -\textgreater{} \texttt{stream.started} & 10 s & Close stream request; show device error. \\
+Heartbeat & 6 s without any frame & Close; return to Idle/Waiting. \\
+\texttt{stream.update} reply & 10 s & Keep old stream; show error. \\
+Discovery offer & 3 s per request & Repeat; manual IP remains available. \\
+\end{longtable}
+}
+
+Reconnect policy (desktop): 250 ms, 500 ms, 1 s, 2 s, 5 s, then 5 s. Stop
+retrying after a user-initiated disconnect. The phone never initiates a
+connection.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{7. Pairing and trust}\label{7-pairing-and-trust}
+
+v1 pairing:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Phone generates a random six-digit code at server start and after each
+  successful disconnect or "Regenerate code".
+\item
+  Desktop sends the code in \texttt{hello.token}.
+\item
+  Phone compares in constant time-ish (six digits; rate-limit to five
+  attempts per 60 s). On success, it accepts the client for this session.
+\item
+  The code is not stored in plain text on the desktop. The desktop may store
+  \texttt{client\_id} plus a "trusted" flag, but the phone still requires a code each
+  session in v1.
+\end{enumerate}
+
+Limits:
+
+\begin{itemize}
+\tightlist
+\item
+  Plain TCP on the LAN. Anyone who can capture traffic can read the video.
+  This is documented in the UI and in the security section.
+\item
+  The code is not a substitute for encryption. It prevents a random device
+  from opening the camera.
+\item
+  TLS with a pinned self-signed certificate is the planned upgrade. The
+  protocol reserves a \texttt{secure} capability in \texttt{welcome} for it.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{8. Media payload rules}\label{8-media-payload-rules}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{H.264 only in v1.} \texttt{codec:"h264"}.
+\item
+  \textbf{Annex B or AVCC, declared.} The \texttt{annexb} flag and \texttt{stream.started.config}
+  must agree. The desktop converts if needed.
+\item
+  \textbf{One access unit per video frame.} MediaCodec output buffers are access
+  units; do not concatenate multiple frames into one payload.
+\item
+  \textbf{SPS/PPS are sent out-of-band in \texttt{config} packets} and may also be
+  prepended to keyframes if the encoder does. The decoder must tolerate both.
+\item
+  \textbf{No B-frames.} The encoder is configured without them; the desktop may
+  assume decode order equals presentation order for v1. If a device ignores
+  this, the PTS still drives presentation; do not reorder.
+\item
+  \textbf{No audio in v1.} The \texttt{0x05} type is reserved.
+\item
+  \textbf{Maximum 8 MiB per payload.} An IDR at 1080p is far below this. Reject
+  larger frames rather than allocating.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{9. Security notes}\label{9-security-notes}
+
+\begin{itemize}
+\tightlist
+\item
+  Bind the server to the LAN interface. For USB-only operation, binding to
+  \texttt{127.0.0.1} is preferred; the app may offer a "USB only" mode that does so.
+\item
+  No UPnP, no NAT traversal, no relay.
+\item
+  Never log the pairing code or the full token. Log the client id and the
+  device name.
+\item
+  Rate-limit failed pairings. After five failures in 60 s, reply \texttt{auth.locked}
+  and refuse for 60 s.
+\item
+  The camera is opened only after an explicit \texttt{stream.start} from a paired
+  client. The phone UI always shows a visible indicator while streaming.
+\item
+  A future TLS layer must authenticate the phone (pinned certificate shown at
+  pairing) and encrypt both control and media. Do not implement a custom
+  cipher.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{10. Compatibility}\label{10-compatibility}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{proto} is a major version. A v1 desktop must refuse a v2 phone with
+  \texttt{proto.bad\_version} and a readable message.
+\item
+  New optional JSON fields are additive; receivers ignore unknown fields.
+\item
+  New frame types are not additive for an old receiver; they require a major
+  version bump or a capability negotiation. \texttt{welcome} may advertise
+  capabilities; v1 only has \texttt{h264}.
+\item
+  The frame header\textquotesingle s \texttt{version} byte is for diagnostics; the handshake decides
+  compatibility.
+\item
+  The binary layout is fixed for v1. Changing it requires \texttt{magic}/\texttt{version}
+  handling and a compatibility test.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{11. Test vectors}\label{11-test-vectors}
+
+\subsubsection{Control frame}\label{control-frame}
+
+\texttt{\{"t":"ping","ts":1\}} is 19 bytes of UTF-8. A control frame containing it:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{50 43 46 31  01 01 00 00  13 00 00 00  00 00 00 00 00 00 00 00}
+\NormalTok{01 00 00 00}
+\NormalTok{7b 22 74 22 3a 22 70 69 6e 67 22 2c 22 74 73 22 3a 31 7d}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{size} = 0x13 = 19.
+\item
+  \texttt{seq} = 1.
+\item
+  \texttt{type} = 1.
+\item
+  \texttt{flags} = 0.
+\end{itemize}
+
+\subsubsection{Config frame}\label{config-frame}
+
+An Annex B SPS/PPS blob of length \texttt{N}, \texttt{type=3}, \texttt{flags=0x02},
+\texttt{seq} continuing from the previous frame. \texttt{pts\_us} = 0.
+
+\subsubsection{Malformed cases the receiver must reject}\label{malformed-cases-the-receiver-must-reject}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Case & Expected \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+magic != \texttt{PCF1} & \texttt{proto.bad\_magic}, close \\
+version != 1 & \texttt{proto.bad\_version}, close \\
+size \textgreater{} limit for type & \texttt{proto.bad\_size}, close \\
+control payload not JSON & \texttt{proto.bad\_json}, non-fatal if the connection is otherwise sane; log and continue \\
+video payload with \texttt{size=0} & Ignore that frame, log \\
+unknown type & \texttt{proto.unknown\_type}, close \\
+\texttt{stream.start} before \texttt{welcome} & \texttt{error} fatal, close \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{12. Future extensions (not v1)}\label{12-future-extensions-not-v1}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{audio} frame type (\texttt{0x05}): AAC/Opus, same framing.
+\item
+  \texttt{clipboard}/\texttt{pointer} frame types for remote control.
+\item
+  TLS layer with pinned certificate and a \texttt{secure} capability.
+\item
+  Multiple clients with per-client \texttt{client\_id} and a camera-sharing policy.
+\item
+  HEVC with \texttt{codec:"hevc"} and a capability check.
+\item
+  HDR metadata: transfer function, primaries, mastering display. Do not send
+  until the desktop can display and the sink can carry it.
+\item
+  Adaptive bitrate control messages (\texttt{stream.bitrate}) with a measured policy.
+\end{itemize}
+
+Any extension that changes the binary header or the meaning of an existing
+field needs a protocol version bump and a compatibility test.
+
+\end{document}

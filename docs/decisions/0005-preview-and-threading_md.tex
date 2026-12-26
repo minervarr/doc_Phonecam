@@ -1,0 +1,170 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{ADR 0005 --- Preview texture and threading}\label{adr-0005--preview-texture-and-threading}
+
+Status: accepted, 2026-11-24; the texture API is a measured decision point.
+
+\subsection{Context}\label{context}
+
+The desktop needs to show a live preview while the full-resolution frames go
+to the virtual camera. \texttt{vk\_canvas} provides:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{Renderer::create\_texture(rgba,\ w,\ h,\ mips,\ fmt)} --- a one-shot upload,
+  documented as \textbf{not} meant for video-rate use. It allocates an image,
+  staging buffer, command buffer and descriptor set per call; destruction is
+  deferred until the frame fence.
+\item
+  \texttt{Renderer::destroy\_texture(handle)} --- unlinks; real destruction is deferred.
+\item
+  \texttt{Renderer::update\_external\_frame(void*\ handle,\ release\_cb)} --- on Android it
+  imports an \texttt{AHardwareBuffer}; on desktop it is a documented no-op that
+  releases the handle immediately.
+\item
+  No \texttt{update\_texture} or persistent streaming texture API.
+\end{itemize}
+
+The preview does not need to be full resolution. A 480x270 or 640x360 RGBA
+upload is \textasciitilde0.5-0.9 MB per frame, \textasciitilde15-27 MB/s at 30 fps. That is not obviously
+a problem, but the per-call allocations and the framework\textquotesingle s own warning make
+it a debt to measure.
+
+\subsection{Decision}\label{decision}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{MVP:} create/destroy a preview texture per frame at 480x270 or 640x360,
+  \texttt{mips=false}, on the UI thread. Measure frame time and allocation churn
+  with a Debug allocation counter. This is the one intentional exception to
+  the "no per-frame allocation in the UI loop" rule; it must not survive
+  into a release if the measurement shows cost.
+\item
+  If the preview costs \textbf{\textgreater{} 5\% of the frame budget} or shows measurable
+  allocation churn, implement a streaming texture path in \texttt{vk\_canvas}:
+  \texttt{create\_streaming\_texture(w,\ h)} and
+  \texttt{update\_texture(handle,\ rgba,\ w,\ h)} with a persistent staging ring and a
+  cached command buffer. Prefer upstreaming to \texttt{Vk\_Canvas\_Lb\_LAW} and pinning
+  the new commit; if that is not possible, carry a patch under
+  \texttt{patches/vk\_canvas/}.
+\item
+  The media pipeline uses a \textbf{latest-frame handoff}, not an unbounded queue:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Decoder -\textgreater{} one mutex-protected \texttt{AVFrame} slot; a new frame overwrites an
+    unconsumed one.
+  \item
+    Transform -\textgreater{} sink buffer -\textgreater{} preview RGBA buffer; the UI copies the latest
+    preview buffer and skips a frame if it is still busy.
+  \item
+    The sink write happens before the preview publish, and never holds the
+    preview mutex.
+  \end{itemize}
+\item
+  The UI thread never waits on the decoder, network or sink. The decoder
+  never waits on the UI.
+\item
+  On Android, use the framework\textquotesingle s HWB path
+  (\texttt{Renderer::update\_camera\_frame}) for preview; do not convert camera frames
+  to RGBA in app code.
+\end{enumerate}
+
+\subsection{Consequences}\label{consequences}
+
+\begin{itemize}
+\tightlist
+\item
+  Phase 3 can ship a preview without a framework change, but the cost is
+  measured and recorded.
+\item
+  A slow UI causes dropped preview frames, not a latency increase in the
+  virtual-camera path.
+\item
+  The sink and the preview consume the same transformed frame, so they cannot
+  disagree about orientation.
+\item
+  If the streaming API is added, it benefits every future video consumer of
+  \texttt{vk\_canvas}, not just this app.
+\end{itemize}
+
+\subsection{Alternatives rejected}\label{alternatives-rejected}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Always add \texttt{update\_texture} before measuring}: more work in Phase 1/3 and
+  no evidence it is needed; the framework\textquotesingle s own warning is a hypothesis to
+  test, not a benchmark.
+\item
+  \textbf{Use \texttt{update\_external\_frame} on desktop}: the desktop path is a no-op; a
+  proper VkImage import is a larger framework feature (hardware decode,
+  external memory) and is not required for a CPU-decoded preview.
+\item
+  \textbf{Draw the preview outside \texttt{vk\_canvas}} (GTK/GL window): duplicates the UI
+  stack and breaks the single-window model.
+\item
+  \textbf{Queue every preview frame}: adds latency and memory for no benefit; the
+  preview is allowed to drop frames.
+\end{itemize}
+
+\end{document}

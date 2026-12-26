@@ -1,0 +1,794 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Bootstrap --- repository, desktop shell, and self-contained Android app}\label{bootstrap--repository-desktop-shell-and-self-contained-android-app}
+
+Status: instructions for the first implementation session. Run these from
+\texttt{/home/nerio/code/minervarr/camera-phone-desktop}.
+
+The repository currently has no commits. The commands below create the first
+real tree. They clone a large fonts submodule; run them once and keep the
+checkout.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1. Prerequisites}\label{1-prerequisites}
+
+\subsubsection{Linux (Arch reference machine)}\label{linux-arch-reference-machine}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sudo}\NormalTok{ pacman }\AttributeTok{{-}S} \AttributeTok{{-}{-}needed} \DataTypeTok{\textbackslash{}}
+\NormalTok{  base{-}devel cmake ninja git pkgconf }\DataTypeTok{\textbackslash{}}
+\NormalTok{  vulkan{-}headers vulkan{-}icd{-}loader }\DataTypeTok{\textbackslash{}}
+\NormalTok{  wayland wayland{-}protocols libxkbcommon }\DataTypeTok{\textbackslash{}}
+\NormalTok{  shader{-}slang{-}bin }\DataTypeTok{\textbackslash{}}
+\NormalTok{  ffmpeg }\DataTypeTok{\textbackslash{}}
+\NormalTok{  v4l2loopback{-}dkms v4l2loopback{-}utils}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{slangc} must be on \texttt{PATH} (or pass \texttt{-DVCE\_SLANGC=...}).
+\item
+  Verify Vulkan: \texttt{vulkaninfo\ -\/-summary} shows a device.
+\item
+  Verify the loopback module can load: \texttt{modinfo\ v4l2loopback}.
+\item
+  Verify FFmpeg development headers: \texttt{pkg-config\ -\/-modversion\ libavcodec}.
+\end{itemize}
+
+\subsubsection{Android}\label{android}
+
+\begin{itemize}
+\tightlist
+\item
+  Android SDK with platform 36 and build-tools 36.
+\item
+  NDK \texttt{29.0.14206865} (the version Matrix Player pins).
+\item
+  JDK 17.
+\item
+  \texttt{ANDROID\_HOME} or \texttt{ANDROID\_SDK\_ROOT} set. Do not create
+  \texttt{android/local.properties}.
+\end{itemize}
+
+Reference environment at the time of writing:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Item & Value \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+OS & Arch Linux, kernel 7.3.4 \\
+Session & Wayland (\texttt{XDG\_SESSION\_TYPE=wayland}) \\
+GPU & Intel UHD (Tiger Lake), Vulkan 1.4 \\
+FFmpeg & 9.0.2, libavcodec 63.1.102 \\
+v4l2loopback & 0.15.4, \texttt{/dev/video10}, \texttt{exclusive\_caps=1} \\
+Android SDK & \texttt{\$HOME/Android/Sdk}, platforms 36/37, build-tools 36/37 \\
+NDK & \texttt{29.0.14206865} (30.0.16248370 also present) \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{2. Add the framework submodules}\label{2-add-the-framework-submodules}
+
+The short path is the bootstrap script (idempotent, does not build):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./scripts/bootstrap.sh}
+\ExtensionTok{./scripts/check{-}pins.sh}
+\end{Highlighting}
+\end{Shaded}
+
+It initializes only the v1 framework and fonts, checks out the pins, updates
+nested submodules and vendors \texttt{nlohmann/json}. The manual equivalent is below,
+so the script\textquotesingle s behavior is auditable.
+
+The pins are the exact commits this project uses. Do not float on \texttt{main}.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ /home/nerio/code/minervarr/camera{-}phone{-}desktop}
+
+\CommentTok{\# vk\_canvas contains app\_shell and the font engine nested submodule.}
+\FunctionTok{git}\NormalTok{ submodule add https://github.com/minervarr/Vk\_Canvas\_Lb\_LAW.git framework/vk\_canvas}
+\FunctionTok{git} \AttributeTok{{-}C}\NormalTok{ framework/vk\_canvas checkout 6292ecef6263207e87a5cdabb8f3f52e41c69e7c}
+
+\CommentTok{\# The shipped UI faces. Large; used only as a source for the allowlist copy.}
+\FunctionTok{git}\NormalTok{ submodule add https://github.com/minervarr/assets{-}fonts.git assets/fonts}
+\FunctionTok{git} \AttributeTok{{-}C}\NormalTok{ assets/fonts checkout 0bb1f804edfad37594de5cab2de0d36a7c85f8ef}
+
+\CommentTok{\# Nested submodule for the v1 framework.}
+\FunctionTok{git}\NormalTok{ submodule update }\AttributeTok{{-}{-}init} \AttributeTok{{-}{-}recursive}\NormalTok{ framework/vk\_canvas assets/fonts}
+\end{Highlighting}
+\end{Shaded}
+
+Verify:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{git} \AttributeTok{{-}C}\NormalTok{ framework/vk\_canvas status }\AttributeTok{{-}{-}short}     \CommentTok{\# empty}
+\FunctionTok{git} \AttributeTok{{-}C}\NormalTok{ framework/vk\_canvas log }\AttributeTok{{-}1} \AttributeTok{{-}{-}oneline}   \CommentTok{\# 6292ece ...}
+\FunctionTok{git} \AttributeTok{{-}C}\NormalTok{ framework/vk\_canvas/first\_party/vulkan\_font\_engine log }\AttributeTok{{-}1} \AttributeTok{{-}{-}oneline}
+\FunctionTok{git} \AttributeTok{{-}C}\NormalTok{ assets/fonts log }\AttributeTok{{-}1} \AttributeTok{{-}{-}oneline}          \CommentTok{\# 0bb1f80 ...}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Optional post-v1: camera recorder}\label{optional-post-v1-camera-recorder}
+
+\texttt{libs/camera\_without\_blood} remains a submodule at
+\texttt{bd1b85b957512685a85780f8464219d65e93ad63}, but \textbf{v1 does not initialize or
+build it}. If you deliberately start the RAW/high-quality track:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{git}\NormalTok{ submodule update }\AttributeTok{{-}{-}init} \AttributeTok{{-}{-}recursive}\NormalTok{ libs/camera\_without\_blood}
+\end{Highlighting}
+\end{Shaded}
+
+It has its own framework pins (\texttt{Vk\_Canvas\_Lb\_LAW\ 2342959...} and
+\texttt{app\_shell\ ec4d8fa...}). Do not mix them into v1.
+
+Do \textbf{not} add \texttt{third\_party/libjpeg-turbo}, \texttt{third\_party/soxr},
+\texttt{framework/audio\_engine}, \texttt{framework/archive\_engine}, ONNX Runtime or ncnn to
+v1. They are not needed.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{3. Vendor the JSON library}\label{3-vendor-the-json-library}
+
+Control messages are JSON. Use one small, permissively licensed header:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{mkdir} \AttributeTok{{-}p}\NormalTok{ third\_party/nlohmann}
+\ExtensionTok{curl} \AttributeTok{{-}L} \AttributeTok{{-}o}\NormalTok{ third\_party/nlohmann/json.hpp }\DataTypeTok{\textbackslash{}}
+\NormalTok{  https://github.com/nlohmann/json/releases/download/v3.11.3/json.hpp}
+\FunctionTok{sha256sum}\NormalTok{ third\_party/nlohmann/json.hpp   }\CommentTok{\# record it in docs/REUSE.md}
+\end{Highlighting}
+\end{Shaded}
+
+License: MIT. Version: 3.11.3. Record both in
+\href{decisions/0006-licensing.md}{\texttt{docs/decisions/0006-licensing.md}} and
+\href{REUSE.md}{\texttt{docs/REUSE.md}}.
+
+If the machine is offline, use a local copy of the same version. Do not let the
+build download it at configure time; the tree must build from a clean clone
+without network access after submodules are present.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{4. Desktop CMake skeleton}\label{4-desktop-cmake-skeleton}
+
+The repository already contains \texttt{cmake/PhoneCamSlangc.cmake} (adapted from
+Matrix Player) and \texttt{cmake/PhoneCamFonts.cmake} (the font allowlist). Review
+them, then create \texttt{CMakeLists.txt} at the repository root. The shape below is
+the minimum that will produce a running shell. It is a template, not a final
+file: split the helper logic into \texttt{cmake/} as it grows.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{cmake\_minimum\_required}\NormalTok{(}\OtherTok{VERSION} \DataTypeTok{3.22}\NormalTok{)}
+\KeywordTok{project}\NormalTok{(phonecam }\OtherTok{CXX}\NormalTok{)}
+
+\KeywordTok{set}\NormalTok{(}\DecValTok{CMAKE\_CXX\_STANDARD}\NormalTok{ 17)}
+\KeywordTok{set}\NormalTok{(}\DecValTok{CMAKE\_CXX\_STANDARD\_REQUIRED} \OtherTok{ON}\NormalTok{)}
+\KeywordTok{set}\NormalTok{(}\DecValTok{CMAKE\_EXPORT\_COMPILE\_COMMANDS} \OtherTok{ON}\NormalTok{)}
+
+\ControlFlowTok{if}\NormalTok{(}\OtherTok{NOT} \DecValTok{CMAKE\_BUILD\_TYPE}\NormalTok{)}
+    \KeywordTok{set}\NormalTok{(}\DecValTok{CMAKE\_BUILD\_TYPE}\NormalTok{ Release }\OtherTok{CACHE} \OtherTok{STRING} \StringTok{""} \OtherTok{FORCE}\NormalTok{)}
+\ControlFlowTok{endif}\NormalTok{()}
+
+\CommentTok{\# ── app\_shell names: MUST be set before add\_subdirectory ────────────────────}
+\KeywordTok{set}\NormalTok{(APP\_SHELL\_APP\_NAME     }\StringTok{"phonecam"}          \OtherTok{CACHE} \OtherTok{STRING} \StringTok{""} \OtherTok{FORCE}\NormalTok{)}
+\KeywordTok{set}\NormalTok{(APP\_SHELL\_WIN\_CLASS    }\StringTok{"PhoneCamMain"}      \OtherTok{CACHE} \OtherTok{STRING} \StringTok{""} \OtherTok{FORCE}\NormalTok{)}
+\KeywordTok{set}\NormalTok{(APP\_SHELL\_WINDOW\_TITLE }\StringTok{"PhoneCam"}          \OtherTok{CACHE} \OtherTok{STRING} \StringTok{""} \OtherTok{FORCE}\NormalTok{)}
+\KeywordTok{set}\NormalTok{(APP\_SHELL\_APP\_ID       }\StringTok{"io.nerio.phonecam"} \OtherTok{CACHE} \OtherTok{STRING} \StringTok{""} \OtherTok{FORCE}\NormalTok{)}
+\KeywordTok{set}\NormalTok{(APP\_SHELL\_STATE\_HOME   }\StringTok{".phonecam"}         \OtherTok{CACHE} \OtherTok{STRING} \StringTok{""} \OtherTok{FORCE}\NormalTok{)}
+
+\CommentTok{\# ── vk\_canvas core + app\_shell + exactly one desktop backend ────────────────}
+\KeywordTok{add\_subdirectory}\NormalTok{(framework/vk\_canvas/core        vk\_canvas\_build)}
+\KeywordTok{add\_subdirectory}\NormalTok{(framework/vk\_canvas/app\_shell   app\_shell\_build)}
+\ControlFlowTok{if}\NormalTok{(}\OtherTok{NOT} \DecValTok{WIN32}\NormalTok{)}
+    \KeywordTok{add\_subdirectory}\NormalTok{(framework/vk\_canvas/platform/linux vk\_canvas\_linux\_build)}
+\ControlFlowTok{endif}\NormalTok{()}
+
+\CommentTok{\# ── shaders ─────────────────────────────────────────────────────────────────}
+\KeywordTok{include}\NormalTok{(cmake/PhoneCamSlangc.cmake)}
+\FunctionTok{phonecam\_resolve\_slangc}\NormalTok{()}
+\KeywordTok{include}\NormalTok{(framework/vk\_canvas/cmake/VceShaders.cmake)}
+
+\KeywordTok{set}\NormalTok{(PC\_SHADER\_OUT }\DecValTok{$\{CMAKE\_BINARY\_DIR\}}\NormalTok{/assets/shaders)}
+\KeywordTok{set}\NormalTok{(PC\_FONT\_SHADER\_SRC}
+    \DecValTok{$\{CMAKE\_SOURCE\_DIR\}}\NormalTok{/framework/vk\_canvas/first\_party/vulkan\_font\_engine/shaders\_src)}
+\KeywordTok{set}\NormalTok{(PC\_VK\_SHADER\_SRC}
+    \DecValTok{$\{CMAKE\_SOURCE\_DIR\}}\NormalTok{/framework/vk\_canvas/shaders\_src)}
+
+\FunctionTok{vce\_compile\_slang}\NormalTok{(compile\_shared\_shaders }\DecValTok{$\{PC\_SHADER\_OUT\}} \DecValTok{$\{PC\_FONT\_SHADER\_SRC\}}
+\NormalTok{    composite\_vert composite\_frag msdf\_vert msdf\_frag glyph\_area glyph\_resolve)}
+\FunctionTok{vce\_compile\_slang\_stage}\NormalTok{(compile\_shared\_compute\_shaders }\DecValTok{$\{PC\_SHADER\_OUT\}}
+    \DecValTok{$\{PC\_FONT\_SHADER\_SRC\}}\NormalTok{ compute tiling coverage)}
+\FunctionTok{vce\_compile\_slang}\NormalTok{(compile\_vk\_canvas\_shaders }\DecValTok{$\{PC\_SHADER\_OUT\}} \DecValTok{$\{PC\_VK\_SHADER\_SRC\}}
+\NormalTok{    overlay\_vert overlay\_frag image\_vert image\_frag shape\_vert shape\_frag)}
+
+\CommentTok{\# ── fonts + app targets ─────────────────────────────────────────────────────}
+\KeywordTok{include}\NormalTok{(cmake/PhoneCamFonts.cmake)}
+
+\KeywordTok{find\_package}\NormalTok{(}\ImportTok{Threads} \OtherTok{REQUIRED}\NormalTok{)}
+\KeywordTok{find\_package}\NormalTok{(}\ImportTok{PkgConfig} \OtherTok{REQUIRED}\NormalTok{)}
+\FunctionTok{pkg\_check\_modules}\NormalTok{(FFMPEG }\OtherTok{REQUIRED} \OtherTok{IMPORTED\_TARGET}
+\NormalTok{    libavcodec libavutil libswscale)}
+
+\KeywordTok{enable\_testing}\NormalTok{()}
+
+\KeywordTok{add\_subdirectory}\NormalTok{(core)}
+\KeywordTok{add\_subdirectory}\NormalTok{(gui)}
+\end{Highlighting}
+\end{Shaded}
+
+Notes:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{vk\_canvas} has no root \texttt{CMakeLists.txt}; adding \texttt{core/} and exactly one
+  platform backend is the documented consumer shape.
+\item
+  On Windows, do not \texttt{add\_subdirectory} \texttt{platform/windows} (it is a standalone
+  demo). Compile \texttt{framework/vk\_canvas/platform/windows/win32\_platform.cc}
+  directly into the app, as Matrix Player does.
+\item
+  \texttt{PhoneCamSlangc.cmake} is a copy of Matrix Player\textquotesingle s
+  \texttt{cmake/MatrixSlangc.cmake} with the function renamed. If copying is
+  undesirable, keep the original name but still resolve \texttt{slangc} before
+  including \texttt{VceShaders.cmake}.
+\item
+  \texttt{VceShaders.cmake} writes \texttt{.spv} files into \texttt{PC\_SHADER\_OUT}. The desktop app
+  must copy \texttt{\$\{CMAKE\_BINARY\_DIR\}/assets} next to the executable (the
+  \texttt{FileAssetReader} roots at the executable\textquotesingle s directory). Add an \texttt{ALL} copy
+  target that depends on all three shader targets.
+\item
+  Fonts are copied to \texttt{\textless{}exe\ dir\textgreater{}/fonts/} (not \texttt{assets/fonts}). The app opens
+  \texttt{exeDir()\ +\ "fonts/..."} through \texttt{Host::dataReader()}. On Android the same
+  logical path is an APK asset name.
+\end{itemize}
+
+\subsubsection{\texorpdfstring{\texttt{cmake/PhoneCamFonts.cmake} shape}{cmake/PhoneCamFonts.cmake shape}}\label{cmakephonecamfontscmake-shape}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{set}\NormalTok{(PHONECAM\_SHIPPED\_FONTS}
+\NormalTok{    newcomputermodern/NewCM10{-}Regular.otf}
+\NormalTok{    newcomputermodern/NewCM10{-}Bold.otf}
+\NormalTok{    newcomputermodern/NewCM10{-}Italic.otf}
+\NormalTok{    newcomputermodern/NewCMMono10{-}Regular.otf)}
+
+\KeywordTok{function}\NormalTok{(phonecam\_copy\_fonts target repo\_root dest)}
+    \ControlFlowTok{foreach}\NormalTok{(f }\DecValTok{$\{PHONECAM\_SHIPPED\_FONTS\}}\NormalTok{)}
+        \KeywordTok{add\_custom\_command}\NormalTok{(}\OtherTok{TARGET} \DecValTok{$\{target\}} \OtherTok{POST\_BUILD}
+            \OtherTok{COMMAND} \DecValTok{$\{CMAKE\_COMMAND\}}\NormalTok{ {-}E make\_directory }\DecValTok{$\{dest\}}
+            \OtherTok{COMMAND} \DecValTok{$\{CMAKE\_COMMAND\}}\NormalTok{ {-}E copy\_if\_different}
+                \DecValTok{$\{repo\_root\}}\NormalTok{/assets/fonts/}\DecValTok{$\{f\}} \DecValTok{$\{dest\}}\NormalTok{/}\DecValTok{$\{f\}}\NormalTok{)}
+    \ControlFlowTok{endforeach}\NormalTok{()}
+\KeywordTok{endfunction}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+Add fallback faces only when the UI needs them. Each face adds APK size; the
+font source submodule is \textasciitilde127 MB, so the allowlist is load-bearing.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{5. Portable core skeleton}\label{5-portable-core-skeleton}
+
+Create:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{core/CMakeLists.txt}
+\NormalTok{core/include/phonecam/log.hh}
+\NormalTok{core/include/phonecam/settings.hh}
+\NormalTok{core/include/phonecam/version.hh}
+\NormalTok{core/src/log.cc}
+\NormalTok{core/src/settings.cc}
+\NormalTok{core/src/version.cc}
+\NormalTok{core/tests/settings\_test.cc}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{core/CMakeLists.txt}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{add\_library}\NormalTok{(}\BaseNTok{phonecam\_core} \OtherTok{STATIC}
+\NormalTok{    src/log.cc}
+\NormalTok{    src/settings.cc}
+\NormalTok{    src/version.cc)}
+
+\KeywordTok{target\_include\_directories}\NormalTok{(}\BaseNTok{phonecam\_core} \OtherTok{PUBLIC}\NormalTok{ include)}
+\KeywordTok{target\_compile\_features}\NormalTok{(}\BaseNTok{phonecam\_core} \OtherTok{PUBLIC} \OtherTok{cxx\_std\_17}\NormalTok{)}
+\KeywordTok{target\_link\_libraries}\NormalTok{(}\BaseNTok{phonecam\_core} \OtherTok{PUBLIC} \BaseNTok{Threads::Threads}\NormalTok{)}
+
+\ControlFlowTok{if}\NormalTok{(}\DecValTok{CMAKE\_BUILD\_TYPE} \OtherTok{STREQUAL} \StringTok{"Debug"}\NormalTok{)}
+    \KeywordTok{add\_executable}\NormalTok{(}\BaseNTok{settings\_test}\NormalTok{ tests/settings\_test.cc src/settings.cc)}
+    \KeywordTok{target\_include\_directories}\NormalTok{(}\BaseNTok{settings\_test} \OtherTok{PRIVATE}\NormalTok{ include)}
+    \KeywordTok{add\_test}\NormalTok{(}\OtherTok{NAME}\NormalTok{ settings\_test }\OtherTok{COMMAND}\NormalTok{ settings\_test)}
+\ControlFlowTok{endif}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+Keep \texttt{log.hh} platform-free. On Android, its implementation includes
+\texttt{\textless{}android/log.h\textgreater{}}; select that with \texttt{\#if\ defined(\_\_ANDROID\_\_)} inside
+\texttt{log.cc}, not in the header.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{6. Desktop GUI skeleton}\label{6-desktop-gui-skeleton}
+
+Create:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{gui/CMakeLists.txt}
+\NormalTok{gui/src/desktop\_main.cc}
+\NormalTok{gui/src/phonecam\_app.hh}
+\NormalTok{gui/src/phonecam\_app.cc}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{desktop\_main.cc} only defines \texttt{int\ app\_shell\_main(int\ argc,\ char**\ argv)};
+  it constructs \texttt{PhoneCamApp}, calls \texttt{create()}/\texttt{run()}, returns 0.
+\item
+  \texttt{PhoneCamApp\ :\ public\ FrameInputView} (from \texttt{frame\_input\_view.hh}):
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{create()}: \texttt{host\_\ =\ make\_host()}, \texttt{host\_-\textgreater{}init(this)},
+    \texttt{Renderer\ renderer(host\_-\textgreater{}surfaceProvider(),\ host\_-\textgreater{}assetReader(),\ 3)},
+    load fonts, \texttt{renderer.initMsdf(font)}, compute \texttt{UiMetrics}.
+  \item
+    \texttt{run()}: while running, \texttt{beginFrame();\ host\_-\textgreater{}pump(haveWork);} then draw
+    if dirty. Re-test \texttt{renderer\_} after \texttt{pump}.
+  \item
+    Override \texttt{onHostResized}, \texttt{onSurfaceLost}, \texttt{onSurfaceRecreated},
+    \texttt{shutdown}.
+  \end{itemize}
+\item
+  Draw \texttt{ui::Context} + a header + an empty preview rectangle + a status line.
+  Use \texttt{ui::Theme} and \texttt{ui::TypeScale}, not hardcoded pixels.
+\item
+  Add \texttt{-\/-version}, \texttt{-\/-help}, \texttt{-\/-log-level} parsing in \texttt{app\_shell\_main}.
+\end{itemize}
+
+\texttt{gui/CMakeLists.txt}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{add\_executable}\NormalTok{(}\BaseNTok{phonecam{-}desktop}
+\NormalTok{    src/desktop\_main.cc}
+\NormalTok{    src/phonecam\_app.cc)}
+
+\KeywordTok{target\_include\_directories}\NormalTok{(}\BaseNTok{phonecam{-}desktop} \OtherTok{PRIVATE}\NormalTok{ src)}
+\KeywordTok{target\_link\_libraries}\NormalTok{(}\BaseNTok{phonecam{-}desktop} \OtherTok{PRIVATE}
+\NormalTok{    phonecam\_core app\_shell app\_shell\_wayland vk\_canvas\_core)}
+\KeywordTok{target\_compile\_options}\NormalTok{(}\BaseNTok{phonecam{-}desktop} \OtherTok{PRIVATE}\NormalTok{ {-}Wall)}
+
+\KeywordTok{add\_dependencies}\NormalTok{(}\BaseNTok{phonecam{-}desktop}
+    \BaseNTok{compile\_shared\_shaders} \BaseNTok{compile\_shared\_compute\_shaders} \BaseNTok{compile\_vk\_canvas\_shaders}\NormalTok{)}
+\FunctionTok{phonecam\_copy\_fonts}\NormalTok{(phonecam{-}desktop }\DecValTok{$\{CMAKE\_SOURCE\_DIR\}}
+                    \OtherTok{$\textless{}}\KeywordTok{TARGET\_FILE\_DIR}\OtherTok{:phonecam{-}desktop\textgreater{}}\NormalTok{/fonts)}
+\end{Highlighting}
+\end{Shaded}
+
+The \texttt{copy\_shader\_assets} target must also depend on the shader targets and be
+an \texttt{ALL} target, as in Matrix Player\textquotesingle s \texttt{gui/CMakeLists.txt}.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{7. Android (self-contained, no camera\_without\_blood)}\label{7-android-self-contained-no-camera_without_blood}
+
+Create a self-contained C++ \texttt{NativeActivity} app in \texttt{android/} in this repo.
+Do \textbf{not} build or link \texttt{libs/camera\_without\_blood}; it is an optional post-v1
+reference.
+
+\subsubsection{7.1 Gradle project}\label{71-gradle-project}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{android/}
+\NormalTok{  build.gradle              AGP 9.2.0}
+\NormalTok{  settings.gradle           rootProject.name = \textquotesingle{}phonecam\_android\textquotesingle{}}
+\NormalTok{  gradle/wrapper/           Gradle 9.5.0}
+\NormalTok{  gradlew / gradlew.bat}
+\NormalTok{  app/}
+\NormalTok{    build.gradle}
+\NormalTok{    src/main/AndroidManifest.xml}
+\NormalTok{    src/main/cpp/              native sources + CMakeLists.txt}
+\NormalTok{    src/main/assets/shaders/    compiled by CMake}
+\NormalTok{    src/main/assets/fonts/      copied by CMake}
+\end{Highlighting}
+\end{Shaded}
+
+Native sources in \texttt{android/app/src/main/cpp/}:
+\texttt{main.cc}, \texttt{phonecam\_app.cc/.hh}, \texttt{android\_camera.cc/.hh}, \texttt{android\_encoder.cc/.hh},
+\texttt{android\_streamer.cc/.hh}, \texttt{CMakeLists.txt}.
+
+\texttt{app/build.gradle}:
+
+\begin{itemize}
+\tightlist
+\item
+  namespace \texttt{io.nava.phonecam}, applicationId \texttt{io.nerio.phonecam}
+\item
+  \texttt{compileSdk\ 36}, \texttt{targetSdk\ 36}, \texttt{minSdk\ 26}, NDK \texttt{29.0.14206865}
+\item
+  \texttt{abiFilters\ \textquotesingle{}arm64-v8a\textquotesingle{}} for v1
+\item
+  \texttt{externalNativeBuild.cmake.path\ \textquotesingle{}src/main/cpp/CMakeLists.txt\textquotesingle{}}
+\item
+  \texttt{afterEvaluate}: \texttt{merge*Assets} depends on \texttt{buildCMake*}
+\end{itemize}
+
+\subsubsection{7.2 Manifest}\label{72-manifest}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{android.app.NativeActivity} with
+  \texttt{android.app.lib\_name\ =\ phonecam\_android}
+\item
+  \texttt{CAMERA}, \texttt{INTERNET}, \texttt{ACCESS\_NETWORK\_STATE}, \texttt{ACCESS\_WIFI\_STATE},
+  \texttt{WAKE\_LOCK}
+\item
+  No Java service, no storage permission, no \texttt{RECORD\_AUDIO}
+\item
+  \texttt{configChanges} for orientation/density/etc. as in Matrix Player\textquotesingle s Android app
+\end{itemize}
+
+\subsubsection{7.3 Native CMake}\label{73-native-cmake}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{cmake\_minimum\_required}\NormalTok{(}\OtherTok{VERSION} \DataTypeTok{3.22.1}\NormalTok{)}
+\KeywordTok{project}\NormalTok{(phonecam\_android }\OtherTok{CXX}\NormalTok{)}
+\KeywordTok{set}\NormalTok{(}\DecValTok{CMAKE\_CXX\_STANDARD}\NormalTok{ 17)}
+
+\KeywordTok{set}\NormalTok{(}\DecValTok{REPO\_ROOT} \DecValTok{$\{CMAKE\_CURRENT\_SOURCE\_DIR\}}\NormalTok{/../../../../..)  }\CommentTok{\# android/app/src/main/cpp {-}\textgreater{} repo}
+\KeywordTok{set}\NormalTok{(CANVAS\_DIR }\DecValTok{$\{REPO\_ROOT\}}\NormalTok{/framework/vk\_canvas)}
+\KeywordTok{set}\NormalTok{(NATIVE\_GLUE }\DecValTok{$\{ANDROID\_NDK\}}\NormalTok{/sources/android/native\_app\_glue)}
+
+\KeywordTok{set}\NormalTok{(APP\_SHELL\_APP\_NAME }\StringTok{"phonecam"} \OtherTok{CACHE} \OtherTok{STRING} \StringTok{""} \OtherTok{FORCE}\NormalTok{)}
+\KeywordTok{set}\NormalTok{(APP\_SHELL\_WIN\_CLASS }\StringTok{"PhoneCamMain"} \OtherTok{CACHE} \OtherTok{STRING} \StringTok{""} \OtherTok{FORCE}\NormalTok{)}
+\KeywordTok{set}\NormalTok{(APP\_SHELL\_WINDOW\_TITLE }\StringTok{"PhoneCam"} \OtherTok{CACHE} \OtherTok{STRING} \StringTok{""} \OtherTok{FORCE}\NormalTok{)}
+\KeywordTok{set}\NormalTok{(APP\_SHELL\_APP\_ID }\StringTok{"io.nerio.phonecam"} \OtherTok{CACHE} \OtherTok{STRING} \StringTok{""} \OtherTok{FORCE}\NormalTok{)}
+\KeywordTok{set}\NormalTok{(APP\_SHELL\_NATIVE\_APP\_GLUE\_DIR }\DecValTok{$\{NATIVE\_GLUE\}} \OtherTok{CACHE} \OtherTok{PATH} \StringTok{""} \OtherTok{FORCE}\NormalTok{)}
+
+\KeywordTok{add\_subdirectory}\NormalTok{(}\DecValTok{$\{CANVAS\_DIR\}}\NormalTok{/core }\DecValTok{$\{CMAKE\_BINARY\_DIR\}}\NormalTok{/vk\_canvas)}
+\KeywordTok{add\_subdirectory}\NormalTok{(}\DecValTok{$\{CANVAS\_DIR\}}\NormalTok{/app\_shell }\DecValTok{$\{CMAKE\_BINARY\_DIR\}}\NormalTok{/app\_shell)}
+
+\KeywordTok{include}\NormalTok{(}\DecValTok{$\{CANVAS\_DIR\}}\NormalTok{/cmake/VceShaders.cmake)}
+\KeywordTok{set}\NormalTok{(SHADER\_OUT }\DecValTok{$\{CMAKE\_CURRENT\_SOURCE\_DIR\}}\NormalTok{/../assets/shaders)}
+\FunctionTok{vce\_compile\_slang}\NormalTok{(compile\_shared\_shaders }\DecValTok{$\{SHADER\_OUT\}}
+    \DecValTok{$\{CANVAS\_DIR\}}\NormalTok{/first\_party/vulkan\_font\_engine/shaders\_src}
+\NormalTok{    composite\_vert composite\_frag msdf\_vert msdf\_frag glyph\_area glyph\_resolve)}
+\FunctionTok{vce\_compile\_slang\_stage}\NormalTok{(compile\_shared\_compute\_shaders }\DecValTok{$\{SHADER\_OUT\}}
+    \DecValTok{$\{CANVAS\_DIR\}}\NormalTok{/first\_party/vulkan\_font\_engine/shaders\_src compute tiling coverage)}
+\FunctionTok{vce\_compile\_slang}\NormalTok{(compile\_vk\_canvas\_shaders }\DecValTok{$\{SHADER\_OUT\}}
+    \DecValTok{$\{CANVAS\_DIR\}}\NormalTok{/shaders\_src}
+\NormalTok{    overlay\_vert overlay\_frag image\_vert image\_frag shape\_vert shape\_frag)}
+
+\KeywordTok{add\_library}\NormalTok{(}\BaseNTok{phonecam\_android} \OtherTok{SHARED}
+\NormalTok{    main.cc}
+\NormalTok{    phonecam\_app.cc}
+\NormalTok{    android\_camera.cc}
+\NormalTok{    android\_encoder.cc}
+\NormalTok{    android\_streamer.cc}
+    \DecValTok{$\{CANVAS\_DIR\}}\NormalTok{/platform/android/android\_platform.cc}
+    \DecValTok{$\{NATIVE\_GLUE\}}\NormalTok{/android\_native\_app\_glue.c}
+    \DecValTok{$\{PHONECAM\_PROTOCOL\_DIR\}}\NormalTok{/protocol.cc)}
+
+\KeywordTok{target\_include\_directories}\NormalTok{(}\BaseNTok{phonecam\_android} \OtherTok{PRIVATE}
+    \DecValTok{$\{CANVAS\_DIR\}}\NormalTok{/core }\DecValTok{$\{CANVAS\_DIR\}}\NormalTok{/platform/android}
+    \DecValTok{$\{CANVAS\_DIR\}}\NormalTok{/app\_shell }\DecValTok{$\{CANVAS\_DIR\}}\NormalTok{/app\_shell/os}
+    \DecValTok{$\{NATIVE\_GLUE\}} \DecValTok{$\{PHONECAM\_PROTOCOL\_DIR\}}\NormalTok{)}
+
+\KeywordTok{target\_link\_libraries}\NormalTok{(}\BaseNTok{phonecam\_android}
+\NormalTok{    app\_shell app\_shell\_android vk\_canvas\_core}
+\NormalTok{    android log vulkan camera2ndk mediandk)}
+\KeywordTok{target\_link\_options}\NormalTok{(}\BaseNTok{phonecam\_android} \OtherTok{PRIVATE}\NormalTok{ {-}u ANativeActivity\_onCreate)}
+\KeywordTok{add\_dependencies}\NormalTok{(}\BaseNTok{phonecam\_android} \BaseNTok{compile\_shared\_shaders} \BaseNTok{compile\_shared\_compute\_shaders} \BaseNTok{compile\_vk\_canvas\_shaders}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Do \textbf{not} add \texttt{camera\_without\_blood}, ncnn, ONNX Runtime, FLAC, libmatroska,
+soxr, kiss\_fft, libusb, AAudio or the recorder\textquotesingle s ISP/audio/muxer.
+
+\subsubsection{7.4 Camera2 NDK preview + permission}\label{74-camera2-ndk-preview--permission}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{ACameraManager} enumerate/open; \texttt{AImageReader} with
+  \texttt{AIMAGE\_FORMAT\_PRIVATE} + \texttt{AHARDWARE\_BUFFER\_USAGE\_GPU\_SAMPLED\_IMAGE}.
+\item
+  \texttt{ACameraDevice\_createCaptureSession} with the preview reader.
+\item
+  \texttt{AImageReader\_acquireLatestImage} -\textgreater{} \texttt{AImage\_getHardwareBuffer} -\textgreater{}
+  \texttt{Renderer::update\_camera\_frame(hwb,\ release)}; release exactly once.
+\item
+  Runtime camera permission is the only JNI:
+  \texttt{Activity.checkSelfPermission} / \texttt{requestPermissions}, then poll. No Java
+  class, no Java UI.
+\item
+  v1 is foreground-only; keep the screen awake. Background streaming needs a
+  Java service and is deferred.
+\end{itemize}
+
+\subsubsection{7.5 Build}\label{75-build}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ android}
+\FunctionTok{sh}\NormalTok{ gradlew assembleDebug}
+\ExtensionTok{adb}\NormalTok{ install }\AttributeTok{{-}r}\NormalTok{ app/build/outputs/apk/debug/app{-}arm64{-}v8a{-}debug.apk}
+\ExtensionTok{adb}\NormalTok{ logcat }\AttributeTok{{-}s}\NormalTok{ PhoneCam:V AndroidHost:V}
+\end{Highlighting}
+\end{Shaded}
+
+The build must not need ONNX Runtime or the camera recorder. Lean v1 means the
+\texttt{libs/camera\_without\_blood} submodule is optional and uninitialized.
+
+\subsection{8. First build and verification}\label{8-first-build-and-verification}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cmake} \AttributeTok{{-}S}\NormalTok{ . }\AttributeTok{{-}B}\NormalTok{ build/linux\_debug }\AttributeTok{{-}G}\NormalTok{ Ninja }\AttributeTok{{-}DCMAKE\_BUILD\_TYPE}\OperatorTok{=}\NormalTok{Debug}
+\FunctionTok{cmake} \AttributeTok{{-}{-}build}\NormalTok{ build/linux\_debug }\AttributeTok{{-}j}\StringTok{"}\VariableTok{$(}\FunctionTok{nproc}\VariableTok{)}\StringTok{"}
+\ExtensionTok{./build/linux\_debug/gui/phonecam{-}desktop} \AttributeTok{{-}{-}version}
+\ExtensionTok{./build/linux\_debug/gui/phonecam{-}desktop}
+\end{Highlighting}
+\end{Shaded}
+
+Check:
+
+\begin{itemize}
+\tightlist
+\item
+  The window opens on Wayland.
+\item
+  The title is \texttt{PhoneCam}.
+\item
+  Text is legible and not a black rectangle (fonts and MSDF loaded).
+\item
+  Clicking does not crash; the window closes cleanly.
+\item
+  \texttt{build/linux\_debug/assets/shaders/*.spv} exists.
+\item
+  \texttt{build/linux\_debug/gui/fonts/...} exists.
+\end{itemize}
+
+Android (self-contained, no ONNX):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ android}
+\FunctionTok{sh}\NormalTok{ gradlew assembleDebug}
+
+\FunctionTok{unzip} \AttributeTok{{-}l}\NormalTok{ app/build/outputs/apk/debug/app{-}arm64{-}v8a{-}debug.apk }\KeywordTok{|} \FunctionTok{grep} \AttributeTok{{-}c} \StringTok{\textquotesingle{}assets/fonts/\textquotesingle{}}
+\CommentTok{\# must be \textgreater{} 0; 0 means the asset{-}merge dependency is missing}
+\ExtensionTok{adb}\NormalTok{ install }\AttributeTok{{-}r}\NormalTok{ app/build/outputs/apk/debug/app{-}arm64{-}v8a{-}debug.apk}
+\ExtensionTok{adb}\NormalTok{ logcat }\AttributeTok{{-}s}\NormalTok{ PhoneCam:V AndroidHost:V}
+\end{Highlighting}
+\end{Shaded}
+
+The v1 build must not need ONNX Runtime or the camera recorder.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{9. Common failures}\label{9-common-failures}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Symptom & Cause & Fix \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{slangc} not found / hardcoded \texttt{C:/VulkanSDK} & \texttt{VceShaders.cmake} was included before resolving \texttt{slangc}. & Include \texttt{PhoneCamSlangc.cmake} and call \texttt{phonecam\_resolve\_slangc()} first. \\
+Window opens black, no text & Fonts missing or MSDF shaders not found. & Check \texttt{\textless{}exe\textgreater{}/fonts/} and \texttt{\textless{}exe\textgreater{}/assets/shaders/}; add the asset copy target/dependency. \\
+APK starts and exits & Native library failed to load or \texttt{android\_main} returned. & \texttt{adb\ logcat}; check \texttt{android.app.lib\_name} is \texttt{phonecam\_android}, and \texttt{-u\ ANativeActivity\_onCreate} is set. \\
+APK has no fonts/shaders & AGP merged assets before CMake wrote them. & \texttt{merge*Assets} must depend on \texttt{buildCMake*}. \\
+\texttt{Vulkan} not found & Headers/loader absent. & Install \texttt{vulkan-headers} and \texttt{vulkan-icd-loader}; check \texttt{vulkaninfo}. \\
+Wayland window fails & Running under X11. & Use a Wayland session; X11 needs a new backend (out of scope). \\
+\texttt{std::optional::value\_or(\{\})} fails under NDK & libc++ is stricter than libstdc++. & Use an explicit type or \texttt{value\_or(Type\{\})}. \\
+Linker drops \texttt{ANativeActivity\_onCreate} & LTO/GC removed the entry point. & \texttt{-u\ ANativeActivity\_onCreate}. \\
+APK unexpectedly needs ONNX/ncnn/matroska/FLAC & Camera recorder leaked into v1 & Remove it; v1 must stay self-contained. \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{10. After the shell works}\label{10-after-the-shell-works}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Record the exact commands and workarounds in \texttt{.opencode/status.md}.
+\item
+  Update \texttt{docs/TASKS.md} (P1A/P1B checked).
+\item
+  Move to Phase 2 (protocol) only after the self-contained Android APK shows
+  the live preview and the desktop shell opens.
+\item
+  Do not start Phase 3 with the camera recorder. Add Camera2 NDK encoder
+  surface + AMediaCodec H.264 to \texttt{android/}; the recorder is post-v1.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Appendix A --- Pinned revisions}\label{appendix-a--pinned-revisions}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Repository & URL & Pin \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Vk\_Canvas\_Lb\_LAW (desktop) & \texttt{https://github.com/minervarr/Vk\_Canvas\_Lb\_LAW.git} & \texttt{6292ecef6263207e87a5cdabb8f3f52e41c69e7c} \\
+fonts & \texttt{https://github.com/minervarr/assets-fonts.git} & \texttt{0bb1f804edfad37594de5cab2de0d36a7c85f8ef} \\
+camera\_without\_blood (optional/post-v1) & \texttt{https://github.com/minervarr/camera\_without\_blood.git} & \texttt{bd1b85b957512685a85780f8464219d65e93ad63} \\
+Vk\_Canvas\_Lb\_LAW (camera submodule) & same URL & \texttt{234295950ddca870602bb160f4c4963e382448ed} \\
+app\_shell (camera submodule) & \texttt{https://github.com/minervarr/app\_shell} & \texttt{ec4d8fa5cd0b2e70f07c2c5c538f8be08a254cfb} \\
+vulkan\_font\_engine (nesting) & \texttt{https://github.com/minervarr/vulkan\_font\_engine} & \texttt{a792af80697fb2274c5529dd3bc7221709f0ac53} (desktop) / \texttt{4dbaf84...} (camera); resolved by \texttt{-\/-recursive} \\
+nlohmann/json & \texttt{https://github.com/nlohmann/json} & \texttt{v3.11.3} (single header, MIT) \\
+\end{longtable}
+}
+
+If a submodule is updated later, pin the new commit deliberately and record
+why in \texttt{docs/decisions/}.
+
+\subsection{Appendix B --- What is deliberately absent}\label{appendix-b--what-is-deliberately-absent}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{framework/audio\_engine}
+\item
+  \texttt{framework/archive\_engine}
+\item
+  \texttt{third\_party/sqlite3}
+\item
+  \texttt{third\_party/soxr}
+\item
+  \texttt{third\_party/libjpeg-turbo}
+\item
+  \texttt{assets/icons/matrix-icons.otf}
+\item
+  \texttt{app.ico} (Windows icon; add a PhoneCam icon in Phase 6 if needed)
+\end{itemize}
+
+They belong to Matrix Player, not to this app. Adding them without a feature
+that needs them is a scope violation.
+
+\end{document}

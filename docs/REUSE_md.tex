@@ -1,0 +1,468 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{\texorpdfstring{What to reuse --- Matrix Player (v1) and \texttt{camera\_without\_blood} (post-v1)}{What to reuse --- Matrix Player (v1) and camera\_without\_blood (post-v1)}}\label{what-to-reuse--matrix-player-v1-and-camera_without_blood-post-v1}
+
+Status: canonical, 2026-11-24. Read this before copying anything from
+\texttt{/home/nerio/code/minervarr/matrix\_player} or
+\texttt{libs/camera\_without\_blood}.
+
+The rule is simple: \textbf{reuse mechanisms, not architecture.} Matrix Player is a
+music player; camera\_without\_blood is a high-quality recorder. PhoneCam is a
+webcam. v1 uses Matrix Player\textquotesingle s framework and Android\textquotesingle s Camera2/MediaCodec NDK.
+The recorder is a \textbf{post-v1 reference}, not a v1 dependency.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1. Reuse matrix --- Matrix Player}\label{1-reuse-matrix--matrix-player}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Piece & Reuse? & Why / how \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{framework/vk\_canvas} (\texttt{Vk\_Canvas\_Lb\_LAW}) & \textbf{Yes, as a submodule} & Renderer, Canvas, text, widgets, \texttt{ui::Context}, Linux/Wayland and Win32 backends, Android HWB camera import. Pin the commit Matrix Player uses. \\
+\texttt{framework/vk\_canvas/app\_shell} & \textbf{Yes} & \texttt{Host}/\texttt{AppView}, desktop bootstraps, Android host, \texttt{FrameInputView}, paths, timers, events, \texttt{ui\_metrics}, \texttt{ui\_orientation}. \\
+\texttt{framework/vk\_canvas/first\_party/vulkan\_font\_engine} & \textbf{Yes (nested)} & Comes with \texttt{vk\_canvas}; do not pin separately. \\
+\texttt{assets/fonts} & \textbf{Yes, as a submodule} & Source of the faces. Copy only the allowlist, never the whole \textasciitilde127 MB tree. \\
+\texttt{cmake/MatrixSlangc.cmake} & \textbf{Yes, copy/rename} & Portable \texttt{slangc} resolution; avoids the hardcoded Windows path in \texttt{VceShaders.cmake}. \\
+\texttt{cmake/MatrixFonts.cmake} & \textbf{Adapt} & Same allowlist idea, smaller list. \\
+Matrix Player\textquotesingle s Android build fixes & \textbf{Yes} & Asset-merge ordering, \texttt{-u\ ANativeActivity\_onCreate}, NDK flags, no \texttt{CMAKE\_SOURCE\_DIR} assumptions. \\
+\texttt{android/CMakeLists.txt} structure (Matrix Player) & \textbf{Use as a map, not a copy} & Shows asset/shader/font wiring and the \texttt{-u} flag; do not copy its audio/JPEG/MediaStore pieces. \\
+\texttt{gui/src/player\_view.cc} & \textbf{No} & 13k+ lines of music UI. Read it for the \texttt{AppView}/\texttt{Renderer} integration pattern only. \\
+\texttt{gui/src/app.rc}, \texttt{app.ico} & \textbf{No} & Music-player branding. Create a PhoneCam icon in Phase 4/6. \\
+\texttt{gui/src/panels}, \texttt{grid\_layout}, \texttt{album\_*}, \texttt{bar\_a}, \texttt{terminus\_glyph} & \textbf{No} & Music-specific. \\
+\texttt{core/} (Matrix Player) & \textbf{No} & Library scan, DB, EQ, decoder. The new \texttt{core/} is protocol/media. \\
+\texttt{framework/audio\_engine} & \textbf{No} & No audio in v1. Do not add it "because it is there". \\
+\texttt{framework/archive\_engine} & \textbf{No} & No library scan/MediaStore. A settings file is enough. \\
+\texttt{third\_party/sqlite3} & \textbf{No} & No database. \\
+\texttt{third\_party/soxr} & \textbf{No} & No resampling. \\
+\texttt{third\_party/libjpeg-turbo} & \textbf{No (v1)} & No album art. Add only if a real image/QR feature needs it, and then justify it. \\
+\texttt{tools/}, \texttt{theme\_pack}, capture tools & \textbf{Only if needed} & The headless capture pattern is useful for UI screenshots; do not port the music tools. \\
+\texttt{packaging/arch/PKGBUILD} & \textbf{Adapt} & Same shape, much simpler dependencies. \\
+\texttt{scripts/linux/build.sh} & \textbf{Adapt} & Drop audio, soxr, JPEG and microarch variants for v1. \\
+\texttt{.opencode} handoff convention & \textbf{Yes} & Same status/context/todo discipline. \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{1b. Reuse matrix --- \texttt{camera\_without\_blood} (post-v1 only)}{1b. Reuse matrix --- camera\_without\_blood (post-v1 only)}}\label{1b-reuse-matrix--camera_without_blood-post-v1-only}
+
+\textbf{Do not use any of this in the v1 webcam APK.} It is here for the later
+RAW/highest-quality track and for adding resolution/quality controls to the
+recorder itself.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Piece & Reuse? & Why / how \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{camera/src/main/java/io/nava/camera/HdrCameraSession.java} & \textbf{Post-v1 only} & Camera2 session, preview HWB, MediaCodec encoder/drain, permissions. A webcam profile needs an additive config seam. \\
+\texttt{camera/src/main/java/io/nava/camera/RecordingService.java} & \textbf{Post-v1 only} & Foreground service + wake lock. v1 is foreground-only and has no Java service. \\
+\texttt{camera/src/main/cpp/jni/jni\_camera.\{hh,cc\}} & \textbf{Post-v1 only} & JNI bridge; preview/record sinks. Not in v1. \\
+\texttt{camera/src/main/cpp/logger.cc} & \textbf{Post-v1 only} & Logcat + file logging; v1 can use the framework\textquotesingle s logger. \\
+\texttt{camera/src/main/cpp/camera/still\_writer.cc} & \textbf{Post-v1 only} & JNI still symbol; irrelevant to v1. \\
+\texttt{camera/src/main/cpp/app.cc} lifecycle pattern & \textbf{Read for reference} & \texttt{AppView} surface vs recorder teardown, preview HWB, orientation. \\
+\texttt{camera/src/main/cpp/ui/ui.cc} & \textbf{Pattern only} & Direct Canvas UI; v1 has its own UI. \\
+\texttt{libs/firstparty/Vk\_Canvas\_Lb\_LAW} & \textbf{Post-v1 only} & Older pin; v1 uses Matrix Player\textquotesingle s canvas. \\
+\texttt{libs/firstparty/app\_shell} & \textbf{Post-v1 only} & Separate older pin; v1 uses the folded \texttt{app\_shell}. \\
+\texttt{libs/thirdparty/onnxruntime}, \texttt{ncnn}, \texttt{flac}, \texttt{libebml}, \texttt{libmatroska}, \texttt{soxr}, \texttt{kiss\_fft}, \texttt{usb1} & \textbf{No} & Recording/audio/AI only. Never in v1. \\
+\texttt{camera/src/main/cpp/isp/} & \textbf{No} & RAW16 → Vulkan compute → PQ recording; post-v1 at most. \\
+\texttt{camera/src/main/cpp/audio/} & \textbf{No} & USB/AAudio/FLAC/DeepFilterNet. \\
+\texttt{camera/src/main/cpp/muxer/} & \textbf{No} & MKV writing. \\
+\texttt{camera/src/main/cpp/camera/dng\_*}, \texttt{hdr\_merge}, \texttt{mtb\_align} & \textbf{No} & RAW stills. \\
+\texttt{camera/src/main/cpp/recorder/} & \textbf{No} & Recording state machine + muxer/audio/finalize. \\
+\texttt{demo/build.gradle} signing config & \textbf{No} & Contains a hardcoded keystore password; the keystore is absent. \\
+\texttt{camera/src/main/cpp/compile\_commands.json} & \textbf{No} & Stale Windows absolute paths; remove/ignore. \\
+\end{longtable}
+}
+
+The post-v1 analysis is in
+\href{CAMERA_WITHOUT_BLOOD.md}{\texttt{docs/CAMERA\_WITHOUT\_BLOOD.md}}.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{2. Framework integration facts worth not rediscovering}\label{2-framework-integration-facts-worth-not-rediscovering}
+
+\subsubsection{\texorpdfstring{2.1 \texttt{app\_shell} names}{2.1 app\_shell names}}\label{21-app_shell-names}
+
+Set these \textbf{before} \texttt{add\_subdirectory(framework/vk\_canvas/app\_shell\ ...)}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{set}\NormalTok{(APP\_SHELL\_APP\_NAME     }\StringTok{"phonecam"}          \OtherTok{CACHE} \OtherTok{STRING} \StringTok{""} \OtherTok{FORCE}\NormalTok{)}
+\KeywordTok{set}\NormalTok{(APP\_SHELL\_WIN\_CLASS    }\StringTok{"PhoneCamMain"}      \OtherTok{CACHE} \OtherTok{STRING} \StringTok{""} \OtherTok{FORCE}\NormalTok{)}
+\KeywordTok{set}\NormalTok{(APP\_SHELL\_WINDOW\_TITLE }\StringTok{"PhoneCam"}          \OtherTok{CACHE} \OtherTok{STRING} \StringTok{""} \OtherTok{FORCE}\NormalTok{)}
+\KeywordTok{set}\NormalTok{(APP\_SHELL\_APP\_ID       }\StringTok{"io.nerio.phonecam"} \OtherTok{CACHE} \OtherTok{STRING} \StringTok{""} \OtherTok{FORCE}\NormalTok{)}
+\KeywordTok{set}\NormalTok{(APP\_SHELL\_STATE\_HOME   }\StringTok{".phonecam"}         \OtherTok{CACHE} \OtherTok{STRING} \StringTok{""} \OtherTok{FORCE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{APP\_SHELL\_APP\_NAME} names the log file and the Android logcat tag.
+\item
+  \texttt{APP\_SHELL\_WINDOW\_TITLE} is what the user sees and the Wayland app\_id base.
+\item
+  \texttt{APP\_SHELL\_STATE\_HOME} is a \textbf{directory name}, not a path. Empty means
+  "write beside the executable"; a name means \texttt{\$HOME/\textless{}name\textgreater{}}.
+\item
+  Read-only shipped data stays beside the executable. Writable state goes
+  through \texttt{app\_paths::stateDir()}.
+\end{itemize}
+
+\subsubsection{2.2 The two desktop entry points}\label{22-the-two-desktop-entry-points}
+
+\texttt{app\_shell} owns \texttt{main()}/\texttt{WinMain()} and calls the app\textquotesingle s
+\texttt{app\_shell\_main(int\ argc,\ char**\ argv)}. The app defines it. Do not write your
+own \texttt{main()} on Linux or \texttt{WinMain()} on Windows; you would lose DPI awareness,
+the crash handler and log redirection.
+
+\subsubsection{2.3 The app owns the loop}\label{23-the-app-owns-the-loop}
+
+\texttt{create()} and \texttt{run()} are the app\textquotesingle s. \texttt{app\_shell} provides the platform
+bootstrap and \texttt{pump()}, not a frame loop. A song player idles at zero frames; a
+camera preview runs while streaming. The app\textquotesingle s dirty flag is the policy.
+
+Pattern:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ControlFlowTok{while} \OperatorTok{(}\VariableTok{running\_}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{    beginFrame}\OperatorTok{();}                 \CommentTok{// FrameInputView: clear edges BEFORE pump}
+    \VariableTok{host\_}\OperatorTok{{-}\textgreater{}}\NormalTok{pump}\OperatorTok{(}\NormalTok{haveWork}\OperatorTok{);}
+    \ControlFlowTok{if} \OperatorTok{(}\VariableTok{host\_}\OperatorTok{{-}\textgreater{}}\NormalTok{quitRequested}\OperatorTok{())} \ControlFlowTok{break}\OperatorTok{;}
+    \ControlFlowTok{if} \OperatorTok{(}\VariableTok{renderer\_} \OperatorTok{\&\&} \VariableTok{dirty\_}\OperatorTok{)} \OperatorTok{\{}\NormalTok{ drawFrame}\OperatorTok{();} \VariableTok{dirty\_} \OperatorTok{=} \KeywordTok{false}\OperatorTok{;} \OperatorTok{\}}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+Re-test \texttt{renderer\_} \textbf{after} \texttt{pump()}: that is where a surface can disappear
+on Android. The desktop never loses a surface, but the rule is free and
+prevents a class of crash.
+
+\subsubsection{\texorpdfstring{2.4 \texttt{FrameInputView} vs raw callbacks}{2.4 FrameInputView vs raw callbacks}}\label{24-frameinputview-vs-raw-callbacks}
+
+Use \texttt{FrameInputView} for this app. It gives every \texttt{widgets.hh} and
+\texttt{ui::Context} widget for free. Matrix Player does not use it because it
+hit-tests on callbacks directly; that is a legitimate choice for a retained
+UI, not a requirement.
+
+\subsubsection{2.5 Assets and fonts}\label{25-assets-and-fonts}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{Host::assetReader()} is rooted at \texttt{\textless{}exe\textgreater{}/assets/} for \texttt{vk\_canvas} shaders.
+\item
+  \texttt{Host::dataReader()} is how the app opens its own shipped files. On desktop,
+  copy fonts to \texttt{\textless{}exe\textgreater{}/fonts/} and call
+  \texttt{host\_-\textgreater{}dataReader().read((exeDir\ +\ "fonts/...").c\_str(),\ bytes)}.
+\item
+  On Android, \texttt{exeDir()} is \texttt{""} and the same name is an APK asset. Copy fonts
+  into the webcam module\textquotesingle s \texttt{webcam/src/main/assets/fonts/} and use
+  \texttt{host\_-\textgreater{}dataReader()}.
+\item
+  The font source submodule is \textasciitilde127 MB; the allowlist copy is what ships.
+\item
+  The icon face is \textbf{not} in the shared fonts submodule. Matrix Player has
+  its own \texttt{assets/icons/matrix-icons.otf}. Do not ship it; draw simple icons
+  with \texttt{Canvas} shapes until PhoneCam has its own.
+\end{itemize}
+
+\subsubsection{2.6 Shaders}\label{26-shaders}
+
+\texttt{vk\_canvas} has no root build. The consumer compiles:
+
+\begin{itemize}
+\tightlist
+\item
+  From \texttt{first\_party/vulkan\_font\_engine/shaders\_src}: \texttt{composite\_vert},
+  \texttt{composite\_frag}, \texttt{msdf\_vert}, \texttt{msdf\_frag}, \texttt{glyph\_area}, \texttt{glyph\_resolve}.
+\item
+  From \texttt{vk\_canvas/shaders\_src}: \texttt{overlay\_vert}, \texttt{overlay\_frag}, \texttt{image\_vert},
+  \texttt{image\_frag}, \texttt{shape\_vert}, \texttt{shape\_frag}.
+\item
+  Compute: \texttt{tiling}, \texttt{coverage} with the explicit stage.
+\end{itemize}
+
+Output goes to \texttt{\textless{}build\textgreater{}/assets/shaders} on desktop and
+\texttt{webcam/src/main/assets/shaders} on Android. Copy the build assets next to the
+executable; \texttt{FileAssetReader} roots at the executable\textquotesingle s directory.
+
+\subsubsection{2.7 Android build traps (measured in Matrix Player / camera app)}\label{27-android-build-traps-measured-in-matrix-player--camera-app}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Trap & Fix \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+AGP merges assets before CMake writes them & Make \texttt{merge*Assets} depend on \texttt{buildCMake*}. Without it, the first APK has no shaders/fonts. \\
+\texttt{CMAKE\_SOURCE\_DIR} is the Gradle project dir (\texttt{android/} or \texttt{webcam/}) & Anchor paths to \texttt{REPO\_ROOT}/\texttt{CAMERA\_ROOT} or the current \texttt{CMakeLists.txt}, never to \texttt{CMAKE\_SOURCE\_DIR}. \\
+\texttt{ANativeActivity\_onCreate} is garbage-collected & \texttt{target\_link\_options(...\ -u\ ANativeActivity\_onCreate)}. \\
+\texttt{std::optional::value\_or(\{\})} fails under NDK libc++ & Use an explicit type or \texttt{value\_or(T\{\})}. \\
+\texttt{decltype(x)::value\_type} needs \texttt{typename} & Add it; libstdc++ is permissive, libc++ is not. \\
+\texttt{VceShaders.cmake} falls back to a hardcoded Windows path & Resolve \texttt{slangc} first with \texttt{PhoneCamSlangc.cmake} or the camera app\textquotesingle s existing resolution. \\
+LTO is disabled under the NDK & A red linker message is expected; the build continues. Do not chase it. \\
+\texttt{ui\_min\_text\_size.gen.h} from old Matrix Player versions & \textbf{Not needed} with the current \texttt{app\_shell}; the camera app\textquotesingle s separate \texttt{app\_shell} pin \textbf{does} expect it and its CMake writes a fallback. Follow the stack you are building. \\
+Runtime camera permission & Pure NDK has no permission API in recent NDKs; call \texttt{Activity.checkSelfPermission}/\texttt{requestPermissions} through JNI and poll. No Java class needed for this; the camera app already has \texttt{permissions.hh}. \\
+Full \texttt{:camera} build needs ONNX Runtime & Post-v1 only; v1 does not build it. \\
+\end{longtable}
+}
+
+\subsubsection{2.8 Android host}\label{28-android-host}
+
+Construct \texttt{AndroidHost} with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{AndroidHost}\OperatorTok{(}\NormalTok{state}\OperatorTok{,}
+            \CommentTok{/*launchExtraKey=*/}\KeywordTok{nullptr}\OperatorTok{,}
+            \CommentTok{/*fallback=*/}\KeywordTok{nullptr}\OperatorTok{,}
+            \CommentTok{/*requestAllFilesAccess=*/}\KeywordTok{false}\OperatorTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  No launch argument: this app is not opened on a file.
+\item
+  No all-files access: PhoneCam writes only to its private state directory and
+  reads its own APK assets.
+\item
+  \texttt{onAppBackgrounded} must release the camera. Android revokes camera access
+  when the app is not foregrounded.
+\item
+  \texttt{onSurfaceLost} is about the GPU surface, not the camera. Do not close the
+  camera there.
+\end{itemize}
+
+\subsubsection{2.9 Preview path}\label{29-preview-path}
+
+The framework already has the Android HWB import:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{renderer}\OperatorTok{.}\NormalTok{update\_camera\_frame}\OperatorTok{(}\NormalTok{hardware\_buffer}\OperatorTok{,} \OperatorTok{[}\NormalTok{image}\OperatorTok{]} \OperatorTok{\{}\NormalTok{ AImage\_delete}\OperatorTok{(}\NormalTok{image}\OperatorTok{);} \OperatorTok{\});}
+\end{Highlighting}
+\end{Shaded}
+
+It handles the YCbCr conversion, external format, rotation and visible size.
+Use it instead of writing your own Vulkan external-memory path.
+
+On desktop, \texttt{update\_external\_frame()} is a documented no-op (it releases the
+handle). The MVP uses CPU decode + \texttt{create\_texture} preview. Do not "fix" the
+no-op by guessing a desktop import; that is a framework feature, not app code.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{3. Matrix Player files worth reading (not copying)}\label{3-matrix-player-files-worth-reading-not-copying}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+File & Why read it \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{gui/src/player\_view.cc} & The real \texttt{AppView} implementation: \texttt{create()}, \texttt{run()}, \texttt{onSurfaceLost}, \texttt{pump()} ordering, font loading, \texttt{Renderer} usage. \\
+\texttt{gui/src/player\_view.hh} & The app\textquotesingle s own event/timer vocabularies and the \texttt{FrameInputView} alternative. \\
+\texttt{gui/CMakeLists.txt} & Shader copy target, font copy, executable wiring, platform split. \\
+\texttt{camera\_without\_blood/camera/src/main/java/io/nava/camera/HdrCameraSession.java} & Post-v1: the Camera2 session, preview HWB, encoder config and drain loop, if the RAW/high-quality track reuses it. \\
+\texttt{camera\_without\_blood/camera/src/main/cpp/jni/jni\_camera.cc} & The JNI bridge and the \texttt{PreviewSink}/\texttt{RecordSink} seams the streamer uses. \\
+\texttt{camera\_without\_blood/camera/src/main/cpp/app.cc} & Surface-vs-recorder teardown, orientation, permission flow. \\
+\texttt{camera\_without\_blood/camera/src/main/AndroidManifest.xml} & Foreground service, permissions, activity shape. \\
+\texttt{framework/vk\_canvas/app\_shell/CLAUDE.md} (desktop) & The \texttt{Host}/\texttt{AppView} contract, the three names. \\
+\texttt{framework/vk\_canvas/docs/ARCHITECTURE.md} (desktop) & Renderer ownership, frame flow, threading contract. \\
+\texttt{framework/vk\_canvas/core/gpu/renderer.hh} (desktop) & Camera/external frame API, present policy, \texttt{create\_texture}, readback. \\
+\texttt{docs/android-platform-reuse.md} (Matrix Player) & The Android duplication lessons: pull insets vs push, touch slop, UTF-16, no \texttt{Host} in the framework. \\
+\texttt{docs/CAMERA\_WITHOUT\_BLOOD.md} (this repo) & The full camera integration analysis. \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{4. Dependency and license matrix}\label{4-dependency-and-license-matrix}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+Dependency & Version & License & How linked & Notes \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Desktop \texttt{vk\_canvas} / \texttt{app\_shell} & Matrix Player \texttt{6292ece} & AGPL-3.0 & source/submodule, static & Desktop only. \\
+Android \texttt{Vk\_Canvas\_Lb\_LAW} & camera pin \texttt{2342959} & AGPL-3.0 & source/submodule, static & Android only; no \texttt{ui/} toolkit. \\
+Android \texttt{app\_shell} & camera pin \texttt{ec4d8fa} & AGPL-3.0 & source/submodule, static & Android only; separate from \texttt{vk\_canvas}. \\
+\texttt{camera\_without\_blood} & \texttt{bd1b85b} & AGPL-3.0 & submodule & The Android camera app; its \texttt{THIRD\_PARTY\_NOTICES.md} governs its tree. \\
+\texttt{vulkan\_font\_engine} & nested in each canvas pin & AGPL-3.0 & static & Comes with the canvas. \\
+\texttt{assets/fonts} (New Computer Modern) & pinned \texttt{0bb1f80} & OFL-1.1 / GPL-3.0 (see the submodule\textquotesingle s \texttt{README.md}) & data & Ship only the allowlist; include the license text. \\
+\texttt{nlohmann/json} & 3.11.3 & MIT & header-only & Control messages and settings. \\
+FFmpeg (\texttt{libavcodec}, \texttt{libavutil}, \texttt{libswscale}) & system 9.x on the reference machine & LGPL-2.1+ for the core; GPL if built with GPL parts & dynamic on Linux, bundled on Windows & For distribution, build/link an \textbf{LGPL} configuration; do not link a GPL build and claim LGPL. Audit before shipping. \\
+\texttt{v4l2loopback} & distro 0.15.4 & GPL-2.0 (kernel module) & runtime dependency & Not linked into the app; the user installs it. \\
+Android NDK (Camera2, MediaCodec) & NDK 29 & Apache-2.0 / platform & platform & No extra license obligation beyond the NDK notices. \\
+Wayland / xkbcommon & system & MIT / X11-style & dynamic & Desktop only. \\
+Vulkan loader & system & Apache-2.0 & dynamic & Desktop only. \\
+\textbf{Full recorder only:} ONNX Runtime & 1.22.0 & MIT & shared \texttt{.so} & Not in the v1 APK. \\
+\textbf{Full recorder only:} ncnn & pinned submodule & BSD-3-Clause & static & Not in the v1 APK. \\
+\textbf{Full recorder only:} libFLAC & pinned submodule & BSD-3-Clause & static & Not in the v1 APK. \\
+\textbf{Full recorder only:} libebml/libmatroska & pinned submodules & LGPL-2.1 & static & Not in the v1 APK. \\
+\textbf{Full recorder only:} soxr, kiss\_fft, libusb & pinned/vendored & LGPL-2.1 / BSD-3 / LGPL-2.1 & static & Not in the v1 APK. \\
+\textbf{Full recorder only:} stb\_image\_write, TinyDNGWriter & vendored & Public domain/MIT, MIT & source & Stills; not in the webcam path. \\
+\texttt{qrcodegen} (future) & TBD & MIT & source & Only if QR pairing is added; record it then. \\
+\texttt{libyuv} (future) & TBD & BSD-3-Clause & source & Only if the YUV transform benchmark justifies it; a hand-written transform is the default. \\
+\end{longtable}
+}
+
+Do not add a dependency to this table after the fact. Add it in the same change
+that introduces it, with the version and the reason.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{5. What not to do}\label{5-what-not-to-do}
+
+\begin{itemize}
+\tightlist
+\item
+  Do not copy \texttt{player\_view.cc} and delete the music parts. Its size and its
+  assumptions (a library, a database, an audio engine) make that a rewrite with
+  extra steps.
+\item
+  Do not copy the recorder\textquotesingle s \texttt{Recorder}, \texttt{isp/}, \texttt{audio/} or \texttt{muxer/} into the
+  webcam target. They are for recording and pull ONNX/ncnn/matroska/FLAC.
+\item
+  Do not reuse the camera app\textquotesingle s hardcoded signing password or its missing
+  keystore.
+\item
+  Do not add \texttt{audio\_engine} "for future audio". Future audio will have its own
+  design; the dependency is not free.
+\item
+  Do not copy the prototype\textquotesingle s GTK layout. Reuse its \textbf{behavior} (facing,
+  rotation, mirror, flip, resolution, fps, setup, errors), not its widgets.
+\item
+  Do not keep \texttt{scrcpy} as a hidden runtime dependency. It is a comparison tool
+  during development only.
+\item
+  Do not fork \texttt{vk\_canvas} in place. Patch or upstream, then pin.
+\end{itemize}
+
+\end{document}

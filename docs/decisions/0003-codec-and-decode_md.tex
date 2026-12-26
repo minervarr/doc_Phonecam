@@ -1,0 +1,152 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{ADR 0003 --- Codec and decoder}\label{adr-0003--codec-and-decoder}
+
+Status: accepted, 2026-11-24.
+
+\subsection{Context}\label{context}
+
+The app needs a low-latency video codec that every modern phone can encode in
+hardware and the desktop can decode in software (and later hardware).
+
+Candidates:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{H.264/AVC}: universal MediaCodec encoder support, hardware decode nearly
+  everywhere, FFmpeg software decode is mature. Baseline/main profiles are
+  safe. Patent licensing is a distribution concern but not a technical one.
+\item
+  \textbf{HEVC/H.265}: better quality per bit, but encoder/decoder support and
+  licensing are less uniform; some devices lack an encoder or a low-latency
+  mode.
+\item
+  \textbf{VP8/VP9/AV1}: good royalty-free options, but hardware encoding on phones
+  is inconsistent and MediaCodec support varies; not the compatibility
+  baseline for a webcam.
+\item
+  \textbf{MJPEG}: simple, but large bandwidth and worse quality per bit at 1080p;
+  no hardware encode advantage that matters here.
+\item
+  \textbf{Raw/NV12 over the network}: uncompressed 1080p30 is \textasciitilde1.5 Gbps; not
+  viable over Wi-Fi.
+\end{itemize}
+
+\subsection{Decision}\label{decision}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Webcam v1: H.264 only}, encoded by \textbf{MediaCodec NDK} (\texttt{AMediaCodec},
+  surface input) and decoded by FFmpeg \texttt{libavcodec} on desktop. No Java
+  encoder. The later \texttt{camera\_without\_blood} RAW/HEVC track is separate.
+\item
+  Encoder configuration: baseline or main profile, \textbf{no B-frames}, 1 s
+  I-frame interval, CBR where supported, low-latency mode where supported,
+  SDR BT.709 limited for the webcam.
+\item
+  Desktop decoder: one decode thread (or slice threading if measured), low
+  delay, no frame threading. The latest decoded frame replaces the previous
+  one.
+\item
+  Send SPS/PPS out-of-band in a \texttt{config} packet; tolerate them in-band in a
+  keyframe. The frame header declares Annex B vs AVCC.
+\item
+  Do not add HEVC to the webcam protocol until the H.264 path is stable and a
+  device matrix proves it. The protocol reserves \texttt{codec:"hevc"} for later.
+\end{enumerate}
+
+\subsection{Consequences}\label{consequences}
+
+\begin{itemize}
+\tightlist
+\item
+  The app works on the widest range of phones and desktops.
+\item
+  Bandwidth at 1080p30 is roughly 4-12 Mbps for a good webcam image; the UI
+  exposes a bitrate control.
+\item
+  Software decode at 1080p30 is the baseline; hardware decode is a later
+  optimization (VAAPI/D3D11VA) and must not change the output contract.
+\item
+  H.264 patent licensing must be reviewed before distributing binaries. This
+  is separate from the open-source license of the code; see ADR 0006.
+\end{itemize}
+
+\subsection{Alternatives rejected}\label{alternatives-rejected}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{HEVC first}: better compression, worse compatibility and a harder
+  licensing story.
+\item
+  \textbf{VP9/AV1}: no reliable low-latency hardware encoder on the phone range we
+  target.
+\item
+  \textbf{MJPEG}: bandwidth and quality.
+\item
+  \textbf{Raw frames}: bandwidth.
+\item
+  \textbf{FFmpeg\textquotesingle s \texttt{libx264} encoder on the phone}: no; MediaCodec is the hardware
+  path and the only sane battery choice.
+\end{itemize}
+
+\end{document}

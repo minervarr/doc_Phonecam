@@ -1,0 +1,169 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{ADR 0006 --- Licensing and dependencies}\label{adr-0006--licensing-and-dependencies}
+
+Status: accepted, 2026-11-24. Re-audit before every release.
+
+\subsection{Context}\label{context}
+
+PhoneCam links AGPL-3.0 framework code (\texttt{vk\_canvas}, \texttt{app\_shell}), uses
+platform SDKs, FFmpeg, a JSON header and fonts. Shipping binaries has
+obligations that are separate from the source license.
+
+\subsection{Decision}\label{decision}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The app is \textbf{AGPL-3.0}. The \texttt{LICENSE} file is the full text. Every source
+  file that is not a third-party dependency is covered by it.
+\item
+  \texttt{vk\_canvas} and \texttt{app\_shell} are AGPL-3.0 and are consumed as pinned
+  submodules. Modifications are published under the same license (AGPL
+  section 13 applies to network use; this app is local, but the license still
+  applies).
+\item
+  \textbf{FFmpeg}: link a build that is LGPL-2.1-or-later for distribution. The
+  Arch \texttt{ffmpeg} package may be GPL because it includes \texttt{libx264}/\texttt{libx265};
+  this app only decodes H.264, but a GPL-linked binary changes the
+  distribution obligations. Use a distro package that is LGPL-compatible, or
+  build FFmpeg with \texttt{-\/-disable-gpl} and only the needed components. Record
+  the exact configure line in the release notes.
+\item
+  On Linux, prefer dynamic linking to the system FFmpeg. On Windows, bundle
+  the LGPL DLLs and the required notices/source offer.
+\item
+  \textbf{\texttt{nlohmann/json}}: MIT, single header, version 3.11.3. Include the MIT
+  notice in the third-party notices.
+\item
+  \textbf{Fonts}: the shared \texttt{assets/fonts} submodule contains faces under their
+  own licenses. Ship only the allowlist and include each face\textquotesingle s license file.
+  New Computer Modern is listed by the submodule as \textbf{OFL-1.1 / GPL-3.0};
+  verify the exact files in the submodule before shipping, and do not assume
+  every face in the submodule has the same terms.
+\item
+  \textbf{The Android camera app} (\texttt{camera\_without\_blood}) is AGPL-3.0 and carries
+  its own \texttt{THIRD\_PARTY\_NOTICES.md}. It is not part of v1; if the post-v1
+  track uses it, its ONNX Runtime, ncnn, libFLAC, libebml/libmatroska, soxr,
+  kiss\_fft and libusb licenses apply to that build.
+\item
+  \textbf{\texttt{v4l2loopback}}: GPL-2.0 kernel module, a runtime dependency, not linked
+  into the app. The user installs it; the package depends on it.
+\item
+  \textbf{Android NDK / Camera2 / MediaCodec}: platform SDK; comply with the NDK
+  notices.
+\item
+  \textbf{Vulkan loader / Wayland / xkbcommon}: system libraries, dynamic.
+\item
+  Do not add a dependency without:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    a version pin,
+  \item
+    a license entry in \texttt{docs/REUSE.md} and this ADR,
+  \item
+    a reason it cannot be replaced by a small local implementation,
+  \item
+    a note on static vs dynamic linking in the shipped artifact.
+  \end{itemize}
+\end{enumerate}
+
+\subsection{Consequences}\label{consequences}
+
+\begin{itemize}
+\tightlist
+\item
+  The source license is simple (AGPL everywhere first-party), but the binary
+  distribution needs an FFmpeg license audit.
+\item
+  A GPL FFmpeg build can still be used for local development; it must not be
+  the shipped Windows bundle or the claimed Linux dependency without saying so.
+\item
+  Fonts are data, not code, but their licenses still ship.
+\item
+  H.264 patent licensing is a separate question from copyright licensing. It
+  is not solved by AGPL or LGPL. Review it before distributing binaries in a
+  jurisdiction where it applies; this document does not give legal advice.
+\item
+  This record is an engineering checklist, not a legal opinion. A real
+  distribution should have the notices reviewed by someone qualified.
+\end{itemize}
+
+\subsection{Alternatives rejected}\label{alternatives-rejected}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Link the distro\textquotesingle s GPL FFmpeg and call the app LGPL}: incorrect; the
+  combined binary inherits the GPL obligations.
+\item
+  \textbf{Use OpenH264 to avoid FFmpeg}: smaller, but a narrower decoder and a
+  different integration; FFmpeg is already the reference decoder and has the
+  parser/scale pieces we need. Revisit if the license audit demands it.
+\item
+  \textbf{Static-link everything and ship one binary}: simpler for users, but it
+  makes the license notices and the FFmpeg source offer harder to get right.
+  Dynamic linking is the default on Linux; Windows gets a bundled LGPL build.
+\item
+  \textbf{Ignore font licenses because they are "just data"}: not acceptable.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,151 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{ADR 0002 --- Transport order and security model}\label{adr-0002--transport-order-and-security-model}
+
+Status: accepted, 2026-11-24.
+
+\subsection{Context}\label{context}
+
+The prototype depends on \texttt{scrcpy}, which embeds its own ADB client/server and
+media pipeline. A proper app needs its own transport that works with the
+protocol in \texttt{docs/PROTOCOL.md}.
+
+Candidates:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Wi-Fi TCP on the LAN.} Self-contained, no external tools, works on
+  Android and every desktop. Latency depends on the network; some networks
+  block client-to-client traffic.
+\item
+  \textbf{USB via \texttt{adb\ forward}.} Reuses the ADB daemon already present on a
+  developer machine, maps a host port to the phone\textquotesingle s localhost, and gives
+  USB latency with almost no new code. Requires \texttt{adb} and USB debugging.
+\item
+  \textbf{Android Open Accessory (AOA).} The phone is a USB accessory and the
+  desktop is the host. No adb at runtime, but Windows needs a driver/INF and
+  Linux needs udev rules. More work, better end-user story.
+\item
+  \textbf{USB tethering + TCP.} Manual setup and platform-specific; rejected.
+\item
+  \textbf{WebRTC.} Overkill for a LAN/USB webcam; adds a large stack and a
+  signalling model.
+\end{enumerate}
+
+\subsection{Decision}\label{decision}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Implement \textbf{Wi-Fi TCP first}, with UDP discovery and manual IP fallback.
+\item
+  Add \textbf{USB via \texttt{adb\ forward}} in Phase 5. It is the pragmatic USB path for
+  development and technical users.
+\item
+  \textbf{Investigate AOA} in Phase 5 with a time-boxed prototype and a written
+  go/no-go. Do not promise it in v1.0 until the driver cost is measured.
+\item
+  One protocol over all transports. The transport is not a protocol dialect.
+\item
+  v1 uses plain TCP with a per-run six-digit pairing code. It is explicitly
+  \textbf{not encrypted}; the UI and docs say so. TLS with certificate pinning is
+  a later security phase.
+\end{enumerate}
+
+\subsection{Consequences}\label{consequences}
+
+\begin{itemize}
+\tightlist
+\item
+  Wi-Fi mode has no runtime dependency on adb or scrcpy.
+\item
+  USB mode is one click only if adb is installed and the device is
+  authorized; otherwise the error names the exact fix.
+\item
+  AOA remains the long-term self-contained USB option, not a v1 requirement.
+\item
+  The pairing code prevents casual access, not a network attacker. Do not
+  claim otherwise.
+\item
+  The protocol reserves a \texttt{secure} capability for a future TLS layer.
+\end{itemize}
+
+\subsection{Alternatives rejected}\label{alternatives-rejected}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{ADB only}: makes a developer tool a hard requirement and excludes normal
+  users.
+\item
+  \textbf{AOA first}: the Windows driver work would delay the Linux/macOS-free
+  vertical slice.
+\item
+  \textbf{RTP/RTSP}: standard interop is not a requirement; a custom framed stream
+  is simpler and testable on both ends.
+\item
+  \textbf{WebRTC}: too large for the problem; no need for NAT traversal.
+\item
+  \textbf{TLS in v1}: right goal, but the certificate/pairing UX and library choice
+  deserve their own phase; plain TCP is honest for a LAN tool.
+\end{itemize}
+
+\end{document}

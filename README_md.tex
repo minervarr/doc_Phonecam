@@ -1,0 +1,396 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{PhoneCam}\label{phonecam}
+
+Use an Android phone as a webcam on Linux and Windows.
+
+PhoneCam is a native C++17 application pair:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{PhoneCam Android} is a \textbf{self-contained C++ app} (\texttt{android/} in this
+  repo) built directly on Android\textquotesingle s Camera2 NDK and MediaCodec NDK. It uses a
+  \texttt{NativeActivity}, native Vulkan UI, and a native H.264 encoder/streamer. It
+  does \textbf{not} depend on \texttt{camera\_without\_blood} and contains no webcam code in
+  that app.
+\item
+  \textbf{PhoneCam Desktop} receives the stream, decodes it with FFmpeg, previews it
+  in a native Vulkan window, and publishes it as a system webcam
+  (\texttt{v4l2loopback} on Linux; a virtual camera on Windows is a later phase).
+\end{itemize}
+
+Both UIs use \texttt{vk\_canvas} + \texttt{app\_shell} from Matrix Player\textquotesingle s framework family.
+The Android app uses the Android host/backends; the desktop app uses the
+Wayland/Win32 hosts. They share the wire protocol.
+
+\texttt{libs/camera\_without\_blood} is kept as an \textbf{optional post-v1 reference} for
+the RAW/highest-quality pipeline. It is not a v1 build dependency. See
+\href{docs/CAMERA_WITHOUT_BLOOD.md}{\texttt{docs/CAMERA\_WITHOUT\_BLOOD.md}}.
+
+\begin{quote}
+\textbf{Status: design phase, direct path chosen.}
+v1 uses Android\textquotesingle s standard Camera2 + MediaCodec path --- the fastest and most
+efficient route, with no Java UI and no extra camera library. The original
+\texttt{camera} recorder can later gain resolution/quality controls and the RAW
+pipeline; that is a separate, later track.
+Phase 0 is complete; the next action is the self-contained Android shell in
+\href{ROADMAP.md}{\texttt{ROADMAP.md}}.
+\end{quote}
+
+\subsubsection{Setup on a new PC}\label{setup-on-a-new-pc}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{git}\NormalTok{ clone https://github.com/minervarr/camera{-}phone{-}desktop.git}
+\BuiltInTok{cd}\NormalTok{ camera{-}phone{-}desktop}
+\ExtensionTok{./scripts/bootstrap.sh}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{bootstrap.sh} adds the v1 framework and fonts. It deliberately does \textbf{not}
+initialize \texttt{libs/camera\_without\_blood}; that recorder is optional/post-v1.
+Do not use \texttt{git\ clone\ -\/-recurse-submodules} for a lean v1 checkout.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Why this exists}\label{why-this-exists}
+
+The prototype in \href{prototype/}{\texttt{prototype/}} already proves the idea:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{phone camera  {-}\textgreater{}  scrcpy (USB/ADB)  {-}\textgreater{}  v4l2loopback  {-}\textgreater{}  OBS / browser / Zoom}
+\end{Highlighting}
+\end{Shaded}
+
+It works, but it has structural limits:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Limit & Consequence \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Requires \texttt{scrcpy} at runtime & Not a self-contained app; a second project owns the media path. \\
+Requires \texttt{adb} and USB debugging & A developer setup, not a user setup. \\
+GTK4 panel & A second UI toolkit beside the one Matrix Player already maintains. \\
+Linux only & No Windows desktop, no real Android app. \\
+Restart to apply settings & Visible gap when changing camera, rotation or resolution. \\
+No preview & The user cannot see what the phone is sending before opening a consumer. \\
+No pairing or discovery & Manual device/port handling; no safe default on a shared LAN. \\
+No control channel & The phone and the desktop cannot negotiate camera, resolution or bitrate. \\
+\end{longtable}
+}
+
+PhoneCam replaces the whole path with one protocol and two native apps, while
+keeping \texttt{v4l2loopback} as the Linux virtual-camera mechanism (there is no
+better userspace API for the job on Linux).
+
+The prototype is kept as a reference and is \textbf{not} deleted by this project.
+Its behavior is the requirements baseline: camera facing, rotation, mirror,
+vertical flip, resolution, frame rate, virtual-camera setup, friendly errors.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Target architecture}\label{target-architecture}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{┌──────────────────────────── Android phone ────────────────────────────┐}
+\NormalTok{│  PhoneCam Android (self{-}contained C++ NativeActivity)                 │}
+\NormalTok{│  Camera2 NDK ──► MediaCodec NDK H.264 ──► framed TCP sender           │}
+\NormalTok{│        │                                      │                        │}
+\NormalTok{│        └──► AHardwareBuffer ──► vk\_canvas Renderer (preview)            │}
+\NormalTok{│                                                                       │}
+\NormalTok{│  app\_shell AndroidHost + direct Canvas UI                             │}
+\NormalTok{│  Java: none except the JNI runtime{-}permission call                    │}
+\NormalTok{└───────────────────────────────┬───────────────────────────────────────┘}
+\NormalTok{                                │ Wi{-}Fi (TCP) or USB (adb forward)}
+\NormalTok{                                ▼}
+\NormalTok{┌──────────────────────────── Desktop (Linux first) ────────────────────┐}
+\NormalTok{│  framed TCP receiver ──► FFmpeg H.264 decoder ──► YUV420 frames        │}
+\NormalTok{│                                      │                                 │}
+\NormalTok{│                                      ├──► vk\_canvas preview texture (preview)}
+\NormalTok{│                                      └──► V4L2 output ──► /dev/videoN  │}
+\NormalTok{│                                                                       │}
+\NormalTok{│  vk\_canvas UI + app\_shell WaylandHost / Win32Host                      │}
+\NormalTok{└───────────────────────────────────────────────────────────────────────┘}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{libs/camera\_without\_blood} is not in this v1 diagram. It is a separate
+recorder project and a later reference for RAW/high-quality capture.
+
+The wire protocol is documented in \href{docs/PROTOCOL.md}{\texttt{docs/PROTOCOL.md}}.
+It carries both media frames and a JSON control channel, so the desktop can
+change camera, resolution, frame rate, bitrate and image orientation without
+reconnecting.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{What is reused}\label{what-is-reused}
+
+\subsubsection{Android v1: Matrix Player framework + Android NDK}\label{android-v1-matrix-player-framework--android-ndk}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Component & Use \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{vk\_canvas} (Matrix Player pin) & Renderer, Canvas, text, Android HWB camera import, Android backend. \\
+\texttt{app\_shell} (folded into \texttt{vk\_canvas}) & \texttt{Host}/\texttt{AppView}, \texttt{AndroidHost}, \texttt{FrameInputView}, paths, timers, events. \\
+\texttt{android\_platform.\{hh,cc\}} & Android \texttt{SurfaceProvider}/\texttt{AssetReader}/\texttt{FrameWaker}. \\
+Android NDK & \texttt{ACameraManager}/\texttt{ACameraDevice}, \texttt{AImageReader}, \texttt{AMediaCodec}, \texttt{AHardwareBuffer}. \\
+\texttt{assets/fonts} (submodule) & UI faces, copied by an allowlist. \\
+\end{longtable}
+}
+
+The Android app is a native \texttt{NativeActivity}. There is \textbf{no Java UI and no
+Java camera service} in v1. The only JNI is the runtime camera-permission
+request (\texttt{checkSelfPermission}/\texttt{requestPermissions} + poll), which has no NDK
+equivalent.
+
+\subsubsection{\texorpdfstring{Later, optional: \texttt{camera\_without\_blood}}{Later, optional: camera\_without\_blood}}\label{later-optional-camera_without_blood}
+
+\texttt{libs/camera\_without\_blood} is a separate recorder project. It is \textbf{not a v1
+dependency}. It becomes relevant only for the later RAW/highest-quality path,
+its HDR/RAW still pipeline, or if its camera engine is worth extracting. Do
+not link its Java/ISP/audio/muxer/ONNX stack into the v1 webcam APK.
+
+\subsubsection{Desktop: Matrix Player framework}\label{desktop-matrix-player-framework}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Component & Use \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{framework/vk\_canvas} (\texttt{Vk\_Canvas\_Lb\_LAW}) & Vulkan renderer, Canvas, text, widgets, \texttt{ui::Context}, Linux/Win32 backends. \\
+\texttt{framework/vk\_canvas/app\_shell} & \texttt{Host}/\texttt{AppView}, window lifecycle, input, paths, timers, desktop bootstraps. \\
+\texttt{assets/fonts} (submodule) & The shipped UI faces, copied by an allowlist. \\
+\texttt{cmake/MatrixSlangc.cmake} pattern & Portable \texttt{slangc} resolution. \\
+\texttt{cmake/MatrixFonts.cmake} pattern & Copy only the faces the app opens. \\
+\end{longtable}
+}
+
+Deliberately \textbf{not} reused from Matrix Player: \texttt{audio\_engine},
+\texttt{archive\_engine}, \texttt{sqlite3}, \texttt{soxr}, \texttt{libjpeg-turbo}, AOAS, MediaSession and
+the music-player panels. See \href{docs/REUSE.md}{\texttt{docs/REUSE.md}}.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Repository layout (target)}\label{repository-layout-target}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{camera{-}phone{-}desktop/}
+\NormalTok{  README.md                  this file}
+\NormalTok{  ROADMAP.md                 phases, acceptance criteria, next action}
+\NormalTok{  ARCHITECTURE.md            components, data flow, threading, decisions}
+\NormalTok{  AGENTS.md                  rules for the next implementation agent}
+\NormalTok{  LICENSE                    AGPL{-}3.0}
+\NormalTok{  prototype/                 the original Bash + GTK4 prototype (reference)}
+\NormalTok{  android/                   self{-}contained C++ NativeActivity webcam app}
+\NormalTok{  libs/camera\_without\_blood/ optional future RAW/high{-}quality reference (submodule)}
+\NormalTok{  core/                      portable desktop C++: protocol, sockets, media, settings}
+\NormalTok{  gui/                       desktop application (AppView)}
+\NormalTok{  framework/                 desktop vk\_canvas submodule}
+\NormalTok{  shared/                    protocol shared by desktop and Android (planned)}
+\NormalTok{  third\_party/               vendored, small, license{-}audited dependencies}
+\NormalTok{  assets/                    fonts (submodule) and icons}
+\NormalTok{  cmake/                     build helpers}
+\NormalTok{  docs/                      protocol, platforms, testing, reuse, ADRs, tasks}
+\NormalTok{  scripts/                   build/run helpers}
+\NormalTok{  packaging/                 Arch, Windows installer}
+\NormalTok{  .opencode/                 handoff state for the next agent}
+\end{Highlighting}
+\end{Shaded}
+
+The v1 Android app lives in this repo\textquotesingle s \texttt{android/}. It is independent of
+\texttt{libs/camera\_without\_blood}; webcam code is never compiled into the camera
+recorder, and the recorder\textquotesingle s heavy dependencies are never compiled into the
+webcam app. The optional camera app stays available as a reference for the
+later RAW/high-quality track.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Build (target state; not yet implemented)}\label{build-target-state-not-yet-implemented}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Linux desktop}
+\ExtensionTok{./scripts/linux/build.sh} \AttributeTok{{-}{-}debug}
+\ExtensionTok{./build/linux\_debug/gui/phonecam{-}desktop}
+
+\CommentTok{\# Android (self{-}contained C++ app in android/)}
+\BuiltInTok{cd}\NormalTok{ android}
+\FunctionTok{sh}\NormalTok{ gradlew assembleDebug}
+\ExtensionTok{adb}\NormalTok{ install }\AttributeTok{{-}r}\NormalTok{ app/build/outputs/apk/debug/app{-}arm64{-}v8a{-}debug.apk}
+\end{Highlighting}
+\end{Shaded}
+
+The Android build is independent of \texttt{camera\_without\_blood}; it does not need
+ONNX Runtime, ncnn, matroska, FLAC or the RAW/ISP stack. Phase 1 creates the
+Android Gradle project and its native CMake target; until then only the
+prototype runs.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Documentation}\label{documentation}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+File & What it answers \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\href{docs/INDEX.tex}{\texttt{docs/INDEX.tex}} & Canonical raw-LaTeX index and reading order. \\
+\href{ROADMAP.md}{\texttt{ROADMAP.md}} & What to build, in what order, with acceptance criteria. \\
+\href{ARCHITECTURE.md}{\texttt{ARCHITECTURE.md}} & How the pieces fit and why. \\
+\href{AGENTS.md}{\texttt{AGENTS.md}} & Rules and build commands for the next agent. \\
+\href{docs/BOOTSTRAP.md}{\texttt{docs/BOOTSTRAP.md}} & Exact commands to create the repository and pin submodules (\texttt{scripts/bootstrap.sh}). \\
+\href{docs/CAMERA_WITHOUT_BLOOD.md}{\texttt{docs/CAMERA\_WITHOUT\_BLOOD.md}} & Analysis of the optional camera recorder and the later RAW/high-quality track. Not the v1 path. \\
+\href{docs/PROTOCOL.md}{\texttt{docs/PROTOCOL.md}} & Wire format, control messages, state machine. \\
+\href{docs/PLATFORMS.md}{\texttt{docs/PLATFORMS.md}} & Linux, Android and Windows setup and troubleshooting. \\
+\href{docs/TESTING.md}{\texttt{docs/TESTING.md}} & Unit, integration, manual and performance tests. \\
+\href{docs/REUSE.md}{\texttt{docs/REUSE.md}} & What to take from Matrix Player and what not to. \\
+\href{docs/UI.md}{\texttt{docs/UI.md}} & Screens, states and interaction rules. \\
+\href{docs/TASKS.md}{\texttt{docs/TASKS.md}} & Granular checklist with IDs and dependencies. \\
+\href{docs/decisions/README.md}{\texttt{docs/decisions/}} & Accepted and open decisions with alternatives. \\
+\href{.opencode/status.md}{\texttt{.opencode/status.md}} & Current phase, next action, evidence. \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{License}\label{license}
+
+PhoneCam is licensed under the GNU Affero General Public License v3.0.
+The desktop framework (\texttt{vk\_canvas}, \texttt{app\_shell}) is AGPL-3.0. The Android app
+(\texttt{camera\_without\_blood}) is AGPL-3.0 and has its own
+\texttt{THIRD\_PARTY\_NOTICES.md}; its submodules keep their own licenses.
+
+Third-party dependencies and their licenses are listed in
+\href{docs/REUSE.md}{\texttt{docs/REUSE.md}} and \href{docs/decisions/0006-licensing.md}{\texttt{docs/decisions/0006-licensing.md}}.
+Do not add a dependency without adding it there.
+
+The prototype is preserved as-is. Its original authorship and behavior are the
+requirements baseline; see \href{prototype/}{\texttt{prototype/}}.
+
+\end{document}
