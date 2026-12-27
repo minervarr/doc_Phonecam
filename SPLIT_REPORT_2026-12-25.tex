@@ -1,0 +1,66 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[margin=1.8cm]{geometry}\usepackage{fvextra}
+\title{Phonecam: report of the split into src\_, doc\_ and test\_}\date{2026-12-25}
+\begin{document}\maketitle
+Historical record, in Spanish, as written that day: what was compared before and after, what passed, what was
+\textbf{not} tested and what was left to decide. Names and paths are those of that date and may have changed since.
+Lines about credentials and personal data were left out.
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+PRUEBA DE DIVISION camera-phone-desktop (PhoneCam) -> src_CameraPhoneDesktop / doc_CameraPhoneDesktop / test_CameraPhoneDesktop   (2026-12-25)
+Origen: ~/code/minervarr/camera-phone-desktop (solo lectura). Sin push, sin repos en GitHub. 1 commit "initial import" por repo (git_wrapper, nava, sin trailers). Prefijo de variables: CPD_.
+
+0. camera_without_blood Y audio_engine (problema conocido)
+ - camera_without_blood es un PROYECTO PROPIO de Nerio con codigo (647 ficheros: app Android camara RAW/HEVC, C++17+Java, gradle, ~243 MB de .git) y REMOTO propio
+   https://github.com/minervarr/camera_without_blood ; su HEAD remoto (git ls-remote) = 5b4ebe6 = gitlink del original. Ahi dentro (libs/firstparty/audio_engine, url vieja
+   minervarr/audio_engine) esta el audio_engine anidado: es problema de ESE proyecto, no de PhoneCam.
+ - PhoneCam NO usa audio_engine (docs/REUSE.md: "No audio in v1"; camera_without_blood es "referencia post-v1, no dependencia v1"; la app compila sin el). Por tanto NO se anade
+   audio_engine a src_CameraPhoneDesktop (seria anadir una dependencia que el original no tiene) y no hay ningun motor dentro de otro motor.
+ - Decision: libs/camera_without_blood sigue como SUBMODULO de src_CameraPhoneDesktop (gitlink 5b4ebe65c708311981b19ebfe3667ced0c370812 = HEAD remoto, url https://github.com/minervarr/camera_without_blood.git).
+   No es parte inseparable de la app: NO se divide aqui. PROPUESTA: meter camera_without_blood en la lista como proyecto aparte (CameraWithoutBlood: src_/doc_/test_), y en ese reparto
+   libs/firstparty/audio_engine pasara a ser submodulo de https://github.com/minervarr/src_AudioEngine.git (HEAD remoto actual 7ade2e05a481da70ace16ccdb38c6b4bdab715d9), mismo camino.
+ - Motores VkCanvasLbLaw/VulkanFontEngine/VkCompute: el original NO los incluye todavia (Fase 1 sin empezar; scripts/bootstrap.sh los anadiria como framework/vk_canvas y assets/fonts desde
+   Vk_Canvas_Lb_LAW y fonts). No hay CMakeLists que cambiar; bootstrap.sh/check-pins.sh se dejan como estan (siguen apuntando a Vk_Canvas_Lb_LAW, repo viejo). A decidir cuando arranque la Fase 1.
+
+1. LINEA BASE (copia sin .git/libs/build en _scratch/orig_CameraPhoneDesktop, 80 ficheros)
+ El original NO tiene CMakeLists.txt ni tests ni app compilable (la app de escritorio no esta escrita; lo unico ejecutable es el prototipo phone-cam bash + phone-cam-gui python).
+ Evidencia: scripts/linux/build.sh --debug -> "build: CMakeLists.txt is missing. This is Phase 1 work", rc=1. ctest: no aplica (sin CMake).
+ Comprobaciones estaticas: bash -n de los 5 scripts y de prototype/phone-cam rc=0; ast de prototype/phone-cam-gui y scripts/md2tex.py OK; md2tex --check OK.
+ Manual LaTeX (docs/manual, latexmk -lualatex): rc=0, build/main.pdf, 16 lineas Warning.
+ Android/GPU/camara/telefono/v4l2loopback: NO comprobado (no hay codigo para ello en el original).
+
+2. ARBOL
+ src_CameraPhoneDesktop (13 ficheros + 1 gitlink)  commit eaeca24
+   LICENSE .gitignore .gitmodules cmake/{PhoneCamFonts,PhoneCamSlangc}.cmake scripts/{bootstrap,check-pins}.sh scripts/linux/{build,run}.sh scripts/android/build.sh
+   prototype/{phone-cam,phone-cam-gui,io.nerio.PhoneCam.desktop}   libs/camera_without_blood = SUBMODULO (gitlink = HEAD remoto)
+ doc_CameraPhoneDesktop (67 ficheros)  commit 81503e7
+   AGENTS/ARCHITECTURE/CLAUDE/README/ROADMAP (.md+.tex), .opencode/ (6), docs/ (todo, decisions 0001-0009, manual/ main.tex chapters refs.bib latexmkrc), scripts/md2tex.py,
+   prototype/backups/ (2 copias antiguas del prototipo, historicas), .gitignore. AGENTS.md y CLAUDE.md (+ .tex regenerados con md2tex.py) llevan cabecera SPLIT LAYOUT con tabla ruta vieja->nueva.
+ test_CameraPhoneDesktop (3 ficheros)  commit 0218884
+   CMakeLists.txt (CPD_SRC_DIR defecto ../src_CameraPhoneDesktop, FATAL_ERROR si falta; CPD_DOC_DIR defecto ../doc_CameraPhoneDesktop, solo aviso) .gitignore tests/static_check.py
+ Nada anidado entre los tres. Sin copias.
+
+3. CTEST (linea base vs reparto; x3 en el reparto, siempre 8/8, sin intermitentes)
+ Linea base: sin ctest (0 tests). Reparto: 8 tests NUEVOS (declarado), todos Passed: cpd_bash_syntax_{scripts_bootstrap_sh, scripts_check_pins_sh, scripts_linux_build_sh, scripts_linux_run_sh,
+ cpd_build_script_reports_missing_cmakelists (build.sh falla con el mensaje esperado; se desregistra solo si aparece un CMakeLists en src_ y habra que sustituirlo por tests reales).
+ Equivalen a las comprobaciones de la linea base. Prueba negativa: -DCPD_SRC_DIR=/nonexistent -> FATAL_ERROR claro.
+ DOCS: latexmk -lualatex en copia privada del reparto: rc=0, main.pdf, 16 Warning (igual que el original). md2tex.py --check OK en doc_.
+
+4. CAMBIOS vs ORIGINAL
+ - prototype/io.nerio.PhoneCam.desktop: Exec con ruta absoluta de ~ -> "Exec=phone-cam --gui" (src_ no admite rutas absolutas; el usuario debe tener phone-cam en el PATH
+   o el empaquetado reescribir Exec).
+ - .gitmodules: nuevo (identico al original, url ya era el remoto propio). Binario git_wrapper NO incluido (ya estaba ignorado por /git_wrapper en .gitignore). Sin LICENSE nueva: el original tiene LICENSE (AGPL) y se copio tal cual.
+ - AGENTS.md/CLAUDE.md (+.tex): cabecera de mapeo. Resto del cuerpo igual.
+
+6. DECISIONES A CONFIRMAR / NO CLASIFICADO
+ a) prototype/backups/*.bak-20261124 a doc_ (copias antiguas = historico; se podrian borrar).
+ b) scripts/md2tex.py a doc_ (herramienta de docs); scripts/bootstrap.sh y check-pins.sh se quedan en src_ (preparan submodulos/build). Ambos hablan de rutas docs/ (ahora en doc_).
+ c) .md duplicados de .tex: se mantienen ambos, como el original (regla de retencion del autor).
+ d) El submodulo libs/camera_without_blood esta clonado en el working tree de src_ (para probar); no es contenido versionado de src_.
+ e) Scratch: ~/pkg_t30/split/_scratch/{orig_CameraPhoneDesktop,b_CPD_*,doc_run_CPD,log_CPD_*}.
+
+7. EN EL ORIGINAL Y CONSUMIDORES
+ Para adoptar: renombrar a src_CameraPhoneDesktop, mover docs/tests a los repos nuevos; cuando exista la Fase 1, que su CMake use ../src_VkCanvasLbLaw y ../src_VulkanFontEngine (o submodulos
+ src_*) y que bootstrap.sh/check-pins.sh dejen de usar Vk_Canvas_Lb_LAW. Consumidores de camera-phone-desktop: ninguno detectado.
+
+\end{Verbatim}
+\end{document}
